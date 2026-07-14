@@ -1,0 +1,15 @@
+.DS_Store
+.php-cs-fixer.cache
+.phpunit.cache
+coverage
+*.bak
+
+# Composer
+vendor/
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+Thumbs.db

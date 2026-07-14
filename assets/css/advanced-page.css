@@ -1,0 +1,133 @@
+/**
+ * Wicket Rejeffined Admin - Advanced landing page
+ *
+ * Scoped to .wicket-advanced-index. Reuses the wicket CSS vars defined in
+ * admin.css (loaded globally before this file). Card grid grouped by owning
+ * plugin/section, with a search filter (see advanced-page.js).
+ */
+
+.wicket-advanced-index {
+  max-width: 1200px;
+}
+
+.wicket-advanced-index > h1 {
+  font-size: 23px;
+  font-weight: 600;
+  color: var(--wicket-text);
+  margin: 0 0 4px;
+}
+
+.wicket-advanced-index__intro {
+  color: var(--wicket-text-light);
+  font-size: 13px;
+  margin: 0 0 16px;
+}
+
+/* Search box: reuse the wicket form-control look from admin.css. */
+.wicket-advanced-index__search {
+  width: 100%;
+  max-width: 420px;
+  margin-bottom: 20px;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 0 12px !important;
+  height: 40px !important;
+  line-height: 38px !important;
+  font-size: 14px !important;
+  color: var(--wicket-text) !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  transition: all 0.2s ease-in-out !important;
+  box-sizing: border-box !important;
+}
+
+.wicket-advanced-index__search:focus {
+  border-color: var(--wicket-brand) !important;
+  box-shadow: 0 0 0 3px rgba(76, 76, 146, 0.15) !important;
+  outline: none !important;
+}
+
+/* Section heading with count badge. */
+.wicket-advanced-index__section {
+  margin-bottom: 24px;
+}
+
+.wicket-advanced-index__section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wicket-text);
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--wicket-border);
+}
+
+.wicket-advanced-index__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--wicket-brand);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Responsive card grid. */
+.wicket-advanced-index__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.wicket-advanced-index__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 78px;
+  padding: 12px 14px;
+  border: 1px solid var(--wicket-border);
+  border-radius: 8px;
+  background: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.wicket-advanced-index__card:hover,
+.wicket-advanced-index__card:focus {
+  border-color: var(--wicket-brand);
+  box-shadow: 0 4px 12px rgba(76, 76, 146, 0.12);
+  transform: translateY(-1px);
+}
+
+.wicket-advanced-index__card-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--wicket-text);
+}
+
+.wicket-advanced-index__card-desc {
+  font-size: 12px;
+  color: var(--wicket-text-light);
+  line-height: 1.4;
+}
+
+/* Empty states. */
+.wicket-advanced-index__empty {
+  color: var(--wicket-text-light);
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+/* When JS filters cards, hidden ones vanish and emptied sections collapse. */
+.wicket-advanced-index__section[hidden],
+.wicket-advanced-index__card[hidden] {
+  display: none !important;
+}
