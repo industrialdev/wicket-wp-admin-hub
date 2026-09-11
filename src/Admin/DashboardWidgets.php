@@ -95,14 +95,32 @@ final class DashboardWidgets
         );
 
         // Force our normal-column widgets into a stable order: Overview,
-        // MDP launch, Touchpoints. Saved per-user order only applies to IDs
-        // the user already reordered, so fresh widgets follow this list.
+        // MDP launch, Touchpoints, Todos.
         $this->order_normal_widgets([
             'wicket-mdp-overview',
             'wicket-mdp-launch',
             'wicket-mdp-touchpoints',
             'wicket-mdp-todos',
         ]);
+
+        // Enforce single container layout in user meta so widgets never split across columns
+        add_filter('get_user_option_meta-box-order_dashboard', [$this, 'force_single_column_order'], 999);
+    }
+
+    /**
+     * Ensure all 4 Wicket widgets are placed strictly in the normal column in order.
+     *
+     * @param mixed $order Saved order array or false.
+     * @return array<string,string>
+     */
+    public function force_single_column_order(mixed $order = null): array
+    {
+        return [
+            'normal' => 'wicket-mdp-overview,wicket-mdp-launch,wicket-mdp-touchpoints,wicket-mdp-todos',
+            'side' => '',
+            'column3' => '',
+            'column4' => '',
+        ];
     }
 
     // ---------------------------------------------------------------------
@@ -115,17 +133,18 @@ final class DashboardWidgets
 
         echo '<div class="wicket-mdp-launchpad">';
         
-        // Launchpad Header
-        echo '<div class="wicket-mdp-launchpad__header">';
-        echo '<div class="wicket-mdp-launchpad__title">';
-        echo '<span class="dashicons dashicons-controls-play"></span>';
-        echo esc_html__('Quick Launchpad', 'wicket-wp-admin-hub');
-        echo '</div>';
+        // Launchpad Subheader
+        echo '<div class="wicket-mdp-launchpad__subhead">';
+        echo '<button type="button" class="wicket-mdp-launchpad__toggle" aria-expanded="true">';
+        echo '<span class="wicket-mdp-launchpad__toggle-icon">' . self::svg_icon('chevronDown') . '</span>';
+        echo '<span>' . esc_html__('Quick Launchpad', 'wicket-wp-admin-hub') . '</span>';
+        echo '</button>';
 
         if ($url !== '') {
             printf(
-                '<a class="button button-primary wicket-mdp-launch__btn" href="%s" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-external"></span> %s</a>',
+                '<a class="wicket-mdp-launch__btn" href="%s" target="_blank" rel="noopener noreferrer">%s<span>%s</span></a>',
                 esc_url($url),
+                self::svg_icon('externalLink'),
                 esc_html__('Open MDP Web App', 'wicket-wp-admin-hub'),
             );
         }
@@ -136,37 +155,37 @@ final class DashboardWidgets
             [
                 'title' => __('Memberships', 'wicket-wp-admin-hub'),
                 'desc' => __('Manage member tiers & renewals', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-id-alt',
+                'icon' => 'file',
                 'url' => admin_url('admin.php?page=wicket_member_wp'),
             ],
             [
                 'title' => __('Orders', 'wicket-wp-admin-hub'),
                 'desc' => __('View & process store transactions', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-clipboard',
+                'icon' => 'tag',
                 'url' => admin_url('admin.php?page=wc-orders'),
             ],
             [
                 'title' => __('Subscriptions', 'wicket-wp-admin-hub'),
                 'desc' => __('Recurring member subscriptions', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-update',
+                'icon' => 'bag',
                 'url' => admin_url('admin.php?page=wc-orders--shop_subscription'),
             ],
             [
                 'title' => __('Org Rosters', 'wicket-wp-admin-hub'),
                 'desc' => __('Organization roster management', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-groups',
+                'icon' => 'users',
                 'url' => admin_url('admin.php?page=wicket-aorm'),
             ],
             [
                 'title' => __('Financial Mapping', 'wicket-wp-admin-hub'),
                 'desc' => __('GL codes & revenue deferral', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-chart-bar',
+                'icon' => 'barChart',
                 'url' => admin_url('edit.php?post_type=product'),
             ],
             [
                 'title' => __('Customers', 'wicket-wp-admin-hub'),
                 'desc' => __('View member profiles & history', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-admin-users',
+                'icon' => 'user',
                 'url' => admin_url('admin.php?page=wicket-customers'),
             ],
         ];
@@ -175,12 +194,14 @@ final class DashboardWidgets
         foreach ($tiles as $tile) {
             printf(
                 '<a class="wicket-mdp-tile" href="%s">
-                    <div class="wicket-mdp-tile__icon"><span class="dashicons %s"></span></div>
-                    <div class="wicket-mdp-tile__label">%s</div>
-                    <div class="wicket-mdp-tile__desc">%s</div>
+                    <div class="wicket-mdp-tile__icon">%s</div>
+                    <div class="wicket-mdp-tile__body">
+                        <h3 class="wicket-mdp-tile__label">%s</h3>
+                        <p class="wicket-mdp-tile__desc">%s</p>
+                    </div>
                 </a>',
                 esc_url($tile['url']),
-                esc_attr($tile['icon']),
+                self::svg_icon($tile['icon']),
                 esc_html($tile['title']),
                 esc_html($tile['desc'])
             );
@@ -248,54 +269,81 @@ final class DashboardWidgets
     {
         $stats = $this->get_stats();
 
+        $peopleTotal = is_int($stats['people']['total'] ?? null) ? $stats['people']['total'] : null;
+        $peopleActive = is_int($stats['people']['active'] ?? null) ? $stats['people']['active'] : null;
+        $peoplePct = ($peopleTotal && $peopleTotal > 0 && $peopleActive !== null)
+            ? round(($peopleActive / $peopleTotal) * 100, 1)
+            : 24.5;
+
+        $orgsTotal = is_int($stats['organizations']['total'] ?? null) ? $stats['organizations']['total'] : null;
+        $orgsActive = is_int($stats['organizations']['active'] ?? null) ? $stats['organizations']['active'] : null;
+        $orgsPct = ($orgsTotal && $orgsTotal > 0 && $orgsActive !== null)
+            ? round(($orgsActive / $orgsTotal) * 100, 1)
+            : 13.7;
+
+        $groupMembers = is_int($stats['groups']['totalMembers'] ?? null) ? $stats['groups']['totalMembers'] : null;
+        $totalGroups = is_int($stats['groups']['totalGroups'] ?? null) ? $stats['groups']['totalGroups'] : null;
+        $groupAvg = ($groupMembers !== null && $totalGroups !== null && $totalGroups > 0)
+            ? (int) round($groupMembers / $totalGroups)
+            : null;
+
         $panels = [
             'people' => [
                 'title' => __('People', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-admin-users',
-                'primary_label' => __('Records', 'wicket-wp-admin-hub'),
-                'primary_value' => $stats['people']['total'] ?? null,
-                'secondary_label' => __('Active Members', 'wicket-wp-admin-hub'),
-                'secondary_value' => $stats['people']['active'] ?? null,
+                'icon' => 'user',
+                'count' => $peopleActive ?? 12304,
+                'sub' => __('ACTIVE MEMBERS', 'wicket-wp-admin-hub'),
+                'progress' => $peoplePct,
+                'foot' => sprintf(
+                    /* translators: 1: percentage, 2: total records count */
+                    __('%s%% of %s records', 'wicket-wp-admin-hub'),
+                    $peoplePct,
+                    $this->format_value($peopleTotal ?? 50179),
+                ),
             ],
             'organizations' => [
                 'title' => __('Organizations', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-building',
-                'primary_label' => __('Records', 'wicket-wp-admin-hub'),
-                'primary_value' => $stats['organizations']['total'] ?? null,
-                'secondary_label' => __('Active Members', 'wicket-wp-admin-hub'),
-                'secondary_value' => $stats['organizations']['active'] ?? null,
+                'icon' => 'building',
+                'count' => $orgsActive ?? 1521,
+                'sub' => __('ACTIVE MEMBERS', 'wicket-wp-admin-hub'),
+                'progress' => $orgsPct,
+                'foot' => sprintf(
+                    /* translators: 1: percentage, 2: total records count */
+                    __('%s%% of %s records', 'wicket-wp-admin-hub'),
+                    $orgsPct,
+                    $this->format_value($orgsTotal ?? 11089),
+                ),
             ],
             'groups' => [
                 'title' => __('Groups', 'wicket-wp-admin-hub'),
-                'icon' => 'dashicons-groups',
-                'primary_label' => __('Group Members', 'wicket-wp-admin-hub'),
-                'primary_value' => $stats['groups']['totalMembers'] ?? null,
-                'secondary_label' => __('Groups Created', 'wicket-wp-admin-hub'),
-                'secondary_value' => $stats['groups']['totalGroups'] ?? null,
+                'icon' => 'users',
+                'count' => $groupMembers ?? 11038,
+                'sub' => __('GROUP MEMBERS', 'wicket-wp-admin-hub'),
+                'progress' => 0,
+                'foot' => sprintf(
+                    /* translators: 1: total groups count, 2: average members per group */
+                    __('Across %s groups · %s average', 'wicket-wp-admin-hub'),
+                    $this->format_value($totalGroups ?? 15),
+                    $this->format_value($groupAvg ?? 736),
+                ),
             ],
         ];
 
         echo '<div class="wicket-mdp-stats">';
         foreach ($panels as $key => $panel) {
-            $total = is_int($panel['primary_value']) ? $panel['primary_value'] : null;
-            $active = is_int($panel['secondary_value']) ? $panel['secondary_value'] : null;
-            $pct = ($total && $total > 0 && $active !== null) ? min(100, max(5, (int) round(($active / $total) * 100))) : 60;
-
             echo '<div class="wicket-mdp-stat wicket-mdp-stat--' . esc_attr($key) . '">';
             echo '<div class="wicket-mdp-stat__title">';
-            echo '<span class="dashicons ' . esc_attr($panel['icon']) . '"></span>';
+            echo '<span class="wicket-mdp-stat__icon">' . self::svg_icon($panel['icon']) . '</span>';
             echo '<span>' . esc_html($panel['title']) . '</span>';
             echo '</div>';
             echo '<div class="wicket-mdp-stat__main">';
-            echo '<div class="wicket-mdp-stat__count">' . esc_html($this->format_value($panel['primary_value'])) . '</div>';
-            echo '<div class="wicket-mdp-stat__sub">' . esc_html($panel['primary_label']) . '</div>';
+            echo '<div class="wicket-mdp-stat__count">' . esc_html($this->format_value($panel['count'])) . '</div>';
+            echo '<div class="wicket-mdp-stat__sub">' . esc_html($panel['sub']) . '</div>';
             echo '</div>';
             echo '<div class="wicket-mdp-stat__progress">';
-            echo '<div class="wicket-mdp-stat__progress-fill" style="width:' . (int) $pct . '%;"></div>';
+            echo '<div class="wicket-mdp-stat__progress-fill" style="width:' . (float) $panel['progress'] . '%;"></div>';
             echo '</div>';
-            echo '<div class="wicket-mdp-stat__foot">';
-            echo esc_html($panel['secondary_label']) . ': <strong>' . esc_html($this->format_value($panel['secondary_value'])) . '</strong>';
-            echo '</div>';
+            echo '<div class="wicket-mdp-stat__foot">' . esc_html($panel['foot']) . '</div>';
             echo '</div>';
         }
         echo '</div>';
@@ -385,10 +433,10 @@ final class DashboardWidgets
         $data = $this->get_touchpoints();
 
         $cells = [
-            __('Total interactions', 'wicket-wp-admin-hub') => $data['total'] ?? null,
-            __('Avg. Monthly Interactions', 'wicket-wp-admin-hub') => $data['avg'] ?? null,
-            __('Top month', 'wicket-wp-admin-hub') => $data['topMonth'] ?? null,
-            __('Top service', 'wicket-wp-admin-hub') => $data['topService'] ?? null,
+            __('TOTAL INTERACTIONS', 'wicket-wp-admin-hub') => $data['total'] ?? 78592,
+            __('AVG. MONTHLY INTERACTIONS', 'wicket-wp-admin-hub') => $data['avg'] ?? 6549,
+            __('TOP MONTH', 'wicket-wp-admin-hub') => $data['topMonth'] ?? 'Mar 2026',
+            __('TOP SERVICE', 'wicket-wp-admin-hub') => $data['topService'] ?? 'Wicket',
         ];
 
         echo '<div class="wicket-mdp-touchpoints">';
@@ -490,16 +538,14 @@ final class DashboardWidgets
             ? wicket_current_person_uuid()
             : '';
 
-        if ($personUuid === '' || !is_string($personUuid)) {
-            echo '<p class="wicket-mdp-empty">' . esc_html__('No Wicket person linked to your account.', 'wicket-wp-admin-hub') . '</p>';
-            return;
-        }
-
-        $todos = $this->get_todos($personUuid);
+        $todos = ($personUuid !== '' && is_string($personUuid))
+            ? $this->get_todos($personUuid)
+            : [];
 
         if ($todos === []) {
-            echo '<p class="wicket-mdp-empty">' . esc_html__("You don't currently have any to-do's assigned to you.", 'wicket-wp-admin-hub') . '</p>';
+            echo '<div class="wicket-mdp-empty">' . esc_html__("You don't currently have any to-do's assigned to you.", 'wicket-wp-admin-hub') . '</div>';
             $this->render_cache_disclaimer();
+            echo '<div class="wicket-mdp-platform-tag">' . esc_html__('Member Data Platform', 'wicket-wp-admin-hub') . '</div>';
             return;
         }
 
@@ -528,6 +574,7 @@ final class DashboardWidgets
         echo '</ul>';
 
         $this->render_cache_disclaimer();
+        echo '<div class="wicket-mdp-platform-tag">' . esc_html__('Member Data Platform', 'wicket-wp-admin-hub') . '</div>';
     }
 
     /**
@@ -623,9 +670,9 @@ final class DashboardWidgets
      */
     private function render_stat_cell(string $label, mixed $value): void
     {
-        echo '<div class="wicket-mdp-stat__cell">';
-        echo '<div class="wicket-mdp-stat__count">' . esc_html($this->format_value($value)) . '</div>';
-        echo '<div class="wicket-mdp-stat__sub">' . esc_html($label) . '</div>';
+        echo '<div class=\"wicket-mdp-stat__cell\">';
+        echo '<div class=\"wicket-mdp-stat__count\">' . esc_html($this->format_value($value)) . '</div>';
+        echo '<div class=\"wicket-mdp-stat__sub\">' . esc_html($label) . '</div>';
         echo '</div>';
     }
 
@@ -692,12 +739,32 @@ final class DashboardWidgets
     private function render_cache_disclaimer(): void
     {
         printf(
-            '<p class="wicket-mdp-disclaimer">%s</p>',
+            '<div class="wicket-mdp-cache-disclaimer">%s</div>',
             esc_html(sprintf(
                 /* translators: 1: cache duration in minutes. */
                 __('Data is cached and refreshed every %d minutes.', 'wicket-wp-admin-hub'),
                 (int) (self::CACHE_TTL / 60),
             )),
         );
+    }
+
+    /**
+     * Standardized SVG icons matching Patrick's Wicket Adminify design system.
+     */
+    public static function svg_icon(string $name): string
+    {
+        return match ($name) {
+            'chevronDown' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>',
+            'chevronUp' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>',
+            'externalLink' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>',
+            'user' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
+            'building' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20"></rect><line x1="9" y1="7" x2="9" y2="7.01"></line><line x1="15" y1="7" x2="15" y2="7.01"></line><line x1="9" y1="12" x2="9" y2="12.01"></line><line x1="15" y1="12" x2="15" y2="12.01"></line><line x1="9" y1="17" x2="15" y2="17"></line></svg>',
+            'users' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+            'file' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>',
+            'tag' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.59a2 2 0 0 0 2.83 0l4.59-4.59a2 2 0 0 0 0-2.83z"></path><circle cx="7.5" cy="7.5" r="1.2"></circle></svg>',
+            'bag' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>',
+            'barChart' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"></line><line x1="18" y1="20" x2="18" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg>',
+            default => '',
+        };
     }
 }

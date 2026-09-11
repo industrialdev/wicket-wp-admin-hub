@@ -95,10 +95,11 @@ class Assets
         // Modular JS Script Handles
         wp_register_script('wicket-admin-hub-theme', WICKET_ADMIN_HUB_URL . 'assets/js/modules/theme-switcher.js', [], WICKET_ADMIN_HUB_VERSION, true);
         wp_register_script('wicket-admin-hub-notices', WICKET_ADMIN_HUB_URL . 'assets/js/modules/notice-drawer.js', [], WICKET_ADMIN_HUB_VERSION, true);
+        wp_register_script('wicket-admin-hub-dashboard', WICKET_ADMIN_HUB_URL . 'assets/js/modules/dashboard.js', [], WICKET_ADMIN_HUB_VERSION, true);
         wp_register_script(
             'wicket-admin-hub',
             WICKET_ADMIN_HUB_URL . 'assets/js/admin.js',
-            ['wicket-admin-hub-theme', 'wicket-admin-hub-notices'],
+            ['wicket-admin-hub-theme', 'wicket-admin-hub-notices', 'wicket-admin-hub-dashboard'],
             WICKET_ADMIN_HUB_VERSION,
             true
         );

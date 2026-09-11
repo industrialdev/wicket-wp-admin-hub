@@ -13,6 +13,9 @@
       if (typeof window.WicketAdminHub.initNoticeDrawer === 'function') {
         window.WicketAdminHub.initNoticeDrawer();
       }
+      if (typeof window.WicketAdminHub.initDashboard === 'function') {
+        window.WicketAdminHub.initDashboard();
+      }
     }
   });
 })();
