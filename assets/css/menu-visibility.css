@@ -271,6 +271,24 @@ body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-
   z-index: 9999 !important;
 }
 
+/* Hover bridge: invisible strip spanning the 8px gap (plus the panel's
+   border row) between the parent item and the flyout. The strip belongs
+   to the submenu element, so the pointer never leaves the hover chain
+   while traveling across the gap. A few px of overlap on the sidebar
+   and above/below the panel make diagonal travel safe too. */
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):hover > .wp-submenu::before,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu::before,
+body.folded #adminmenu li.wp-has-submenu:hover > .wp-submenu::before,
+body.folded #adminmenu li.wp-has-submenu.opensub > .wp-submenu::before {
+  content: '';
+  position: absolute;
+  left: -15px;
+  top: -10px;
+  width: 15px;
+  height: calc(100% + 20px);
+  background: transparent;
+}
+
 /* Group title: the parent menu name, uppercase and muted (mockup). */
 body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu .wp-submenu-head,
 body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu .wp-submenu-head {
