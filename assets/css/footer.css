@@ -1,0 +1,15 @@
+/* ============================================================
+   WICKET ADMIN HUB — FOOTER
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/footer.css
+   ============================================================ */
+
+/* Hide default WordPress footer credits */
+#footer-left {
+  display: none !important;
+}
+
+#footer-upgrade {
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+}

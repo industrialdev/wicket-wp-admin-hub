@@ -1,0 +1,156 @@
+/* ============================================================
+   WICKET ADMIN HUB — SIDEBAR NAVIGATION (#adminmenuback, #adminmenu)
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/sidebar.css
+   ============================================================ */
+
+#adminmenuback,
+#adminmenuwrap,
+#adminmenu {
+  width: 234px !important;
+  background: var(--sidebar-bg) !important;
+}
+
+#adminmenuback {
+  border-right: 1px solid var(--border-light) !important;
+}
+
+body.folded #adminmenuback,
+body.folded #adminmenuwrap,
+body.folded #adminmenu {
+  width: 52px !important;
+}
+
+#adminmenu {
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+}
+
+#adminmenu li.menu-top {
+  margin: 2px 8px !important;
+  border-radius: 8px !important;
+  transition: background 0.15s ease;
+}
+
+#adminmenu a.menu-top {
+  color: var(--sidebar-text) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  min-height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#adminmenu .wp-menu-image {
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-right: 8px !important;
+  float: none !important;
+}
+
+#adminmenu .wp-menu-image::before,
+#adminmenu div.wp-menu-image {
+  color: var(--sidebar-icon-color) !important;
+  font-size: 18px !important;
+  padding: 0 !important;
+}
+
+#adminmenu li.menu-top:hover,
+#adminmenu li.opensub > a.menu-top {
+  background: var(--sidebar-hover-bg) !important;
+}
+
+#adminmenu li.menu-top:hover a,
+#adminmenu li.opensub > a.menu-top {
+  color: var(--sidebar-hover-text) !important;
+}
+
+#adminmenu li.menu-top:hover .wp-menu-image::before {
+  color: var(--sidebar-hover-text) !important;
+}
+
+/* Active menu item */
+#adminmenu li.current,
+#adminmenu li.wp-has-current-submenu {
+  background: var(--sidebar-active-bg) !important;
+  border-radius: 8px !important;
+}
+
+#adminmenu li.current > a.menu-top,
+#adminmenu li.wp-has-current-submenu > a.menu-top {
+  background: transparent !important;
+  color: var(--sidebar-text-active) !important;
+  font-weight: 600 !important;
+}
+
+#adminmenu li.current .wp-menu-image::before,
+#adminmenu li.wp-has-current-submenu .wp-menu-image::before {
+  color: var(--sidebar-icon-active-color) !important;
+}
+
+/* Submenu flyout */
+#adminmenu .wp-submenu {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-panel) !important;
+  padding: 6px 0 !important;
+  min-width: 190px !important;
+}
+
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:hover .wp-submenu,
+#adminmenu li.wp-has-current-submenu:hover .wp-submenu {
+  left: 234px !important;
+}
+
+body.folded #adminmenu li.wp-has-submenu:hover .wp-submenu {
+  left: 52px !important;
+}
+
+#adminmenu .wp-submenu a {
+  color: var(--sidebar-text) !important;
+  font-size: 13px !important;
+  padding: 6px 16px !important;
+}
+
+#adminmenu .wp-submenu a:hover,
+#adminmenu .wp-submenu a:focus {
+  background: var(--sidebar-hover-bg) !important;
+  color: var(--sidebar-hover-text) !important;
+}
+
+#adminmenu .wp-submenu li.current a {
+  color: var(--sidebar-text-active) !important;
+  font-weight: 600 !important;
+}
+
+#adminmenu .wp-menu-separator {
+  height: 1px !important;
+  background: var(--border-light) !important;
+  margin: 8px 12px !important;
+}
+
+#adminmenu .awaiting-mod,
+#adminmenu .update-plugins {
+  background: var(--sidebar-badge-bg) !important;
+  color: var(--sidebar-badge-text) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  font-size: 11px !important;
+}
+
+/* Collapse sidebar button */
+#collapse-button {
+  color: var(--sidebar-text) !important;
+}
+
+#collapse-button:hover,
+#collapse-button:focus {
+  color: var(--sidebar-hover-text) !important;
+  background: var(--sidebar-hover-bg) !important;
+}

@@ -1,0 +1,78 @@
+/* ============================================================
+   WICKET ADMIN HUB — BUTTONS & CTAS
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/buttons.css
+   ============================================================ */
+
+.button-primary,
+.page-title-action,
+.add-new-h2,
+input[type="submit"].button-primary {
+  background: var(--btn-primary-bg) !important;
+  border: 1px solid var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border-radius: var(--btn-radius, 5px) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 8px 16px !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, transform 0.08s ease !important;
+}
+
+.button-primary:hover,
+.button-primary:focus,
+.page-title-action:hover,
+.page-title-action:focus,
+.add-new-h2:hover,
+.add-new-h2:focus,
+input[type="submit"].button-primary:hover,
+input[type="submit"].button-primary:focus {
+  background: var(--btn-primary-hover-bg) !important;
+  border-color: var(--btn-primary-hover-bg) !important;
+  color: var(--btn-primary-text) !important;
+  transform: none !important;
+}
+
+.button-primary:active,
+.page-title-action:active,
+.add-new-h2:active,
+input[type="submit"].button-primary:active {
+  background: var(--btn-primary-active-bg) !important;
+  border-color: var(--btn-primary-active-bg) !important;
+  transform: scale(0.98) !important;
+}
+
+.button-secondary,
+.button:not(.button-primary) {
+  background: var(--btn-outline-bg) !important;
+  border: 1px solid var(--btn-outline-border) !important;
+  color: var(--btn-outline-text) !important;
+  border-radius: var(--btn-radius, 5px) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 8px 16px !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+
+.button-secondary:hover,
+.button-secondary:focus,
+.button:not(.button-primary):hover,
+.button:not(.button-primary):focus {
+  background: var(--btn-outline-hover-bg) !important;
+  color: var(--btn-outline-text) !important;
+  border-color: var(--btn-outline-border) !important;
+  text-decoration: none !important;
+}
+
+.button-secondary:active,
+.button:not(.button-primary):active {
+  background: var(--btn-outline-active-bg) !important;
+  transform: scale(0.98) !important;
+}

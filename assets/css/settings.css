@@ -1,0 +1,112 @@
+/* ============================================================
+   WICKET ADMIN HUB — SETTINGS PAGE & TABS
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/settings.css
+   ============================================================ */
+
+.wicket-settings-section-header {
+  margin: 16px 0 10px;
+}
+
+.wicket-settings-section-header h2 {
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  color: var(--white) !important;
+  margin: 0 !important;
+}
+
+.wicket-settings-accent-bar {
+  width: 40px;
+  height: var(--accent-bar-height, 3px);
+  background: var(--yellow);
+  border-radius: var(--wk-radius-xs, 2px);
+  margin: 10px 0 16px;
+}
+
+.wicket-settings-card {
+  background: var(--card-bg-solid);
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--card-radius, 12px);
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.wicket-settings-card__row {
+  display: flex;
+  gap: 24px;
+  padding: 14px 0;
+  align-items: flex-start;
+}
+
+@media screen and (max-width: 782px) {
+  .wicket-settings-card__row {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+.wicket-settings-card__label {
+  width: 260px;
+  flex-shrink: 0;
+  font-weight: 500;
+  color: var(--white);
+  font-size: 14px;
+}
+
+.wicket-radio-label {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  font-weight: 500;
+  color: var(--white);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.wicket-settings-desc {
+  color: var(--faint);
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+/* Settings Tabs */
+.nav-tab-wrapper,
+.wrap h2.nav-tab-wrapper {
+  border-bottom: 1px solid var(--card-border-color) !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  gap: 6px !important;
+}
+
+.nav-tab {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  padding: 8px 18px !important;
+  border-radius: 8px 8px 0 0 !important;
+  transition: all 0.15s ease !important;
+  margin: 0 !important;
+}
+
+.nav-tab:hover,
+.nav-tab:focus {
+  background: var(--tab-hover-bg) !important;
+  color: var(--tab-hover-text) !important;
+}
+
+.nav-tab-active,
+.nav-tab-active:hover,
+.nav-tab-active:focus {
+  background: var(--card-bg-solid) !important;
+  color: var(--white) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-bottom-color: var(--card-bg-solid) !important;
+  margin-bottom: -1px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}

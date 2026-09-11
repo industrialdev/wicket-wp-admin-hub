@@ -1,0 +1,150 @@
+/* ============================================================
+   WICKET ADMIN HUB — TOP ADMIN BAR (#wpadminbar)
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/adminbar.css
+   ============================================================ */
+
+#wpadminbar {
+  height: 32px !important;
+  min-height: 32px !important;
+  background: var(--wp-adminbar-bg) !important;
+  border-bottom: 1px solid var(--wp-adminbar-border) !important;
+  color: var(--wp-adminbar-text) !important;
+  box-shadow: none !important;
+}
+
+#wpadminbar * {
+  font-family: var(--font) !important;
+}
+
+#wpadminbar .quicklinks .ab-top-secondary {
+  float: right;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon {
+  color: var(--wp-adminbar-text-dim) !important;
+  font-size: 13px !important;
+  line-height: 32px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+}
+
+#wpadminbar li:hover > .ab-item,
+#wpadminbar li.hover > .ab-item,
+#wpadminbar .ab-top-menu > li:hover > .ab-item,
+#wpadminbar .ab-top-menu > li.hover > .ab-item {
+  background: var(--wp-adminbar-hover) !important;
+  color: var(--white) !important;
+}
+
+#wpadminbar .ab-sub-wrapper,
+#wpadminbar ul.ab-submenu {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-panel) !important;
+  padding: 6px 0 !important;
+}
+
+#wpadminbar .ab-submenu a.ab-item {
+  color: var(--white) !important;
+  line-height: 28px !important;
+  height: 28px !important;
+  padding: 0 14px !important;
+}
+
+#wpadminbar .ab-submenu a.ab-item:hover {
+  background: var(--sidebar-hover-bg) !important;
+  color: var(--link) !important;
+}
+
+/* Theme toggle button in admin bar */
+.wicket-adminbar-theme-item {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 6px !important;
+}
+
+.wicket-theme-toggle-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--wp-adminbar-text-dim) !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 3px 4px 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+.wicket-theme-toggle-btn:hover {
+  background: var(--wp-adminbar-hover) !important;
+  color: var(--white) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.wicket-theme-icon-sun,
+.wicket-theme-icon-moon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+}
+
+/* In dark mode default, show Sun icon (switch to light) */
+.wicket-theme-icon-sun {
+  display: flex !important;
+}
+.wicket-theme-icon-moon {
+  display: none !important;
+}
+
+/* In light mode, show Moon icon (switch to dark) */
+:root[data-wk-theme="light"] .wicket-theme-icon-sun {
+  display: none !important;
+}
+:root[data-wk-theme="light"] .wicket-theme-icon-moon {
+  display: flex !important;
+}
+
+/* Notifications badge in top admin bar */
+#wp-admin-bar-wicket-notices a.ab-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+#wp-admin-bar-wicket-notices .ab-icon.dashicons-bell {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--wp-adminbar-text-dim) !important;
+}
+
+.wicket-notices-badge {
+  background: var(--adminbar-badge-bg) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 4px !important;
+  line-height: 1 !important;
+}

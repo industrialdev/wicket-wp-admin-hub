@@ -1,0 +1,83 @@
+/* ============================================================
+   WICKET ADMIN HUB — BASE RESET & CANVAS
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/base.css
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--content-bg) !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+#wpwrap,
+#wpcontent,
+#wpbody,
+#wpbody-content {
+  background: var(--content-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+#wpcontent {
+  margin-left: 234px !important;
+  padding: 20px 24px !important;
+  min-height: 100vh;
+}
+
+body.folded #wpcontent {
+  margin-left: 52px !important;
+}
+
+@media screen and (max-width: 782px) {
+  #wpcontent {
+    margin-left: 0 !important;
+    padding: 12px 14px !important;
+  }
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+  font-weight: 500;
+  font-family: var(--font) !important;
+  color: var(--white);
+}
+
+.wrap h1,
+h1.wp-heading-inline {
+  font-size: 32px !important;
+  font-weight: 300 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
+  color: var(--white) !important;
+  margin-bottom: 20px !important;
+  display: inline-block !important;
+}
+
+.wrap h2 {
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  color: var(--white) !important;
+  margin-top: 10px !important;
+  margin-bottom: 12px !important;
+}

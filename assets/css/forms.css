@@ -1,0 +1,44 @@
+/* ============================================================
+   WICKET ADMIN HUB — FORM CONTROLS & INPUTS
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/forms.css
+   ============================================================ */
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="date"],
+textarea,
+select {
+  font-family: var(--font) !important;
+  font-size: 13px !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: var(--input-radius, 6px) !important;
+  color: var(--field-text) !important;
+  background: var(--field-bg) !important;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--purple-35) !important;
+  border-color: var(--link) !important;
+  box-shadow: none !important;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--check-accent) !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-right: 8px !important;
+  vertical-align: -3px !important;
+}

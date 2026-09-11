@@ -1,0 +1,278 @@
+/* ============================================================
+   WICKET ADMIN HUB — DASHBOARD WIDGETS
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/dashboard.css
+   ============================================================ */
+
+/* Overview Widget (3 stat cards) */
+.wicket-mdp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+@media screen and (max-width: 900px) {
+  .wicket-mdp-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wicket-mdp-stat {
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--card-radius, 12px);
+  padding: 18px 20px;
+  background: var(--card-tint-bg);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wicket-mdp-stat:hover {
+  border-color: var(--card-hover-border);
+  transform: translateY(-2px);
+}
+
+.wicket-mdp-stat__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 14px;
+  color: var(--white);
+}
+
+.wicket-mdp-stat__title .dashicons {
+  color: var(--launchpad-icon-color);
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.wicket-mdp-stat__count {
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.wicket-mdp-stat__sub {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stat-label);
+  margin-top: 6px;
+}
+
+.wicket-mdp-stat__progress {
+  height: 5px;
+  border-radius: var(--progress-radius, 999px);
+  background: var(--progress-track);
+  margin: 16px 0 12px;
+  overflow: hidden;
+}
+
+.wicket-mdp-stat__progress-fill {
+  height: 100%;
+  background: var(--progress-fill);
+  border-radius: var(--progress-radius, 999px);
+  transition: width 0.3s ease;
+}
+
+.wicket-mdp-stat__foot {
+  font-size: 12px;
+  color: var(--stat-label);
+}
+
+.wicket-mdp-stat__foot strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Quick Launchpad Widget */
+.wicket-mdp-launchpad {
+  display: flex;
+  flex-direction: column;
+}
+
+.wicket-mdp-launchpad__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border-color);
+  padding: 16px 20px;
+}
+
+.wicket-mdp-launchpad__title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wicket-mdp-launch__btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 8px 16px !important;
+  border: 1px solid var(--btn-outline-border) !important;
+  border-radius: var(--btn-radius, 5px) !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  color: var(--btn-outline-text) !important;
+  background: var(--btn-outline-bg) !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.wicket-mdp-launch__btn:hover {
+  background: var(--btn-outline-hover-bg) !important;
+  color: var(--btn-outline-text) !important;
+  text-decoration: none !important;
+}
+
+.wicket-mdp-launchpad__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 20px;
+}
+
+@media screen and (max-width: 900px) {
+  .wicket-mdp-launchpad__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .wicket-mdp-launchpad__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wicket-mdp-tile {
+  border: 1px solid var(--card-border-color);
+  border-radius: var(--card-radius, 12px);
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  background: var(--card-tint-bg);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wicket-mdp-tile:hover {
+  border-color: var(--card-hover-border);
+  transform: translateY(-2px);
+  text-decoration: none !important;
+}
+
+.wicket-mdp-tile__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--card-icon-chip-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--launchpad-icon-color);
+  font-size: 20px;
+}
+
+.wicket-mdp-tile__icon .dashicons {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.wicket-mdp-tile__label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--white);
+}
+
+.wicket-mdp-tile__desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* Touchpoints Widget */
+.wicket-mdp-touchpoints {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 24px 20px;
+  text-align: center;
+}
+
+@media screen and (max-width: 782px) {
+  .wicket-mdp-touchpoints {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.wicket-mdp-touchpoints__value {
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.wicket-mdp-touchpoints__label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--stat-label);
+  margin-top: 6px;
+}
+
+/* My To-Do's Widget */
+.wicket-mdp-todos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.wicket-mdp-todos__item {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.wicket-mdp-todos__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
+}
+
+.wicket-mdp-todos__meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--stat-label);
+}
+
+.wicket-mdp-empty {
+  padding: 20px;
+  color: var(--text-secondary);
+  margin: 0;
+  font-size: 13px;
+}
+
+.wicket-mdp-cache-disclaimer {
+  padding: 12px 20px 18px;
+  color: var(--faint);
+  font-size: 12px;
+  font-style: italic;
+}

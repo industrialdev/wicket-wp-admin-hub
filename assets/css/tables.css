@@ -1,0 +1,225 @@
+/* ============================================================
+   WICKET ADMIN HUB — TABLES & WOOCOMMERCE ORDER LISTS
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/tables.css
+   ============================================================ */
+
+.wp-list-table,
+table.widefat {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: var(--table-radius, 12px) !important;
+  box-shadow: var(--shadow-card) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
+}
+
+.wp-list-table thead th,
+table.widefat thead th {
+  background: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 10px 12px !important;
+  border-bottom: 1px solid var(--card-border-color) !important;
+  border-top: none !important;
+  white-space: nowrap !important;
+}
+
+.wp-list-table thead th a,
+table.widefat thead th a {
+  color: var(--table-head-text) !important;
+}
+
+.wp-list-table thead th.sorted a {
+  color: var(--th-sort-active) !important;
+}
+
+.wp-list-table thead th .sorting-indicators {
+  color: var(--th-sort-idle) !important;
+}
+
+.wp-list-table tfoot th,
+table.widefat tfoot th {
+  background: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+  border-top: 1px solid var(--card-border-color) !important;
+  border-bottom: none !important;
+}
+
+.wp-list-table tbody tr,
+table.widefat tbody tr {
+  background: transparent !important;
+}
+
+.wp-list-table tbody tr:nth-child(even),
+table.widefat tbody tr:nth-child(even) {
+  background: var(--table-row-alt-bg) !important;
+}
+
+.wp-list-table tbody tr:hover,
+table.widefat tbody tr:hover {
+  background: var(--card-tint-bg) !important;
+}
+
+.wp-list-table tbody td,
+table.widefat tbody td {
+  padding: 12px !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  border-top: none !important;
+  color: var(--muted) !important;
+  font-size: 13px !important;
+  vertical-align: middle !important;
+}
+
+.wp-list-table .row-title,
+.wp-list-table td.column-primary strong a {
+  color: var(--link) !important;
+  font-weight: 600 !important;
+}
+
+.row-actions {
+  color: var(--faint) !important;
+  padding: 4px 0 0 !important;
+}
+
+.row-actions a {
+  color: var(--link) !important;
+}
+
+.row-actions .trash a {
+  color: var(--coral) !important;
+}
+
+/* Subsubsub navigation links */
+.subsubsub {
+  color: var(--filter-link-color) !important;
+  font-size: 13px !important;
+  margin: 12px 0 !important;
+}
+
+.subsubsub a {
+  color: var(--filter-link-color) !important;
+  text-decoration: none !important;
+}
+
+.subsubsub a:hover {
+  color: var(--link-hover) !important;
+  text-decoration: underline !important;
+}
+
+.subsubsub a.current {
+  color: var(--filter-active) !important;
+  font-weight: 600 !important;
+}
+
+.subsubsub .count {
+  color: inherit !important;
+}
+
+/* Status pills */
+mark.order-status,
+.order-status,
+.status-pill,
+.column-status mark,
+.column-order_status mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: var(--tag-radius, 4px) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border: none !important;
+  text-transform: capitalize !important;
+}
+
+.status-completed,
+mark.order-status.status-completed,
+.status-pill--completed {
+  background: var(--status-completed-bg) !important;
+  color: var(--status-completed-text) !important;
+}
+
+.status-pending,
+.status-pending-payment,
+mark.order-status.status-pending,
+.status-pill--pending {
+  background: var(--status-pending-bg) !important;
+  color: var(--status-pending-text) !important;
+}
+
+.status-processing,
+mark.order-status.status-processing,
+.status-pill--processing {
+  background: var(--status-processing-bg) !important;
+  color: var(--status-processing-text) !important;
+}
+
+.status-on-hold,
+mark.order-status.status-on-hold,
+.status-pill--on-hold,
+.status-pill--onhold {
+  background: var(--status-onhold-bg) !important;
+  color: var(--status-onhold-text) !important;
+}
+
+.status-cancelled,
+mark.order-status.status-cancelled,
+.status-pill--cancelled {
+  background: var(--status-cancelled-bg) !important;
+  color: var(--status-cancelled-text) !important;
+}
+
+.status-refunded,
+mark.order-status.status-refunded,
+.status-pill--refunded {
+  background: var(--status-refunded-bg) !important;
+  color: var(--status-refunded-text) !important;
+}
+
+.status-failed,
+mark.order-status.status-failed,
+.status-pill--failed {
+  background: var(--status-cancelled-bg) !important;
+  color: var(--coral) !important;
+}
+
+/* Tablenav & pagination */
+.tablenav {
+  height: auto !important;
+  margin: 14px 0 !important;
+  padding: 0 !important;
+}
+
+.tablenav .actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.tablenav-pages .pagination-links a.button,
+.tablenav-pages .pagination-links .tablenav-pages-navspan.button {
+  height: 32px !important;
+  width: 32px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: var(--btn-radius, 5px) !important;
+  border: 1px solid var(--field-border) !important;
+  background-color: var(--field-bg) !important;
+  color: var(--field-text) !important;
+}
+
+.tablenav-pages .paging-input .current-page {
+  height: 30px !important;
+  min-width: 34px !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: var(--btn-radius, 5px) !important;
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  font-size: 13px !important;
+  text-align: center !important;
+}
