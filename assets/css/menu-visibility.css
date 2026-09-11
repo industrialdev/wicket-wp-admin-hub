@@ -128,8 +128,8 @@
 }
 
 /* Inline (expanded) submenu: free-standing pills beneath the parent,
-   small gap above, child labels aligned with the parent label
-   (parent label x = padding 12 + icon 24 + gap 10 = 46). */
+   full pill width, no extra gap, child labels aligned with the parent
+   label (parent label x = padding 12 + icon 24 + gap 10 = 46). */
 #adminmenu li.wp-menu-open > .wp-submenu {
   position: relative !important;
   left: 0 !important;
@@ -138,8 +138,8 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 0 10px 6px !important;
-  margin: 4px 0 0 !important;
+  padding: 0 0 6px !important;
+  margin: 0 !important;
   min-width: 0 !important;
   width: auto !important;
 }
@@ -156,7 +156,7 @@
 #adminmenu li.wp-menu-open > .wp-submenu a {
   display: block !important;
   width: auto !important;
-  padding: 8px 10px 8px 36px !important;
+  padding: 8px 10px 8px 46px !important;
   margin: 0 !important;
   border-radius: 8px !important;
   font-weight: 500 !important;
@@ -263,8 +263,8 @@ body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu {
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 0 10px 6px !important;
-  margin: 4px 0 0 !important;
+  padding: 0 0 6px !important;
+  margin: 0 !important;
   min-width: 0 !important;
   width: auto !important;
 }
@@ -284,7 +284,7 @@ body:not(.folded) #adminmenu li.opensub > .wp-submenu a,
 body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu a {
   display: block !important;
   width: auto !important;
-  padding: 8px 10px 8px 36px !important;
+  padding: 8px 10px 8px 46px !important;
   margin: 0 !important;
   border-radius: 8px !important;
   font-weight: 500 !important;
