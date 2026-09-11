@@ -241,6 +241,49 @@
   color: var(--sidebar-text-active) !important;
 }
 
+/* WP core pads .wp-menu-name (8px 8px 8px 36px), which pushes the label
+   far from the icon. The flex anchor controls spacing; reset it. */
+#adminmenu .wp-menu-name {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Unfolded sidebar has no flyouts: hovering a parent must keep the
+   submenu inline, exactly like the open state. (Folded mode keeps
+   the boxed flyout from sidebar.css.) */
+body:not(.folded) #adminmenu li.opensub > .wp-submenu,
+body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu {
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 10px 6px !important;
+  margin: 4px 0 0 !important;
+  min-width: 0 !important;
+}
+
+body:not(.folded) #adminmenu li.opensub > .wp-submenu li,
+body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu li {
+  margin: 2px 0 0 !important;
+  padding: 0 !important;
+}
+
+body:not(.folded) #adminmenu li.opensub > .wp-submenu li:first-child,
+body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu li:first-child {
+  margin-top: 0 !important;
+}
+
+body:not(.folded) #adminmenu li.opensub > .wp-submenu a,
+body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu a {
+  padding: 8px 10px 8px 36px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+  font-weight: 500 !important;
+}
+
 /* --- Per-item mask images (Feather 24x24, stroke 2) --- */
 #menu-dashboard .wp-menu-image {
   -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") !important;

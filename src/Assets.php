@@ -75,32 +75,32 @@ class Assets
         }
 
         // Modular CSS Design System Handles
-        wp_register_style('wicket-admin-hub-master', WICKET_ADMIN_HUB_URL . 'assets/css/master.css', [], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-tokens', WICKET_ADMIN_HUB_URL . 'assets/css/master.css', [], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-base', WICKET_ADMIN_HUB_URL . 'assets/css/base.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-adminbar', WICKET_ADMIN_HUB_URL . 'assets/css/adminbar.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-sidebar', WICKET_ADMIN_HUB_URL . 'assets/css/sidebar.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-cards', WICKET_ADMIN_HUB_URL . 'assets/css/cards.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-dashboard', WICKET_ADMIN_HUB_URL . 'assets/css/dashboard.css', ['wicket-admin-hub-cards'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-tables', WICKET_ADMIN_HUB_URL . 'assets/css/tables.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-buttons', WICKET_ADMIN_HUB_URL . 'assets/css/buttons.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-forms', WICKET_ADMIN_HUB_URL . 'assets/css/forms.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-settings', WICKET_ADMIN_HUB_URL . 'assets/css/settings.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-notices', WICKET_ADMIN_HUB_URL . 'assets/css/notices.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
-        wp_register_style('wicket-admin-hub-footer', WICKET_ADMIN_HUB_URL . 'assets/css/footer.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
+        wp_register_style('wicket-admin-hub-master', WICKET_ADMIN_HUB_URL . 'assets/css/master.css', [], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-tokens', WICKET_ADMIN_HUB_URL . 'assets/css/master.css', [], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-base', WICKET_ADMIN_HUB_URL . 'assets/css/base.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-adminbar', WICKET_ADMIN_HUB_URL . 'assets/css/adminbar.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-sidebar', WICKET_ADMIN_HUB_URL . 'assets/css/sidebar.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-cards', WICKET_ADMIN_HUB_URL . 'assets/css/cards.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-dashboard', WICKET_ADMIN_HUB_URL . 'assets/css/dashboard.css', ['wicket-admin-hub-cards'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-tables', WICKET_ADMIN_HUB_URL . 'assets/css/tables.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-buttons', WICKET_ADMIN_HUB_URL . 'assets/css/buttons.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-forms', WICKET_ADMIN_HUB_URL . 'assets/css/forms.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-settings', WICKET_ADMIN_HUB_URL . 'assets/css/settings.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-notices', WICKET_ADMIN_HUB_URL . 'assets/css/notices.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-footer', WICKET_ADMIN_HUB_URL . 'assets/css/footer.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
 
         // Aggregate Main Admin Stylesheet
-        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
+        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
 
         // Modular JS Script Handles
-        wp_register_script('wicket-admin-hub-theme', WICKET_ADMIN_HUB_URL . 'assets/js/modules/theme-switcher.js', [], WICKET_ADMIN_HUB_VERSION, true);
-        wp_register_script('wicket-admin-hub-notices', WICKET_ADMIN_HUB_URL . 'assets/js/modules/notice-drawer.js', [], WICKET_ADMIN_HUB_VERSION, true);
-        wp_register_script('wicket-admin-hub-dashboard', WICKET_ADMIN_HUB_URL . 'assets/js/modules/dashboard.js', [], WICKET_ADMIN_HUB_VERSION, true);
+        wp_register_script('wicket-admin-hub-theme', WICKET_ADMIN_HUB_URL . 'assets/js/modules/theme-switcher.js', [], WICKET_ADMIN_HUB_ASSET_VER, true);
+        wp_register_script('wicket-admin-hub-notices', WICKET_ADMIN_HUB_URL . 'assets/js/modules/notice-drawer.js', [], WICKET_ADMIN_HUB_ASSET_VER, true);
+        wp_register_script('wicket-admin-hub-dashboard', WICKET_ADMIN_HUB_URL . 'assets/js/modules/dashboard.js', [], WICKET_ADMIN_HUB_ASSET_VER, true);
         wp_register_script(
             'wicket-admin-hub',
             WICKET_ADMIN_HUB_URL . 'assets/js/admin.js',
             ['wicket-admin-hub-theme', 'wicket-admin-hub-notices', 'wicket-admin-hub-dashboard'],
-            WICKET_ADMIN_HUB_VERSION,
+            WICKET_ADMIN_HUB_ASSET_VER,
             true
         );
 
@@ -121,13 +121,13 @@ class Assets
                 'wicket-advanced-index',
                 WICKET_ADMIN_HUB_URL . 'assets/css/advanced-page.css',
                 ['wicket-admin-hub'],
-                WICKET_ADMIN_HUB_VERSION
+                WICKET_ADMIN_HUB_ASSET_VER
             );
             wp_enqueue_script(
                 'wicket-advanced-index',
                 WICKET_ADMIN_HUB_URL . 'assets/js/advanced-page.js',
                 [],
-                WICKET_ADMIN_HUB_VERSION,
+                WICKET_ADMIN_HUB_ASSET_VER,
                 true
             );
         }
@@ -142,7 +142,7 @@ class Assets
             return;
         }
 
-        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', [], WICKET_ADMIN_HUB_VERSION);
+        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', [], WICKET_ADMIN_HUB_ASSET_VER);
         wp_enqueue_style('wicket-admin-hub');
     }
 
@@ -151,7 +151,7 @@ class Assets
      */
     public function enqueue_login_assets(): void
     {
-        wp_register_style('wicket-admin-hub-login', WICKET_ADMIN_HUB_URL . 'assets/css/login.css', [], WICKET_ADMIN_HUB_VERSION);
+        wp_register_style('wicket-admin-hub-login', WICKET_ADMIN_HUB_URL . 'assets/css/login.css', [], WICKET_ADMIN_HUB_ASSET_VER);
         wp_enqueue_style('wicket-admin-hub-login');
     }
 
