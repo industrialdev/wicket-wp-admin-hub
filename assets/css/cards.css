@@ -17,6 +17,14 @@
   display: block !important;
 }
 
+/* Empty side/extra columns render a 'Drag boxes here' drop zone;
+   the layout is a single curated column, so remove them entirely. */
+#dashboard-widgets #postbox-container-2,
+#dashboard-widgets #postbox-container-3,
+#dashboard-widgets #postbox-container-4 {
+  display: none !important;
+}
+
 .postbox {
   background: var(--card-bg-solid) !important;
   border: 1px solid var(--card-border-color) !important;

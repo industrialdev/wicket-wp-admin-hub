@@ -1,0 +1,321 @@
+/* ============================================================
+   WICKET ADMIN HUB — MENU VISIBILITY & SIDEBAR PILL LAYOUT
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/menu-visibility.css
+
+   Restored from the pre-modularization admin.css (350c2a8).
+   Menus are hidden here with CSS, not remove_menu_page().
+   remove_menu_page() deletes the parent from $menu, which breaks
+   WordPress page resolution for submenu pages that depend on the
+   parent being present (e.g. WooCommerce wc-orders / wc-admin 404
+   when woocommerce is removed). CSS keeps every menu registered,
+   so pages stay resolvable by URL for every user.
+
+   Requires :has() (all modern browsers since late 2022).
+
+   Top-level rules target #adminmenu > li.menu-top (direct children
+   only) so the Advanced landing page item is never hidden.
+   Submenu rules are scoped with :not(#toplevel_page_wicket-advanced)
+   as defense (Advanced no longer carries flyout links, but the guard
+   is retained for safety so any future href overlap cannot hide a
+   re-surfaced item).
+   ============================================================ */
+
+/* --- Hide the native WP caret arrow on submenu parents (mockup has none) --- */
+#adminmenu .wp-menu-arrow,
+#adminmenu div.wp-menu-arrow {
+  display: none !important;
+}
+
+/* Hide WP menu separators (mockup groups without divider lines). */
+#adminmenu li.wp-menu-separator {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+/* --- Hide top-level menus (surfaced on the Advanced landing page instead) ---
+   Two exclusions on every selector:
+   - :not(#toplevel_page_wicket-advanced): retained as defense. Advanced's
+     href is now its own slug (admin.php?page=wicket-advanced), so it no
+     longer matches any hide pattern; the guard is kept for safety.
+   - :not(.wp-has-current-submenu):not(.wp-menu-open): when the user is viewing
+     a screen that belongs to one of these menus, WordPress marks that menu
+     active (wp-has-current-submenu / wp-menu-open). Excluding the active state
+     means the menu reveals itself with all its submenus so users can navigate
+     to sibling screens; it hides again once they leave. */
+#adminmenu > li.menu-top:not(#toplevel_page_wicket-advanced):not(.wp-has-current-submenu):not(.wp-menu-open):is(
+  :has(> a.menu-top[href$="options-general.php"]),                                          /* Settings */
+  :has(> a.menu-top[href$="tools.php"]),                                                   /* Tools */
+  :has(> a.menu-top[href$="plugins.php"]),                                                 /* Plugins */
+  :has(> a.menu-top[href$="users.php"]),                                                   /* Users */
+  :has(> a.menu-top[href$="themes.php"]),                                                  /* Appearance */
+  :has(> a.menu-top[href$="edit-comments.php"]),                                           /* Comments */
+  :has(> a.menu-top[href$="edit.php?post_type=acf-field-group"]),                          /* ACF Field Groups */
+  :has(> a.menu-top[href$="admin.php?page=acf-options-global"]),                           /* ACF Options */
+  :has(> a.menu-top[href$="admin.php?page=hfcm-list"]),                                    /* Code Snippets */
+  :has(> a.menu-top[href$="admin.php?page=sitepress-multilingual-cms/menu/languages.php"]), /* WPML */
+  :has(> a.menu-top[href$="admin.php?page=wicket-settings"]),                              /* Wicket */
+  :has(> a.menu-top[href$="admin.php?page=wppcp-settings"]),                              /* Private Content */
+  :has(> a.menu-top[href$="admin.php?page=adminify"]),                                    /* Adminify */
+  :has(> a.menu-top[href$="edit.php?post_type=wppcp_fproduct_tabs"]),                      /* Woo Product Tabs */
+  :has(> a.menu-top[href$="edit.php?post_type=csp_rules"]),                               /* Role Based Pricing */
+  :has(> a.menu-top[href$="admin.php?page=automatewoo-dashboard"]),                        /* AutomateWoo */
+  :has(> a.menu-top[href*="PAYMENTS_MENU_ITEM"])                                           /* WooCommerce Payments */
+),
+#toplevel_page_woocommerce:not(.wp-has-current-submenu):not(.wp-menu-open) /* WooCommerce home (id is precise; avoids Customers/Analytics) */ {
+  display: none !important;
+}
+
+/* --- Hide config/dev submenus nested inside content menus ---
+   Scoped away from #toplevel_page_wicket-advanced as defense. These items
+   are surfaced on the Advanced landing page instead. */
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="update-core.php"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="smyles-licenses"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="users-user-role-editor.php"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="wc_paid_listings_packages"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-events-settings"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-events-help-hub"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-troubleshooting"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tribe-app-shop"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="first-time-setup"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-tickets-settings"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-tickets-help-hub"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-tickets-troubleshooting"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tickets-setup"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="field-editor-settings"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="edit_job_fields"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="edit_company_fields"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-landing-application"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-landing-resumes"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-settings"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-marketplace"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-settings"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-tools"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-add-ons"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-setup"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_settings"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_export"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_addons"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_system_status"]),
+#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_help"]) {
+  display: none !important;
+}
+
+/* ============================================================
+   INLINE (EXPANDED) SUBMENU — free-standing pills, no boxed panel.
+   The boxed panel styling from sidebar.css is reserved for the
+   folded-mode flyout; an expanded parent renders its children as
+   plain rounded pills directly beneath it (mockup: Dashboard > Home).
+   ============================================================ */
+#adminmenu li.wp-menu-open > .wp-submenu {
+  position: relative !important;
+  left: 0 !important;
+  top: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 6px !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+#adminmenu li.wp-menu-open > .wp-submenu li {
+  margin: 1px 0 !important;
+  padding: 0 !important;
+}
+
+#adminmenu li.wp-menu-open > .wp-submenu a {
+  padding: 7px 10px 7px 28px !important;
+  margin: 0 !important;
+  border-radius: 8px !important;
+}
+
+/* Active child pill: same olive treatment as its open parent. */
+#adminmenu li.wp-menu-open > .wp-submenu li.current > a,
+#adminmenu li.wp-menu-open > .wp-submenu li.current a:hover,
+#adminmenu li.wp-menu-open > .wp-submenu li.wp-has-current-submenu > a {
+  background: var(--sidebar-active-bg) !important;
+  color: var(--sidebar-text-active) !important;
+}
+
+/* ============================================================
+   DASHBOARD ICON — Feather "grid" (4 squares), matching the
+   mockup's line-icon set instead of the WP gauge dashicon.
+   ============================================================ */
+#adminmenu li.menu-icon-dashboard .wp-menu-image::before {
+  content: none !important;
+}
+
+
+
+/* ============================================================
+   SIDEBAR ICON SET — Feather line icons via CSS mask + currentColor.
+   Masks paint with the element's own color, so the existing
+   --sidebar-icon-color / hover / active rules drive every state.
+   Replaces all dashicon glyphs on top-level menu items.
+   ============================================================ */
+#adminmenu li.menu-top > a .wp-menu-image::before {
+  content: none !important;
+}
+
+#adminmenu li.menu-top .wp-menu-image {
+  color: var(--sidebar-icon-color) !important;
+  background-color: currentColor !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+  -webkit-mask-size: 18px 18px !important;
+  mask-size: 18px 18px !important;
+}
+
+#adminmenu li.menu-top:hover .wp-menu-image {
+  color: var(--sidebar-hover-text) !important;
+}
+
+#adminmenu li.wp-has-current-submenu .wp-menu-image,
+#adminmenu li.current .wp-menu-image,
+#adminmenu li.wp-menu-open > a .wp-menu-image {
+  color: var(--sidebar-icon-active-color) !important;
+}
+
+/* Kill the native WP caret ::after on the active parent (mockup has none). */
+#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu::after,
+#adminmenu li.wp-has-current-submenu a.menu-top::after,
+#adminmenu li.current a.menu-top::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Collapse-menu button glyph: brand color instead of WP black. */
+#collapse-button .collapse-button-icon {
+  display: inline-block !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--sidebar-text) !important;
+  background-color: currentColor !important;
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E") !important;
+  -webkit-mask-size: contain !important;
+  mask-size: contain !important;
+  -webkit-mask-repeat: no-repeat !important;
+  mask-repeat: no-repeat !important;
+  -webkit-mask-position: center !important;
+  mask-position: center !important;
+}
+#collapse-button .collapse-button-icon::after {
+  content: none !important;
+}
+#collapse-button:hover .collapse-button-icon,
+#collapse-button:focus .collapse-button-icon {
+  color: var(--sidebar-text-active) !important;
+}
+
+/* --- Per-item mask images (Feather 24x24, stroke 2) --- */
+#menu-dashboard .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='3' width='7' height='7' rx='1'/%3E%3Crect x='14' y='14' width='7' height='7' rx='1'/%3E%3Crect x='3' y='14' width='7' height='7' rx='1'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_wicket-orders .wp-menu-image,
+#menu-posts-csp_rules .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z'/%3E%3Cline x1='7' y1='7' x2='6.99' y2='7'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.83z'/%3E%3Cline x1='7' y1='7' x2='6.99' y2='7'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_wicket-subscriptions .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='2' width='16' height='20' rx='2'/%3E%3Cpath d='M9 22v-4h6v4'/%3E%3Cpath d='M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='2' width='16' height='20' rx='2'/%3E%3Cpath d='M9 22v-4h6v4'/%3E%3Cpath d='M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_wicket_member_wp .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='8' y1='6' x2='21' y2='6'/%3E%3Cline x1='8' y1='12' x2='21' y2='12'/%3E%3Cline x1='8' y1='18' x2='21' y2='18'/%3E%3Cline x1='3' y1='6' x2='3.01' y2='6'/%3E%3Cline x1='3' y1='12' x2='3.01' y2='12'/%3E%3Cline x1='3' y1='18' x2='3.01' y2='18'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='8' y1='6' x2='21' y2='6'/%3E%3Cline x1='8' y1='12' x2='21' y2='12'/%3E%3Cline x1='8' y1='18' x2='21' y2='18'/%3E%3Cline x1='3' y1='6' x2='3.01' y2='6'/%3E%3Cline x1='3' y1='12' x2='3.01' y2='12'/%3E%3Cline x1='3' y1='18' x2='3.01' y2='18'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_wicket-customers .wp-menu-image,
+#menu-users .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-my-account .wp-menu-image,
+#toplevel_page_wicket-settings .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12c2-3 4-3 6 0s4 3 6 0 4-3 6 0'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-wppcp_group .wp-menu-image,
+#menu-posts .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-tribe_events .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='18' rx='2'/%3E%3Cline x1='16' y1='2' x2='16' y2='6'/%3E%3Cline x1='8' y1='2' x2='8' y2='6'/%3E%3Cline x1='3' y1='10' x2='21' y2='10'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_tec-tickets .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6z'/%3E%3Cpath d='M13 5v2M13 17v2M13 11v2'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-6z'/%3E%3Cpath d='M13 5v2M13 17v2M13 11v2'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-job_listing .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2' y='7' width='20' height='14' rx='2'/%3E%3Cpath d='M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-give_forms .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/%3E%3C/svg%3E") !important;
+}
+#menu-pages .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cline x1='16' y1='13' x2='8' y2='13'/%3E%3Cline x1='16' y1='17' x2='8' y2='17'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-news .wp-menu-image,
+#toplevel_page_woocommerce-marketing .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/%3E%3Cpath d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolygon points='11 5 6 9 2 9 2 15 6 15 11 19 11 5'/%3E%3Cpath d='M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-resources .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-blog .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='none'%3E%3Cpath d='M9.5 4C6 5 4 8 4 12.5 4 16 6 18 9 18v-4.5C7.5 13.5 7 12.5 7 11c0-1.7 1-3 3-3.5L9.5 4zm10 0c-3.5 1-5.5 4-5.5 8.5 0 3.5 2 5.5 5 5.5v-4.5c-1.5 0-2-1-2-2.5 0-1.7 1-3 3-3.5L19.5 4z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black' stroke='none'%3E%3Cpath d='M9.5 4C6 5 4 8 4 12.5 4 16 6 18 9 18v-4.5C7.5 13.5 7 12.5 7 11c0-1.7 1-3 3-3.5L9.5 4zm10 0c-3.5 1-5.5 4-5.5 8.5 0 3.5 2 5.5 5 5.5v-4.5c-1.5 0-2-1-2-2.5 0-1.7 1-3 3-3.5L19.5 4z'/%3E%3C/svg%3E") !important;
+}
+#menu-media .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21 15 16 10 5 21'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.5'/%3E%3Cpolyline points='21 15 16 10 5 21'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_gf_edit_forms .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 12 16 12 14 15 10 15 8 12 2 12'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='22 12 16 12 14 15 10 15 8 12 2 12'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E") !important;
+}
+#menu-posts-product .wp-menu-image,
+#toplevel_page_woocommerce .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z'/%3E%3Cline x1='3' y1='6' x2='21' y2='6'/%3E%3Cpath d='M16 10a4 4 0 0 1-8 0'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_wc-admin-path--analytics-overview .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='20' x2='12' y2='10'/%3E%3Cline x1='18' y1='20' x2='18' y2='4'/%3E%3Cline x1='6' y1='20' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='20' x2='12' y2='10'/%3E%3Cline x1='18' y1='20' x2='18' y2='4'/%3E%3Cline x1='6' y1='20' x2='6' y2='16'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_wicket-advanced .wp-menu-image,
+#menu-settings .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.51 1 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1.51 1 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'/%3E%3C/svg%3E") !important;
+}
+#toplevel_page_admin-page-wc-settings-tab-checkout-from-PAYMENTS_MENU_ITEM .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='4' width='22' height='16' rx='2'/%3E%3Cline x1='1' y1='10' x2='23' y2='10'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='1' y='4' width='22' height='16' rx='2'/%3E%3Cline x1='1' y1='10' x2='23' y2='10'/%3E%3C/svg%3E") !important;
+}
+#menu-appearance .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cline x1='3' y1='9' x2='21' y2='9'/%3E%3Cline x1='9' y1='21' x2='9' y2='9'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Cline x1='3' y1='9' x2='21' y2='9'/%3E%3Cline x1='9' y1='21' x2='9' y2='9'/%3E%3C/svg%3E") !important;
+}
+#menu-plugins .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z'/%3E%3Cpolyline points='3.27 6.96 12 12.01 20.73 6.96'/%3E%3Cline x1='12' y1='22.08' x2='12' y2='12'/%3E%3C/svg%3E") !important;
+}
+#menu-tools .wp-menu-image {
+  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E") !important;
+  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z'/%3E%3C/svg%3E") !important;
+}

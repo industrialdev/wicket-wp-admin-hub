@@ -8,6 +8,7 @@
    - base.css     : Core resets, layout canvas, and base typography
    - adminbar.css : Top WordPress admin bar & theme toggle button
    - sidebar.css  : Left navigation sidebar & flyouts
+   - menu-visibility.css : Menu hiding, pill submenus, dashboard icon
    - cards.css    : Postbox containers & cards
    - dashboard.css: Wicket MDP dashboard widgets & stat meters
    - tables.css   : List tables, filters, status pills, & pagination
@@ -22,6 +23,7 @@
 @import url("./base.css");
 @import url("./adminbar.css");
 @import url("./sidebar.css");
+@import url("./menu-visibility.css");
 @import url("./cards.css");
 @import url("./dashboard.css");
 @import url("./tables.css");

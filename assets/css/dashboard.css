@@ -240,12 +240,12 @@
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 3px;
-  color: var(--white);
+  color: var(--text-primary) !important;
 }
 
 .wicket-mdp-tile__desc {
   font-size: 12px;
-  color: var(--muted);
+  color: var(--text-secondary) !important;
   line-height: 1.35;
   margin: 0;
 }
