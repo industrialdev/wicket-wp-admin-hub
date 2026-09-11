@@ -1,764 +1,647 @@
-/**
- * Wicket Admin Hub - Admin Stylesheet
- * Elegant, lean, and Wicket-branded WordPress admin.
- */
+/* ============================================================
+   WICKET ADMIN HUB — Stylesheet & Theming System
+   Recreates Patrick's prototype (Wicket-Adminify-dashboard)
+   Supports Dark mode (:root) and Light mode (:root[data-wk-theme="light"])
+   ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+/* ------------------------------------------------------------
+   FONTS
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-LightItalic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-VariableItalic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
 
+/* ------------------------------------------------------------
+   DESIGN TOKENS — Dark mode default (:root)
+   ------------------------------------------------------------ */
 :root {
-  --wicket-brand: #4c4c92;
-  --wicket-brand-light: #8ed6eb;
-  --wicket-brand-gradient: linear-gradient(135deg, #4c4c92 0%, #262749 100%);
-  --wicket-dark-bg: #232a31;
-  --wicket-dark-accent: #262749;
-  --wicket-light-bg: #fff8ec;
-  --wicket-border: #e2e8f0;
-  --wicket-text: #232a31;
-  --wicket-text-light: #64748b;
-  --wicket-success: #acdbc5;
-  --wicket-warning: #f99c32;
-  --wicket-danger: #f26c6c;
+  --font: 'Gibson', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --navy: #11161A;
+  --purple: #494F55;
+  --purple-20: rgba(76, 76, 146, 0.2);
+  --purple-35: rgba(76, 76, 146, 0.35);
+  --white: #E6E7E8;
+  --muted: #B6B9BC;
+  --faint: #9A9AB2;
+  --focus-ring: #fade65;
+  --yellow: #fade65;
+  --coral: #F26C6C;
+  --green: #ACDBC5;
+  --content-bg: var(--navy);
+  --card-bg-solid: #1C222A;
+  --card-border-color: #2E353D;
+  --text-primary: var(--white);
+  --text-secondary: var(--muted);
+  --text-muted: var(--faint);
+  --card-tint-bg: #232A31;
+  --card-icon-chip-bg: #3A3218;
+  --card-hover-border: #fade65;
+  --btn-primary-bg: #fade65;
+  --btn-primary-text: #232A31;
+  --btn-primary-hover-bg: #B9A035;
+  --btn-outline-hover-bg: #2C2506;
+  --btn-primary-active-bg: #8F7B27;
+  --btn-outline-active-bg: #413708;
+  --btn-outline-border: #fade65;
+  --btn-outline-text: #fade65;
+  --btn-outline-bg: transparent;
+  --field-bg: #232A31;
+  --field-border: #6E757C;
+  --field-text: #FFFFFF;
+  --table-head-bg: #1D2329;
+  --table-head-text: #B6B9BC;
+  --table-row-alt-bg: rgba(255, 255, 255, 0.02);
+  --link: var(--yellow);
+  --link-hover: #8ED6EB;
+  --icon-color: #B0B4B8;
+  --code-text: #8ED6EB;
+  --filter-link-color: #9AA4B2;
+  --filter-active: #f9d84a;
+  --filter-sep: #9AA4B2;
+  --border-light: #2E353D;
+  --wp-adminbar-bg: #12161D;
+  --wp-adminbar-text: #FFFFFF;
+  --wp-adminbar-text-dim: #B7B7D9;
+  --wp-adminbar-hover: rgba(76, 76, 146, 0.4);
+  --wp-adminbar-border: rgba(76, 76, 146, 0.35);
+  --wp-adminbar-chip-bg: rgba(76, 76, 146, 0.2);
+  --sidebar-bg: #11161A;
+  --sidebar-active-bg: #2C2506;
+  --sidebar-text: #E6E7E8;
+  --sidebar-text-active: #fade65;
+  --sidebar-border: rgba(76, 76, 146, 0.35);
+  --sidebar-icon-color: #E6E7E8;
+  --sidebar-icon-active-color: #fade65;
+  --sidebar-badge-bg: #fade65;
+  --sidebar-badge-text: #2a1414;
+  --sidebar-hover-bg: #353C43;
+  --sidebar-hover-text: #E6E7E8;
+  --badge-order-count-bg: #CCA3BE;
+  --badge-order-count-text: #232A31;
+  --adminbar-badge-bg: #d63638;
+  --success-bg: rgba(172, 219, 197, 0.16);
+  --success-text: var(--green);
+  --status-completed-bg: #455656;
+  --status-completed-text: #ACDBC5;
+  --status-pending-bg: #585537;
+  --status-pending-text: #fade65;
+  --status-processing-bg: #3E555F;
+  --status-processing-text: #8ED6EB;
+  --status-onhold-bg: #383B62;
+  --status-onhold-text: #A9A9CB;
+  --status-cancelled-bg: #584631;
+  --status-cancelled-text: #FAAB51;
+  --status-refunded-bg: #4D4854;
+  --status-refunded-text: #D5B4CA;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-panel: 0 20px 50px rgba(10, 10, 26, 0.55);
+  --box-tint: #353C43;
+  --tag-bg: #494F55;
+  --tag-text: #CED0D2;
+  --stat-label: #B6B9BC;
+  --check-accent: #fade65;
+  --tagchip-bg: var(--purple-20);
+  --tagchip-text: var(--code-text);
+  --launchpad-icon-color: #fade65;
+  --progress-track: #353C43;
+  --progress-fill: #fade65;
+  --tab-hover-bg: #353C43;
+  --tab-hover-text: #E6E7E8;
+  --tab-hover-border: #494F55;
+  --tab-active-press-bg: #2C2506;
+  --tab-active-border: #D9BC3F;
+  --tab-active-bg: #2C2506;
+  --th-sort-active: #fade65;
+  --th-sort-idle: #B6B9BC;
+  --adminbar-h: 32px;
 }
 
-/* Global Font Override */
-body.wp-admin, #wpadminbar, .wrap, #adminmenu, #adminmenu .wp-submenu {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+/* ------------------------------------------------------------
+   DESIGN TOKENS — Light mode (:root[data-wk-theme="light"])
+   ------------------------------------------------------------ */
+:root[data-wk-theme="light"] {
+  --navy: #F9F9FC;
+  --purple-20: rgba(76, 76, 146, 0.06);
+  --purple-35: rgba(76, 76, 146, 0.14);
+  --white: #232A31;
+  --muted: #232A31;
+  --faint: #6B6885;
+  --focus-ring: #4C4C92;
+  --link: #4C4C92;
+  --link-hover: #1E7A98;
+  --icon-color: #494F55;
+  --code-text: #3f3f7a;
+  --card-bg-solid: #ffffff;
+  --card-border-color: rgba(35, 42, 49, 0.16);
+  --card-tint-bg: #FBFBFD;
+  --card-icon-chip-bg: #EDEDF6;
+  --card-hover-border: #4C4C92;
+  --btn-primary-bg: #4C4C92;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover-bg: #36366B;
+  --btn-outline-hover-bg: #D8DAEA;
+  --btn-primary-active-bg: #26264D;
+  --btn-outline-active-bg: #C0C3DC;
+  --btn-outline-border: #4C4C92;
+  --btn-outline-text: #4C4C92;
+  --btn-outline-bg: transparent;
+  --field-bg: #FFFFFF;
+  --field-border: #8A8A8A;
+  --field-text: #232A31;
+  --table-head-bg: #4C4C92;
+  --table-head-text: #FFFFFF;
+  --table-row-alt-bg: #F6F6F6;
+  --filter-link-color: #5A6472;
+  --filter-active: #4c4c92;
+  --filter-sep: #9AA4B2;
+  --success-text: #137333;
+  --sidebar-bg: #FFFFFF;
+  --sidebar-text: #232A31;
+  --sidebar-active-bg: #C5C7DF;
+  --sidebar-hover-bg: #C5C7DF;
+  --sidebar-text-active: #4C4C92;
+  --sidebar-icon-color: #232A31;
+  --sidebar-icon-active-color: #4C4C92;
+  --sidebar-badge-bg: #4C4C92;
+  --sidebar-badge-text: #FFFFFF;
+  --sidebar-hover-text: #4C4C92;
+  --badge-order-count-bg: #4C4C92;
+  --badge-order-count-text: #FFFFFF;
+  --status-completed-bg: #D6EDE2;
+  --status-completed-text: #51675D;
+  --status-pending-bg: #FCEBA5;
+  --status-pending-text: #736322;
+  --status-processing-bg: #C7EBF5;
+  --status-processing-text: #43656E;
+  --status-onhold-bg: #D2D2E4;
+  --status-onhold-text: #4C4C92;
+  --status-cancelled-bg: #FCCE99;
+  --status-cancelled-text: #7A4C18;
+  --status-refunded-bg: #E6D1DF;
+  --status-refunded-text: #685361;
+  --shadow-card: 0 1px 2px rgba(35, 42, 49, 0.06);
+  --shadow-panel: 0 20px 50px rgba(35, 42, 49, 0.18);
+  --wp-adminbar-bg: #262749;
+  --box-tint: rgba(76, 76, 146, 0.06);
+  --tag-bg: rgba(76, 76, 146, 0.16);
+  --tag-text: #4C4C92;
+  --stat-label: #6B6885;
+  --check-accent: #4C4C92;
+  --tagchip-bg: rgba(76, 76, 146, 0.06);
+  --tagchip-text: #3f3f7a;
+  --launchpad-icon-color: #4C4C92;
+  --progress-track: #E3E4EC;
+  --progress-fill: #4C4C92;
+  --tab-hover-bg: #EBECF4;
+  --tab-hover-text: #4C4C92;
+  --tab-hover-border: #C5C7DF;
+  --tab-active-press-bg: #D8DAEA;
+  --tab-active-border: #4C4C92;
+  --tab-active-bg: rgba(76, 76, 146, 0.06);
+  --th-sort-active: #EBECF4;
+  --border-light: rgba(76, 76, 146, 0.06);
+  --th-sort-idle: #A0A3CA;
 }
 
-/* Main Background and Content Area */
-html.wp-admin, body.wp-admin, body.wp-admin #wpwrap, body.wp-admin #wpcontent {
-  background-color: var(--wicket-light-bg) !important;
+/* ------------------------------------------------------------
+   CORE RESET & CANVAS
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
-.wrap h1 {
-  font-weight: 700 !important;
-  color: var(--wicket-dark-bg) !important;
-  font-size: 26px !important;
-  letter-spacing: -0.02em !important;
-  margin-bottom: 20px !important;
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.5;
+  background: var(--content-bg) !important;
+  color: var(--text-primary) !important;
+  -webkit-font-smoothing: antialiased;
 }
 
-.wrap h2:not(.hndle),
-.wrap h3,
-.wrap h4 {
-  font-weight: 700 !important;
-  color: var(--wicket-dark-bg) !important;
+#wpwrap,
+#wpcontent,
+#wpbody,
+#wpbody-content {
+  background: var(--content-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+#wpcontent {
+  margin-left: 234px !important;
+  padding: 20px 24px !important;
+  min-height: 100vh;
+}
+
+body.folded #wpcontent {
+  margin-left: 52px !important;
+}
+
+@media screen and (max-width: 782px) {
+  #wpcontent {
+    margin-left: 0 !important;
+    padding: 12px 14px !important;
+  }
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+  font-weight: 500;
+  font-family: var(--font) !important;
+  color: var(--white);
+}
+
+.wrap h1,
+h1.wp-heading-inline {
+  font-size: 32px !important;
+  font-weight: 300 !important;
   letter-spacing: -0.01em !important;
-  margin-top: 30px !important;
-  margin-bottom: 15px !important;
+  line-height: 1.2 !important;
+  color: var(--white) !important;
+  margin-bottom: 20px !important;
+  display: inline-block !important;
 }
 
-.wrap h2:not(.hndle) {
+.wrap h2 {
   font-size: 20px !important;
+  font-weight: 500 !important;
+  color: var(--white) !important;
+  margin-top: 10px !important;
+  margin-bottom: 12px !important;
 }
 
-.wrap h3 {
+/* ------------------------------------------------------------
+   TOP ADMIN BAR (#wpadminbar)
+   ------------------------------------------------------------ */
+#wpadminbar {
+  height: 32px !important;
+  min-height: 32px !important;
+  background: var(--wp-adminbar-bg) !important;
+  border-bottom: 1px solid var(--wp-adminbar-border) !important;
+  color: var(--wp-adminbar-text) !important;
+  box-shadow: none !important;
+}
+
+#wpadminbar * {
+  font-family: var(--font) !important;
+}
+
+#wpadminbar .quicklinks .ab-top-secondary {
+  float: right;
+  display: flex;
+  align-items: center;
+  height: 32px;
+}
+
+#wpadminbar a.ab-item,
+#wpadminbar > #wp-toolbar span.ab-label,
+#wpadminbar > #wp-toolbar span.noticon {
+  color: var(--wp-adminbar-text-dim) !important;
+  font-size: 13px !important;
+  line-height: 32px !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+}
+
+#wpadminbar li:hover > .ab-item,
+#wpadminbar li.hover > .ab-item,
+#wpadminbar .ab-top-menu > li:hover > .ab-item,
+#wpadminbar .ab-top-menu > li.hover > .ab-item {
+  background: var(--wp-adminbar-hover) !important;
+  color: var(--white) !important;
+}
+
+#wpadminbar .ab-sub-wrapper,
+#wpadminbar ul.ab-submenu {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-panel) !important;
+  padding: 6px 0 !important;
+}
+
+#wpadminbar .ab-submenu a.ab-item {
+  color: var(--white) !important;
+  line-height: 28px !important;
+  height: 28px !important;
+  padding: 0 14px !important;
+}
+
+#wpadminbar .ab-submenu a.ab-item:hover {
+  background: var(--sidebar-hover-bg) !important;
+  color: var(--link) !important;
+}
+
+/* Theme toggle button in admin bar */
+.wicket-adminbar-theme-item {
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 6px !important;
+}
+
+.wicket-theme-toggle-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 6px !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--wp-adminbar-text-dim) !important;
+  cursor: pointer !important;
+  padding: 0 !important;
+  margin: 3px 4px 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+.wicket-theme-toggle-btn:hover {
+  background: var(--wp-adminbar-hover) !important;
+  color: var(--white) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+.wicket-theme-icon-sun,
+.wicket-theme-icon-moon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+}
+
+/* In dark mode default, show Sun icon (switch to light) */
+.wicket-theme-icon-sun {
+  display: flex !important;
+}
+.wicket-theme-icon-moon {
+  display: none !important;
+}
+
+/* In light mode, show Moon icon (switch to dark) */
+:root[data-wk-theme="light"] .wicket-theme-icon-sun {
+  display: none !important;
+}
+:root[data-wk-theme="light"] .wicket-theme-icon-moon {
+  display: flex !important;
+}
+
+/* Notifications badge in top admin bar */
+#wp-admin-bar-wicket-notices a.ab-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+#wp-admin-bar-wicket-notices .ab-icon.dashicons-bell {
   font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: var(--wp-adminbar-text-dim) !important;
 }
 
-/* Sidebar Styling (Wicket Navy #262749 container, overriding WP default #1d2327) */
-#adminmenubg,
+.wicket-notices-badge {
+  background: var(--adminbar-badge-bg) !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+  min-width: 16px !important;
+  height: 16px !important;
+  font-size: 10px !important;
+  font-weight: 600 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 4px !important;
+  line-height: 1 !important;
+}
+
+/* ------------------------------------------------------------
+   SIDEBAR NAVIGATION (#adminmenuback, #adminmenu)
+   ------------------------------------------------------------ */
 #adminmenuback,
 #adminmenuwrap,
 #adminmenu {
-  background-color: var(--wicket-dark-accent) !important;
+  width: 234px !important;
+  background: var(--sidebar-bg) !important;
 }
 
-@media screen and (min-width: 783px) {
-  body:not(.folded) #adminmenuback,
-  body:not(.folded) #adminmenuwrap,
-  body:not(.folded) #adminmenu {
-    width: 200px !important;
-  }
-  
-  /* Apply 200px offset and width to absolute flyout submenus on hover */
-  body:not(.folded) #adminmenu .wp-submenu {
-    left: 200px !important;
-    width: 200px !important;
-  }
-  
-  /* Keep active/open submenus in flow and full width inside the sidebar */
-  body:not(.folded) #adminmenu .wp-has-current-submenu .wp-submenu,
-  body:not(.folded) #adminmenu .wp-menu-open .wp-submenu {
-    left: 0 !important;
-    position: relative !important;
-    width: 200px !important;
-  }
-  
-  body:not(.folded) #wpcontent,
-  body:not(.folded) #wpfooter {
-    margin-left: 200px !important;
-  }
+#adminmenuback {
+  border-right: 1px solid var(--border-light) !important;
+}
+
+body.folded #adminmenuback,
+body.folded #adminmenuwrap,
+body.folded #adminmenu {
+  width: 52px !important;
+}
+
+#adminmenu {
+  margin: 12px 0 0 !important;
+  padding: 0 !important;
+}
+
+#adminmenu li.menu-top {
+  margin: 2px 8px !important;
+  border-radius: 8px !important;
+  transition: background 0.15s ease;
+}
+
+#adminmenu a.menu-top {
+  color: var(--sidebar-text) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 6px 12px !important;
+  min-height: 36px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#adminmenu .wp-menu-image {
+  width: 24px !important;
+  height: 24px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-right: 8px !important;
+  float: none !important;
+}
+
+#adminmenu .wp-menu-image::before,
+#adminmenu div.wp-menu-image {
+  color: var(--sidebar-icon-color) !important;
+  font-size: 18px !important;
+  padding: 0 !important;
 }
 
 #adminmenu li.menu-top:hover,
-#adminmenu li.opensub > a.menu-top,
-#adminmenu li.menu-top:focus {
-  background-color: var(--wicket-dark-bg); /* Wicket Slate #232a31 */
+#adminmenu li.opensub > a.menu-top {
+  background: var(--sidebar-hover-bg) !important;
 }
 
-#adminmenu a {
-  color: rgba(255, 255, 255, 0.85) !important;
-  transition: all 0.2s ease;
+#adminmenu li.menu-top:hover a,
+#adminmenu li.opensub > a.menu-top {
+  color: var(--sidebar-hover-text) !important;
 }
 
-#adminmenu a:hover,
-#adminmenu li.menu-top:hover > a {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.06);
+#adminmenu li.menu-top:hover .wp-menu-image::before {
+  color: var(--sidebar-hover-text) !important;
 }
 
-/* Sidebar Active & Hover State */
-#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu,
-#adminmenu li.current a.menu-top,
-#adminmenu .wp-has-current-submenu .wp-submenu .wp-submenu-head {
-  background: var(--wicket-dark-bg) !important; /* Wicket Slate #232a31 */
-  color: #ffffff !important;
+/* Active menu item */
+#adminmenu li.current,
+#adminmenu li.wp-has-current-submenu {
+  background: var(--sidebar-active-bg) !important;
+  border-radius: 8px !important;
 }
 
-#adminmenu li.current a.menu-top,
-#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu {
-  border-left: 4px solid var(--wicket-brand-light); /* Light Blue accent */
+#adminmenu li.current > a.menu-top,
+#adminmenu li.wp-has-current-submenu > a.menu-top {
+  background: transparent !important;
+  color: var(--sidebar-text-active) !important;
+  font-weight: 600 !important;
 }
 
-#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu:hover,
-#adminmenu li.current a.menu-top:hover,
-#adminmenu li.wp-has-current-submenu:hover a.wp-has-current-submenu {
-  background: #1b2026 !important; /* Darker Slate on hover */
+#adminmenu li.current .wp-menu-image::before,
+#adminmenu li.wp-has-current-submenu .wp-menu-image::before {
+  color: var(--sidebar-icon-active-color) !important;
 }
 
+/* Submenu flyout */
 #adminmenu .wp-submenu {
-  background-color: var(--wicket-dark-bg) !important; /* Wicket Slate #232a31 */
-  padding: 0 !important;
-  margin: 0 !important;
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-panel) !important;
+  padding: 6px 0 !important;
+  min-width: 190px !important;
 }
 
-#adminmenu .wp-submenu li {
-  margin: 0 !important;
-  padding: 0 !important;
+#adminmenu li.wp-has-submenu.wp-not-current-submenu:hover .wp-submenu,
+#adminmenu li.wp-has-current-submenu:hover .wp-submenu {
+  left: 234px !important;
+}
+
+body.folded #adminmenu li.wp-has-submenu:hover .wp-submenu {
+  left: 52px !important;
 }
 
 #adminmenu .wp-submenu a {
-  display: block !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  padding: 10px 24px !important;
-  color: rgba(255, 255, 255, 0.75) !important;
-  margin: 0 !important;
+  color: var(--sidebar-text) !important;
+  font-size: 13px !important;
+  padding: 6px 16px !important;
 }
 
 #adminmenu .wp-submenu a:hover,
 #adminmenu .wp-submenu a:focus {
-  color: #ffffff !important;
-  background-color: var(--wicket-dark-accent) !important; /* Wicket Navy #262749 on hover */
+  background: var(--sidebar-hover-bg) !important;
+  color: var(--sidebar-hover-text) !important;
 }
 
-/* Admin Top Bar (#262749 Wicket Navy default) */
-#wpadminbar {
-  background-color: var(--wicket-dark-accent); /* Wicket Navy #262749 */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-#wpadminbar .quicklinks a,
-#wpadminbar .quicklinks .ab-empty-item {
-  color: #94a3b8 !important;
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-
-#wpadminbar .quicklinks a:hover,
-#wpadminbar .quicklinks li:hover a {
-  color: #fff !important;
-  background: var(--wicket-dark-bg) !important; /* Wicket Slate #232a31 on hover */
-}
-
-/* User Profile Menu Dropdown styling */
-#wpadminbar #wp-admin-bar-user-actions {
-  background-color: var(--wicket-dark-bg) !important; /* Wicket Slate #232a31 */
-  padding: 0 !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  width: 300px !important;
-}
-
-#wpadminbar #wp-admin-bar-user-info {
-  background-color: transparent !important;
-  padding: 16px 16px 16px 96px !important; /* Large left padding for absolute avatar position */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  min-height: 80px !important;
-  position: relative !important;
-  box-sizing: border-box !important;
-}
-
-#wpadminbar #wp-admin-bar-user-info .ab-item {
-  background: transparent !important;
-  padding: 0 !important;
-  height: auto !important;
-  display: block !important;
-  color: #ffffff !important;
-  text-align: left !important;
-}
-
-#wpadminbar #wp-admin-bar-user-info img.avatar {
-  position: absolute !important;
-  left: 16px !important;
-  top: 16px !important;
-  width: 64px !important;
-  height: 64px !important;
-  border-radius: 50% !important;
-  border: 2px solid var(--wicket-brand-light) !important;
-  background-color: #ffffff !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
-}
-
-#wpadminbar #wp-admin-bar-user-info .display-name {
-  color: #ffffff !important;
+#adminmenu .wp-submenu li.current a {
+  color: var(--sidebar-text-active) !important;
   font-weight: 600 !important;
-  font-size: 14px !important;
-  display: block !important;
 }
 
-#wpadminbar #wp-admin-bar-user-info .username {
-  color: var(--wicket-brand-light) !important; /* Light blue #8ed6eb */
+#adminmenu .wp-menu-separator {
+  height: 1px !important;
+  background: var(--border-light) !important;
+  margin: 8px 12px !important;
+}
+
+#adminmenu .awaiting-mod,
+#adminmenu .update-plugins {
+  background: var(--sidebar-badge-bg) !important;
+  color: var(--sidebar-badge-text) !important;
+  border-radius: 999px !important;
+  font-weight: 600 !important;
   font-size: 11px !important;
-  opacity: 0.8 !important;
-  display: block !important;
-  margin: 2px 0 !important;
 }
 
-#wpadminbar #wp-admin-bar-user-info .edit-profile {
-  color: #ffffff !important;
-  font-size: 11px !important;
-  text-decoration: underline !important;
-  opacity: 0.6 !important;
+/* Collapse sidebar button */
+#collapse-button {
+  color: var(--sidebar-text) !important;
 }
 
-#wpadminbar #wp-admin-bar-user-actions li {
-  margin: 0 !important;
+#collapse-button:hover,
+#collapse-button:focus {
+  color: var(--sidebar-hover-text) !important;
+  background: var(--sidebar-hover-bg) !important;
 }
 
-#wpadminbar #wp-admin-bar-user-actions .ab-item {
-  background-color: transparent !important;
-  color: rgba(255, 255, 255, 0.85) !important;
-  padding: 8px 16px !important;
-  transition: all 0.2s ease !important;
-}
-
-#wpadminbar #wp-admin-bar-user-actions li:hover > .ab-item,
-#wpadminbar #wp-admin-bar-user-actions .ab-item:hover,
-#wpadminbar #wp-admin-bar-user-actions .ab-item:focus {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #ffffff !important;
-}
-
-/* Form Elements & Inputs */
-input[type="text"],
-input[type="search"],
-input[type="password"],
-input[type="email"],
-input[type="date"],
-textarea,
-select {
-  border: 1px solid var(--wicket-border) !important;
-  border-radius: 8px !important;
-  padding: 8px 12px !important;
-  box-shadow: none !important;
-  transition: all 0.2s ease !important;
-  background-color: #fff !important;
-  box-sizing: border-box !important;
-}
-
-input[type="text"]:focus,
-input[type="search"]:focus,
-input[type="password"]:focus,
-input[type="email"]:focus,
-input[type="date"]:focus,
-textarea:focus,
-select:focus {
-  border-color: var(--wicket-brand) !important;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.15) !important;
-  outline: none !important;
-}
-
-/* Buttons (Premium Gradient & Micro-animations) */
-.button,
-.button-primary,
-.button-secondary {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: 8px !important;
-  padding: 6px 16px !important;
-  font-weight: 500 !important;
-  height: auto !important;
-  line-height: 1.4 !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
-}
-
-.button-primary {
-  background: var(--wicket-brand-gradient) !important;
-  border: none !important;
-  color: #fff !important;
-  text-shadow: none !important;
-}
-
-.button-primary:hover,
-.button-primary:focus {
-  background: var(--wicket-brand-gradient) !important;
-  opacity: 0.9;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(6, 182, 212, 0.3) !important;
-}
-
-.button-primary:active {
-  transform: translateY(0);
-}
-
-/* Page Title Actions (Add New buttons next to headers) */
-.page-title-action,
-.add-new-h2 {
-  background: var(--wicket-brand) !important; /* Wicket Purple #4c4c92 */
-  border: 1px solid var(--wicket-brand) !important;
-  color: #ffffff !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: 8px !important;
-  padding: 6px 16px !important;
-  font-weight: 600 !important;
-  height: auto !important;
-  line-height: 1.4 !important;
-  text-decoration: none !important;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  box-shadow: 0 4px 6px -1px rgba(76, 76, 146, 0.2) !important;
-}
-
-.page-title-action:hover,
-.page-title-action:focus,
-.add-new-h2:hover,
-.add-new-h2:focus {
-  background: var(--wicket-dark-accent) !important; /* Wicket Navy #262749 */
-  border-color: var(--wicket-dark-accent) !important;
-  color: #ffffff !important;
-  transform: translateY(-1px);
-  box-shadow: 0 6px 12px rgba(76, 76, 146, 0.3) !important;
-}
-
-.page-title-action:active,
-.add-new-h2:active {
-  transform: translateY(0);
-}
-
-.button:not(.button-primary),
-.button-secondary {
-  border: 1px solid var(--wicket-border) !important;
-  background: #ffffff !important;
-  color: var(--wicket-text) !important;
-}
-
-.button:not(.button-primary):hover,
-.button:not(.button-primary):focus,
-.button-secondary:hover,
-.button-secondary:focus {
-  border-color: var(--wicket-brand) !important;
-  color: var(--wicket-brand) !important;
-  background: #e2e8f0 !important;
-}
-
-/* Cleanup Admin Notices to be less cluttered */
-.notice,
-.update-nag {
-  border-left-width: 4px !important;
-  border-radius: 8px !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
-  margin: 15px 0 !important;
-  border: 1px solid var(--wicket-border);
-}
-
-.notice-success {
-  border-left-color: var(--wicket-success) !important;
-  background-color: #ecfdf5 !important;
-}
-
-.notice-warning {
-  border-left-color: var(--wicket-warning) !important;
-  background-color: #fffbeb !important;
-}
-
-.notice-error {
-  border-left-color: var(--wicket-danger) !important;
-  background-color: #fef2f2 !important;
-}
-
-/* Hide metabox drag handle borders and clutter */
-.postbox {
-  border: 1px solid var(--wicket-border) !important;
-  border-radius: 12px !important;
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
-  overflow: hidden;
-}
-
-.postbox-header {
-  border-bottom: 1px solid var(--wicket-border) !important;
-  background: #ffffff !important;
-  min-height: 38px !important;
-  padding: 4px 14px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-}
-
-.postbox-header .hndle,
-.postbox .hndle,
-.postbox h2.hndle {
-  font-size: 13px !important;
-  font-weight: 700 !important;
-  color: var(--wicket-dark-bg) !important;
-  margin: 0 !important;
-  padding: 6px 0 !important;
-  line-height: 1.3 !important;
-}
-
-.postbox-header .handle-actions {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-/* Scrollbar Customization */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
-
-/* Notices Drawer */
-.wicket-notices-drawer {
-  position: fixed;
-  top: 32px;
-  right: -360px;
-  width: 340px;
-  height: calc(100vh - 32px);
-  background: #ffffff;
-  border-left: 1px solid var(--wicket-border);
-  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
-  z-index: 99999;
-  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  flex-direction: column;
-}
-
-.wicket-notices-drawer.is-open {
-  right: 0;
-}
-
-.wicket-drawer-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--wicket-border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #f8fafc;
-}
-
-.wicket-drawer-header h3 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--wicket-dark-bg);
-}
-
-.wicket-drawer-close {
-  background: none;
-  border: none;
-  font-size: 24px;
-  cursor: pointer;
-  color: var(--wicket-text-light);
-  line-height: 1;
-}
-
-.wicket-drawer-close:hover {
-  color: var(--wicket-danger);
-}
-
-.wicket-drawer-body {
-  padding: 15px;
-  overflow-y: auto;
-  flex: 1;
-  background: #f1f5f9;
-}
-
-/* Wicket-branded settings tabs navigation */
-.nav-tab-wrapper,
-.wrap h2.nav-tab-wrapper {
-  border-bottom: 1px solid var(--wicket-border) !important;
-  margin-bottom: 20px !important;
-  padding-bottom: 0 !important;
-  display: flex !important;
-  gap: 6px !important;
-}
-
-.nav-tab {
-  background: #e2e8f0 !important;
-  border: 1px solid var(--wicket-border) !important;
-  border-bottom: none !important;
-  color: var(--wicket-text-light) !important;
-  font-weight: 600 !important;
-  font-size: 14px !important;
-  padding: 10px 20px !important;
-  border-radius: 8px 8px 0 0 !important;
-  transition: all 0.2s ease !important;
-  margin: 0 !important;
-  height: auto !important;
-  display: inline-flex !important;
-  align-items: center !important;
-}
-
-.nav-tab:hover,
-.nav-tab:focus {
-  background: #f1f5f9 !important;
-  color: var(--wicket-brand) !important;
-}
-
-.nav-tab-active,
-.nav-tab-active:hover,
-.nav-tab-active:focus {
-  background: var(--wicket-light-bg) !important;
-  color: var(--wicket-brand) !important;
-  border: 1px solid var(--wicket-border) !important;
-  border-bottom: 1px solid var(--wicket-light-bg) !important;
-  margin-bottom: -1px !important;
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-/* History page filters layout alignment */
-.wicket-importer-history-filters {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: flex-end !important;
-  gap: 12px !important;
-  margin-bottom: 20px !important;
-}
-
-.wicket-importer-history-filters label {
-  display: inline-flex !important;
-  flex-direction: column !important;
-  gap: 6px !important;
-}
-
-.wicket-importer-history-filters label span {
-  font-weight: 600 !important;
-  font-size: 13px !important;
-  color: var(--wicket-text-light) !important;
-}
-
-.wicket-importer-history-filters input,
-.wicket-importer-history-filters select {
-  height: 40px !important;
-}
-
-.wicket-importer-history-filters .button {
-  height: 40px !important;
-  align-self: flex-end !important;
-}
-
-/* Action Links styling */
-.row-actions {
-  color: var(--wicket-text-light) !important;
-  padding: 4px 0 0 !important;
-}
-
-.row-actions a {
-  font-weight: 500 !important;
-  color: var(--wicket-brand) !important;
-  transition: color 0.15s ease !important;
-  text-decoration: none !important;
-}
-
-.row-actions a:hover {
-  color: var(--wicket-brand-light) !important;
-  text-decoration: underline !important;
-}
-
-.row-actions .trash a {
-  color: var(--wicket-danger) !important;
-}
-
-.row-actions .trash a:hover {
-  opacity: 0.8 !important;
-}
-
-/* Pagination and bulk actions navigation bar styling */
-.tablenav {
-  height: auto !important;
-  margin: 15px 0 !important;
-  padding: 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  flex-wrap: wrap !important;
-  gap: 10px !important;
-}
-
-.tablenav .actions {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  float: none !important;
-  padding: 0 !important;
-  margin: 0 !important;
-}
-
-.tablenav select,
-.tablenav .button,
-.tablenav input[type="submit"] {
-  height: 38px !important;
-  box-sizing: border-box !important;
-  margin: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  vertical-align: middle !important;
-}
-
-.tablenav select {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  line-height: 38px !important;
-}
-
-.tablenav .tablenav-pages {
-  color: var(--wicket-text-light) !important;
-  margin: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-}
-
-.tablenav-pages .pagination-links {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-}
-
-/* Custom styled buttons for pagination links (active and disabled) */
-.tablenav-pages .pagination-links a.button,
-.tablenav-pages .pagination-links .tablenav-pages-navspan.button {
-  height: 34px !important;
-  width: 34px !important;
-  padding: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: 8px !important;
-  border: 1px solid #cbd5e1 !important;
-  background-color: #ffffff !important;
-  color: var(--wicket-text) !important;
-  font-size: 16px !important;
-  margin: 0 !important;
-  box-sizing: border-box !important;
-  line-height: 1 !important;
-}
-
-.tablenav-pages .pagination-links a.button:hover,
-.tablenav-pages .pagination-links a.button:focus {
-  background-color: #e2e8f0 !important;
-  border-color: var(--wicket-brand) !important;
-  color: var(--wicket-brand) !important;
-}
-
-.tablenav-pages .pagination-links .tablenav-pages-navspan.button.disabled {
-  background-color: rgba(0, 0, 0, 0.02) !important;
-  border-color: #cbd5e1 !important;
-  color: #94a3b8 !important;
-  opacity: 0.6 !important;
-  cursor: not-allowed !important;
-}
-
-/* Page number input */
-.tablenav-pages .paging-input {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  font-size: 13px !important;
-  color: var(--wicket-text-light) !important;
-}
-
-.tablenav-pages .paging-input .current-page {
-  height: 34px !important;
-  width: 44px !important;
-  text-align: center !important;
-  padding: 0 !important;
-  margin: 0 !important;
-  border-radius: 8px !important;
-  border: 1px solid #cbd5e1 !important;
-  font-weight: 600 !important;
-  color: var(--wicket-text) !important;
-  box-sizing: border-box !important;
-}
-
-/* Align Notifications bell icon vertically in the top admin bar */
-#wp-admin-bar-wicket-notices .ab-icon.dashicons-bell {
-  display: inline-block !important;
-  vertical-align: middle !important;
-  margin-top: 3px !important;
-}
-
-/* Prevent flyout submenus of the bottom menu items from being cut off at the bottom of the page */
-#adminmenu li.menu-top:nth-last-child(-n+10):hover .wp-submenu {
-  top: auto !important;
-  bottom: 0 !important;
-}
-
-/* The Advanced umbrella flyout is long and sits at the sidebar bottom, but the
-   nth-last-child rule above misses it: CSS-hidden menus are kept in $menu (so
-   their pages resolve) and still count as later <li> siblings, pushing Advanced
-   out of the last-10. Anchor it explicitly so its flyout opens upward. */
-#toplevel_page_wicket-advanced:hover .wp-submenu,
-#toplevel_page_wicket-advanced.opensub .wp-submenu,
-#toplevel_page_wicket-advanced.wp-menu-open .wp-submenu {
-  top: auto !important;
-  bottom: 0 !important;
-}
-
-/* Ensure flyout submenus never overflow the viewport height and are scrollable if needed */
-#adminmenu .wp-submenu {
-  max-height: calc(100vh - 50px) !important;
-  overflow-y: auto !important;
-}
-
-/* Hide left footer credit text */
-#footer-left {
-  display: none !important;
-}
-
-/* Command palette / search modal: pad the header within the modal frame */
-.components-modal__frame.commands-command-menu .commands-command-menu__header {
-  padding: 0.5rem 1rem !important;
-}
-
-/* =============================================================
- * Force a true single-column dashboard (every user, full width)
- *
- * wp_dashboard() always renders four postbox containers: normal (1),
- * side (2), column3 (3), column4 (4). The 'columns-1' class only sets the
- * normal column to 100% width; it does NOT hide the others, so the empty
- * side/column3/column4 containers keep showing 'Drag boxes here'. Hide them
- * and stretch the normal column. Works for every user regardless of their
- * saved Screen Options.
- * =============================================================
- */
+/* ------------------------------------------------------------
+   POSTBOXES & DASHBOARD CARDS
+   ------------------------------------------------------------ */
 #dashboard-widgets .postbox-container {
   width: 100% !important;
   float: none !important;
@@ -771,59 +654,74 @@ select:focus {
   display: none !important;
 }
 
-/* Tighten dashboard widget header padding (WP default top/bottom is oversized). */
-#dashboard-widgets .postbox-header {
-  padding-top: 2px !important;
-  padding-bottom: 2px !important;
-  min-height: 0 !important;
+.postbox {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-card) !important;
+  margin-bottom: 20px !important;
+  overflow: hidden !important;
 }
 
-#dashboard-widgets .postbox-header .hndle {
-  padding-top: 4px !important;
-  padding-bottom: 4px !important;
-  font-size: 14px !important;
+.postbox-header {
+  background: var(--card-bg-solid) !important;
+  border-bottom: 1px solid var(--card-border-color) !important;
+  padding: 14px 20px !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.postbox-header .hndle,
+.postbox h2.hndle {
+  font-size: 15px !important;
   font-weight: 600 !important;
+  color: var(--white) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.3 !important;
 }
 
-/* Hide the GiveWP "Licensing" submenu. It is injected after admin_menu by
-   the license-manager plugin, so remove_submenu_page cannot reach it; match
-   by its URL token instead. */
-#adminmenu .wp-submenu li:has(> a[href*="lw-software-manager"]),
-#adminmenu .wp-submenu a[href*="lw-software-manager"] {
-  display: none !important;
+.postbox-header .handle-actions button {
+  color: var(--faint) !important;
 }
 
-/* Dashboard widget headers: give the drag handle vertical breathing room. */
-#dashboard-widgets .postbox-header .hndle {
-  margin: 10px 0 !important;
+.postbox .inside {
+  margin: 0 !important;
+  padding: 0 !important;
+  color: var(--text-primary) !important;
 }
 
-/* =============================================================
- * Wicket MDP dashboard widgets
- * =============================================================
+/* ------------------------------------------------------------
+   WICKET MDP DASHBOARD WIDGETS
+   ------------------------------------------------------------ */
 
-/* Overview: People / Organizations / Groups stat tiles.
-   One row of three cards, mirroring the MDP home stats-panels. */
+/* Overview Widget (3 stat cards) */
 .wicket-mdp-stats {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 20px;
 }
 
-@media screen and (max-width: 782px) {
+@media screen and (max-width: 900px) {
   .wicket-mdp-stats {
     grid-template-columns: 1fr;
   }
 }
 
 .wicket-mdp-stat {
-  background: var(--wicket-light-bg);
-  border: 1px solid var(--wicket-border);
+  border: 1px solid var(--card-border-color);
   border-radius: 12px;
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  padding: 18px 20px;
+  background: var(--card-tint-bg);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wicket-mdp-stat:hover {
+  border-color: var(--card-hover-border);
+  transform: translateY(-2px);
 }
 
 .wicket-mdp-stat__title {
@@ -831,82 +729,181 @@ select:focus {
   align-items: center;
   gap: 8px;
   font-weight: 600;
-  color: var(--wicket-dark-bg);
   font-size: 14px;
+  margin-bottom: 14px;
+  color: var(--white);
 }
 
 .wicket-mdp-stat__title .dashicons {
-  color: var(--wicket-brand);
+  color: var(--launchpad-icon-color);
+  font-size: 18px;
   width: 18px;
   height: 18px;
-  font-size: 18px;
-}
-
-.wicket-mdp-stat__row {
-  display: flex;
-  gap: 16px;
-}
-
-.wicket-mdp-stat__cell {
-  flex: 1;
-  min-width: 0;
 }
 
 .wicket-mdp-stat__count {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--wicket-brand);
+  font-size: 30px;
+  font-weight: 400;
+  color: var(--white);
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 
 .wicket-mdp-stat__sub {
-  font-size: 12px;
-  color: var(--wicket-text-light);
-  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--stat-label);
+  margin-top: 6px;
 }
 
-/* MDP launch widget: short copy + a prominent outbound button. */
-.wicket-mdp-launch {
+.wicket-mdp-stat__progress {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--progress-track);
+  margin: 16px 0 12px;
+  overflow: hidden;
+}
+
+.wicket-mdp-stat__progress-fill {
+  height: 100%;
+  background: var(--progress-fill);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.wicket-mdp-stat__foot {
+  font-size: 12px;
+  color: var(--stat-label);
+}
+
+.wicket-mdp-stat__foot strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+/* Quick Launchpad Widget */
+.wicket-mdp-launchpad {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 12px 6px;
-  text-align: center;
 }
 
-.wicket-mdp-launch__copy {
-  color: var(--wicket-text-light);
-  font-size: 13px;
-  margin: 0;
-  max-width: 440px;
+.wicket-mdp-launchpad__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--card-border-color);
+  padding: 16px 20px;
+}
+
+.wicket-mdp-launchpad__title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .wicket-mdp-launch__btn {
-  font-size: 15px !important;
-  padding: 10px 22px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 8px 16px !important;
+  border: 1px solid var(--btn-outline-border) !important;
+  border-radius: 5px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  color: var(--btn-outline-text) !important;
+  background: var(--btn-outline-bg) !important;
+  text-decoration: none !important;
+  transition: all 0.15s ease !important;
 }
 
-.wicket-mdp-launch__btn .dashicons,
-.wicket-mdp-launch__btn .dashicons-before::before {
-  display: inline-flex;
+.wicket-mdp-launch__btn:hover {
+  background: var(--btn-outline-hover-bg) !important;
+  color: var(--btn-outline-text) !important;
+  text-decoration: none !important;
+}
+
+.wicket-mdp-launchpad__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 20px;
+}
+
+@media screen and (max-width: 900px) {
+  .wicket-mdp-launchpad__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .wicket-mdp-launchpad__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.wicket-mdp-tile {
+  border: 1px solid var(--card-border-color);
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  background: var(--card-tint-bg);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.wicket-mdp-tile:hover {
+  border-color: var(--card-hover-border);
+  transform: translateY(-2px);
+  text-decoration: none !important;
+}
+
+.wicket-mdp-tile__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: var(--card-icon-chip-bg);
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 18px;
-  height: 18px;
-  font-size: 18px;
-  line-height: 18px;
-  margin-right: 6px;
+  flex-shrink: 0;
+  color: var(--launchpad-icon-color);
+  font-size: 20px;
 }
 
-/* Touchpoints summary: 4 stat cells in a row. */
+.wicket-mdp-tile__icon .dashicons {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.wicket-mdp-tile__label {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 3px;
+  color: var(--white);
+}
+
+.wicket-mdp-tile__desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* Touchpoints Widget */
 .wicket-mdp-touchpoints {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 24px 20px;
+  text-align: center;
 }
 
 @media screen and (max-width: 782px) {
@@ -915,659 +912,603 @@ select:focus {
   }
 }
 
-.wicket-mdp-touchpoints__cell {
-  text-align: center;
-  padding: 8px 4px;
-}
-
 .wicket-mdp-touchpoints__value {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--wicket-dark-bg);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--white);
 }
 
 .wicket-mdp-touchpoints__label {
   font-size: 11px;
-  color: var(--wicket-text-light);
-  margin-top: 4px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--stat-label);
+  margin-top: 6px;
 }
 
-/* My To-Do's list. */
+/* My To-Do's Widget */
 .wicket-mdp-todos {
-  margin: 0;
   list-style: none;
+  margin: 0;
+  padding: 0;
 }
 
 .wicket-mdp-todos__item {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-light);
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--wicket-border);
-}
-
-.wicket-mdp-todos__item:last-child {
-  border-bottom: none;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .wicket-mdp-todos__title {
-  font-weight: 600;
-  color: var(--wicket-text);
   font-size: 13px;
+  font-weight: 500;
+  color: var(--white);
 }
 
 .wicket-mdp-todos__meta {
   display: flex;
+  align-items: center;
   gap: 10px;
-  font-size: 11px;
-  color: var(--wicket-text-light);
+  font-size: 12px;
+  color: var(--stat-label);
 }
 
-.wicket-mdp-todos__due {
-  color: var(--wicket-brand);
-}
-
-.wicket-mdp-todos__status {
-  text-transform: capitalize;
-}
-
-/* Shared empty / unavailable notice inside widgets. */
 .wicket-mdp-empty {
-  color: var(--wicket-text-light);
-  font-size: 13px;
+  padding: 20px;
+  color: var(--text-secondary);
   margin: 0;
-  padding: 8px 0;
+  font-size: 13px;
 }
 
-/* Cache disclaimer shown below each widget's data. */
-.wicket-mdp-disclaimer {
-  color: var(--wicket-text-light);
-  font-size: 11px;
+.wicket-mdp-cache-disclaimer {
+  padding: 12px 20px 18px;
+  color: var(--faint);
+  font-size: 12px;
   font-style: italic;
-  margin: 12px 0 0;
 }
 
-/* Dashboard only: hide the "Screen Options" and "Help" toggle buttons
-   (the layout is fixed at two columns and widgets are curated, so they
-   only add clutter here). */
-body.index-php #screen-meta-links {
-  display: none !important;
-}
-
-/* =============================================================
- * Sidebar menu declutter (LeanAdmin)
- *
- * Menus are hidden here with CSS, not remove_menu_page(). remove_menu_page()
- * deletes the parent from $menu, which breaks WordPress page resolution for
- * submenu pages that depend on the parent being present (e.g. WooCommerce
- * wc-orders / wc-admin 404 when woocommerce is removed). CSS keeps every menu
- * registered, so pages stay resolvable by URL for every user.
- *
- * Requires :has() (all modern browsers since late 2022). The codebase already
- * uses it above for the GiveWP Licensing submenu.
- *
- * Top-level rules target #adminmenu > li.menu-top (direct children only) so the
- * Advanced landing page item is never hidden.
- * Submenu rules are scoped with :not(#toplevel_page_wicket-advanced) as defense
- * (Advanced no longer carries flyout links, but the guard is retained for
- * safety so any future href overlap cannot hide a re-surfaced item).
- * ============================================================= */
-
-/* --- Hide top-level menus (surfaced on the Advanced landing page instead) ---
-   Two exclusions on every selector:
-   - :not(#toplevel_page_wicket-advanced): retained as defense. Advanced's
-     href is now its own slug (admin.php?page=wicket-advanced), so it no
-     longer matches any hide pattern; the guard is kept for safety.
-   - :not(.wp-has-current-submenu):not(.wp-menu-open): when the user is viewing
-     a screen that belongs to one of these menus, WordPress marks that menu
-     active (wp-has-current-submenu / wp-menu-open). Excluding the active state
-     means the menu reveals itself with all its submenus so users can navigate
-     to sibling screens; it hides again once they leave. */
-#adminmenu > li.menu-top:not(#toplevel_page_wicket-advanced):not(.wp-has-current-submenu):not(.wp-menu-open):is(
-  :has(> a.menu-top[href$="options-general.php"]),                                          /* Settings */
-  :has(> a.menu-top[href$="tools.php"]),                                                   /* Tools */
-  :has(> a.menu-top[href$="plugins.php"]),                                                 /* Plugins */
-  :has(> a.menu-top[href$="users.php"]),                                                   /* Users */
-  :has(> a.menu-top[href$="themes.php"]),                                                  /* Appearance */
-  :has(> a.menu-top[href$="edit-comments.php"]),                                           /* Comments */
-  :has(> a.menu-top[href$="edit.php?post_type=acf-field-group"]),                          /* ACF Field Groups */
-  :has(> a.menu-top[href$="admin.php?page=acf-options-global"]),                           /* ACF Options */
-  :has(> a.menu-top[href$="admin.php?page=hfcm-list"]),                                    /* Code Snippets */
-  :has(> a.menu-top[href$="admin.php?page=sitepress-multilingual-cms/menu/languages.php"]), /* WPML */
-  :has(> a.menu-top[href$="admin.php?page=wicket-settings"]),                              /* Wicket */
-  :has(> a.menu-top[href$="admin.php?page=wppcp-settings"]),                              /* Private Content */
-  :has(> a.menu-top[href$="admin.php?page=adminify"]),                                    /* Adminify */
-  :has(> a.menu-top[href$="edit.php?post_type=wppcp_fproduct_tabs"]),                      /* Woo Product Tabs */
-  :has(> a.menu-top[href$="edit.php?post_type=csp_rules"]),                               /* Role Based Pricing */
-  :has(> a.menu-top[href$="admin.php?page=automatewoo-dashboard"]),                        /* AutomateWoo */
-  :has(> a.menu-top[href*="PAYMENTS_MENU_ITEM"])                                           /* WooCommerce Payments */
-),
-#toplevel_page_woocommerce:not(.wp-has-current-submenu):not(.wp-menu-open) /* WooCommerce home (id is precise; avoids Customers/Analytics) */ {
-  display: none !important;
-}
-
-/* --- Hide config/dev submenus nested inside content menus ---
-   Scoped away from #toplevel_page_wicket-advanced as defense. These items
-   are surfaced on the Advanced landing page instead. */
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="update-core.php"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="smyles-licenses"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="users-user-role-editor.php"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="wc_paid_listings_packages"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-events-settings"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-events-help-hub"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-troubleshooting"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tribe-app-shop"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="first-time-setup"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-tickets-settings"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-tickets-help-hub"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tec-tickets-troubleshooting"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="tickets-setup"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="field-editor-settings"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="edit_job_fields"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="edit_company_fields"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-landing-application"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-landing-resumes"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-settings"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="job-manager-marketplace"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-settings"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-tools"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-add-ons"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="give-setup"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_settings"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_export"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_addons"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_system_status"]),
-#adminmenu > li:not(#toplevel_page_wicket-advanced) .wp-submenu li:has(> a[href*="gf_help"]) {
-  display: none !important;
-}
-
-/* =============================================================
- * Wicket.io Inspired Form Controls & Buttons
- * ============================================================= */
-
-/* Form Labels */
-.wrap label,
-.wrap .form-table th,
-.wrap .form-field label,
-#poststuff label {
-  color: var(--wicket-dark-bg) !important;
-  font-weight: 600 !important;
-  font-size: 13px !important;
-  letter-spacing: -0.01em !important;
-  margin-bottom: 6px !important;
-  display: inline-block !important;
-}
-
-/* Inputs & Textareas across all admin screens */
-.wrap input[type="text"],
-.wrap input[type="search"],
-.wrap input[type="email"],
-.wrap input[type="password"],
-.wrap input[type="number"],
-.wrap input[type="tel"],
-.wrap input[type="url"],
-.wrap input[type="date"],
-.wrap input[type="time"],
-.search-box input[type="search"],
-#poststuff input[type="text"],
-#poststuff input[type="number"],
-.form-wrap input[type="text"] {
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 8px !important;
-  padding: 0 12px !important;
-  height: 36px !important;
-  line-height: 34px !important;
-  vertical-align: middle !important;
-  font-size: 13px !important;
-  color: var(--wicket-text) !important;
-  background-color: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-  transition: all 0.2s ease-in-out !important;
-  font-family: inherit !important;
-  box-sizing: border-box !important;
-}
-
-.wrap textarea,
-#poststuff textarea,
-.form-wrap textarea {
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 8px !important;
-  padding: 8px 12px !important;
-  font-size: 13px !important;
-  color: var(--wicket-text) !important;
-  background-color: #ffffff !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-  transition: all 0.2s ease-in-out !important;
-  font-family: inherit !important;
-  box-sizing: border-box !important;
-}
-
-/* Inline small inputs (e.g. WooCommerce date/time hour/minute fields) */
-.wrap input.hour,
-.wrap input.minute,
-.wrap input.short,
-#poststuff input.hour,
-#poststuff input.minute,
-#poststuff input.short {
-  width: 52px !important;
-  padding: 0 4px !important;
-  text-align: center !important;
-}
-
-/* Select Dropdowns - Height and Vertical Alignment Fix */
-.wrap select,
-.tablenav select,
-.bulkactions select,
-#poststuff select,
-.form-wrap select {
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 8px !important;
-  padding: 0 28px 0 10px !important;
-  height: 36px !important;
-  max-height: 36px !important;
-  line-height: 34px !important;
-  font-size: 13px !important;
-  color: var(--wicket-text) !important;
-  background-color: #ffffff !important;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%2364748b'><path fill-rule='evenodd' d='M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z' clip-rule='evenodd'/></svg>") !important;
-  background-repeat: no-repeat !important;
-  background-position: right 8px center !important;
-  background-size: 16px 16px !important;
-  -webkit-appearance: none !important;
-  -moz-appearance: none !important;
-  appearance: none !important;
-  vertical-align: middle !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-  transition: all 0.2s ease-in-out !important;
-  font-family: inherit !important;
-}
-
-.wrap input::placeholder,
-.wrap textarea::placeholder,
-#poststuff input::placeholder,
-#poststuff textarea::placeholder {
-  color: #94a3b8 !important;
-  opacity: 1 !important;
-}
-
-.wrap input[type="text"]:hover,
-.wrap input[type="search"]:hover,
-.wrap input[type="email"]:hover,
-.wrap input[type="password"]:hover,
-.wrap input[type="number"]:hover,
-.wrap input[type="tel"]:hover,
-.wrap input[type="url"]:hover,
-.wrap textarea:hover,
-.wrap select:hover,
-.search-box input[type="search"]:hover,
-.tablenav select:hover,
-.bulkactions select:hover,
-#poststuff input[type="text"]:hover,
-#poststuff textarea:hover,
-#poststuff select:hover {
-  border-color: #94a3b8 !important;
-}
-
-/* Focus State (Wicket Brand Purple Glow) */
-.wrap input[type="text"]:focus,
-.wrap input[type="search"]:focus,
-.wrap input[type="email"]:focus,
-.wrap input[type="password"]:focus,
-.wrap input[type="number"]:focus,
-.wrap input[type="tel"]:focus,
-.wrap input[type="url"]:focus,
-.wrap textarea:focus,
-.wrap select:focus,
-.search-box input[type="search"]:focus,
-.tablenav select:focus,
-.bulkactions select:focus,
-#poststuff input[type="text"]:focus,
-#poststuff textarea:focus,
-#poststuff select:focus {
-  border-color: var(--wicket-brand) !important;
-  box-shadow: 0 0 0 3px rgba(76, 76, 146, 0.2) !important;
-  outline: none !important;
-}
-
-/* Custom Checkboxes and Radios */
-.wrap input[type="checkbox"],
-.wrap input[type="radio"] {
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 4px !important;
-  width: 18px !important;
-  height: 18px !important;
-  transition: all 0.15s ease-in-out !important;
-  box-shadow: none !important;
-}
-
-.wrap input[type="radio"] {
-  border-radius: 50% !important;
-}
-
-.wrap input[type="checkbox"]:checked,
-.wrap input[type="radio"]:checked {
-  background-color: var(--wicket-brand) !important;
-  border-color: var(--wicket-brand) !important;
-}
-
-.wrap input[type="checkbox"]:checked::before {
-  content: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'><path fill-rule='evenodd' d='M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z' clip-rule='evenodd'/></svg>") !important;
-  margin: -1px 0 0 -1px !important;
-}
-
-/* Admin Settings Form Table Styling */
-.wrap .form-table {
-  background: #ffffff !important;
-  border: 1px solid var(--wicket-border) !important;
+/* ------------------------------------------------------------
+   TABLES & WOOCOMMERCE ORDER LISTS
+   ------------------------------------------------------------ */
+.wp-list-table,
+table.widefat {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
   border-radius: 12px !important;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
-  padding: 16px 20px !important;
-  margin-top: 16px !important;
+  box-shadow: var(--shadow-card) !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  overflow: hidden !important;
 }
 
-.wrap .form-table tr {
-  border-bottom: 1px solid #f1f5f9 !important;
+.wp-list-table thead th,
+table.widefat thead th {
+  background: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  padding: 10px 12px !important;
+  border-bottom: 1px solid var(--card-border-color) !important;
+  border-top: none !important;
+  white-space: nowrap !important;
 }
 
-.wrap .form-table tr:last-child {
+.wp-list-table thead th a,
+table.widefat thead th a {
+  color: var(--table-head-text) !important;
+}
+
+.wp-list-table thead th.sorted a {
+  color: var(--th-sort-active) !important;
+}
+
+.wp-list-table thead th .sorting-indicators {
+  color: var(--th-sort-idle) !important;
+}
+
+.wp-list-table tfoot th,
+table.widefat tfoot th {
+  background: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+  border-top: 1px solid var(--card-border-color) !important;
   border-bottom: none !important;
 }
 
-.wrap .form-table th {
-  padding: 18px 12px !important;
-  width: 220px !important;
-  vertical-align: top !important;
+.wp-list-table tbody tr,
+table.widefat tbody tr {
+  background: transparent !important;
 }
 
-.wrap .form-table td {
-  padding: 16px 12px !important;
-  vertical-align: top !important;
+.wp-list-table tbody tr:nth-child(even),
+table.widefat tbody tr:nth-child(even) {
+  background: var(--table-row-alt-bg) !important;
 }
 
-/* Wicket Styled Buttons */
-.wp-core-ui .button-primary,
-.wrap .button-primary {
-  background: var(--wicket-brand-gradient) !important;
-  border: none !important;
-  border-radius: 8px !important;
-  color: #ffffff !important;
-  font-weight: 600 !important;
+.wp-list-table tbody tr:hover,
+table.widefat tbody tr:hover {
+  background: var(--card-tint-bg) !important;
+}
+
+.wp-list-table tbody td,
+table.widefat tbody td {
+  padding: 12px !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  border-top: none !important;
+  color: var(--muted) !important;
   font-size: 13px !important;
-  padding: 8px 20px !important;
+  vertical-align: middle !important;
+}
+
+.wp-list-table .row-title,
+.wp-list-table td.column-primary strong a {
+  color: var(--link) !important;
+  font-weight: 600 !important;
+}
+
+.row-actions {
+  color: var(--faint) !important;
+  padding: 4px 0 0 !important;
+}
+
+.row-actions a {
+  color: var(--link) !important;
+}
+
+.row-actions .trash a {
+  color: var(--coral) !important;
+}
+
+/* Subsubsub navigation links */
+.subsubsub {
+  color: var(--filter-link-color) !important;
+  font-size: 13px !important;
+  margin: 12px 0 !important;
+}
+
+.subsubsub a {
+  color: var(--filter-link-color) !important;
+  text-decoration: none !important;
+}
+
+.subsubsub a:hover {
+  color: var(--link-hover) !important;
+  text-decoration: underline !important;
+}
+
+.subsubsub a.current {
+  color: var(--filter-active) !important;
+  font-weight: 600 !important;
+}
+
+.subsubsub .count {
+  color: inherit !important;
+}
+
+/* Status pills */
+mark.order-status,
+.order-status,
+.status-pill,
+.column-status mark,
+.column-order_status mark {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 4px 10px !important;
+  border-radius: 4px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  border: none !important;
+  text-transform: capitalize !important;
+}
+
+.status-completed,
+mark.order-status.status-completed,
+.status-pill--completed {
+  background: var(--status-completed-bg) !important;
+  color: var(--status-completed-text) !important;
+}
+
+.status-pending,
+.status-pending-payment,
+mark.order-status.status-pending,
+.status-pill--pending {
+  background: var(--status-pending-bg) !important;
+  color: var(--status-pending-text) !important;
+}
+
+.status-processing,
+mark.order-status.status-processing,
+.status-pill--processing {
+  background: var(--status-processing-bg) !important;
+  color: var(--status-processing-text) !important;
+}
+
+.status-on-hold,
+mark.order-status.status-on-hold,
+.status-pill--on-hold,
+.status-pill--onhold {
+  background: var(--status-onhold-bg) !important;
+  color: var(--status-onhold-text) !important;
+}
+
+.status-cancelled,
+mark.order-status.status-cancelled,
+.status-pill--cancelled {
+  background: var(--status-cancelled-bg) !important;
+  color: var(--status-cancelled-text) !important;
+}
+
+.status-refunded,
+mark.order-status.status-refunded,
+.status-pill--refunded {
+  background: var(--status-refunded-bg) !important;
+  color: var(--status-refunded-text) !important;
+}
+
+.status-failed,
+mark.order-status.status-failed,
+.status-pill--failed {
+  background: var(--status-cancelled-bg) !important;
+  color: var(--coral) !important;
+}
+
+/* Tablenav & pagination */
+.tablenav {
   height: auto !important;
-  min-height: 36px !important;
-  line-height: 1.4 !important;
-  text-shadow: none !important;
-  box-shadow: 0 3px 6px rgba(38, 39, 73, 0.2) !important;
-  transition: all 0.2s ease !important;
+  margin: 14px 0 !important;
+  padding: 0 !important;
 }
 
-.wp-core-ui .button-primary:hover,
-.wp-core-ui .button-primary:focus,
-.wrap .button-primary:hover,
-.wrap .button-primary:focus {
-  background: linear-gradient(135deg, #3d3d77 0%, #1e1f3b 100%) !important;
-  color: #ffffff !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 6px 14px rgba(38, 39, 73, 0.3) !important;
+.tablenav .actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
 }
 
-.wp-core-ui .button-secondary,
-.wp-core-ui .button,
-.wrap .button-secondary,
-.wrap .button {
-  background: #ffffff !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 8px !important;
-  color: var(--wicket-text) !important;
+.tablenav-pages .pagination-links a.button,
+.tablenav-pages .pagination-links .tablenav-pages-navspan.button {
+  height: 32px !important;
+  width: 32px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--field-border) !important;
+  background-color: var(--field-bg) !important;
+  color: var(--field-text) !important;
+}
+
+.tablenav-pages .paging-input .current-page {
+  height: 30px !important;
+  min-width: 34px !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: 5px !important;
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  font-size: 13px !important;
+  text-align: center !important;
+}
+
+/* ------------------------------------------------------------
+   BUTTONS & FORM CONTROLS
+   ------------------------------------------------------------ */
+.button-primary,
+.page-title-action,
+.add-new-h2,
+input[type="submit"].button-primary {
+  background: var(--btn-primary-bg) !important;
+  border: 1px solid var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border-radius: 5px !important;
   font-weight: 600 !important;
   font-size: 13px !important;
   padding: 8px 16px !important;
   height: auto !important;
-  min-height: 36px !important;
   line-height: 1.4 !important;
   text-shadow: none !important;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-  transition: all 0.2s ease !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease, transform 0.08s ease !important;
 }
 
-.wp-core-ui .button-secondary:hover,
-.wp-core-ui .button:hover,
-.wrap .button-secondary:hover,
-.wrap .button:hover {
-  background: #f8fafc !important;
-  border-color: #94a3b8 !important;
-  color: var(--wicket-dark-bg) !important;
-  transform: translateY(-1px) !important;
+.button-primary:hover,
+.button-primary:focus,
+.page-title-action:hover,
+.page-title-action:focus,
+.add-new-h2:hover,
+.add-new-h2:focus,
+input[type="submit"].button-primary:hover,
+input[type="submit"].button-primary:focus {
+  background: var(--btn-primary-hover-bg) !important;
+  border-color: var(--btn-primary-hover-bg) !important;
+  color: var(--btn-primary-text) !important;
+  transform: none !important;
 }
 
-/* =============================================================
- * Table Styling (.wp-list-table)
- * ============================================================= */
-.wp-list-table {
-  border: 1px solid var(--wicket-border) !important;
-  background-color: #ffffff !important;
-  border-collapse: collapse !important;
-  width: 100% !important;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03) !important;
+.button-primary:active,
+.page-title-action:active,
+.add-new-h2:active,
+input[type="submit"].button-primary:active {
+  background: var(--btn-primary-active-bg) !important;
+  border-color: var(--btn-primary-active-bg) !important;
+  transform: scale(0.98) !important;
 }
 
-/* Header & Footer Cells */
-.wp-list-table thead th,
-.wp-list-table tfoot th,
-.wp-list-table thead td,
-.wp-list-table tfoot td {
-  background-color: #f8fafc !important;
-  color: var(--wicket-text-light) !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.05em !important;
-  border-bottom: 1px solid var(--wicket-border) !important;
-  padding: 10px 8px !important;
-  vertical-align: middle !important;
-}
-
-.wp-list-table thead th a,
-.wp-list-table tfoot th a {
-  color: var(--wicket-text-light) !important;
-}
-
-/* Force table rows to render strictly as table rows */
-.wp-list-table tbody tr {
-  display: table-row !important;
-  background-color: transparent;
-  transition: background-color 0.15s ease !important;
-}
-
-.wp-list-table tbody tr:hover {
-  background-color: #f8fafc !important;
-}
-
-.wp-list-table tbody td,
-.wp-list-table tbody th {
-  padding: 10px 8px !important;
+.button-secondary,
+.button:not(.button-primary) {
+  background: var(--btn-outline-bg) !important;
+  border: 1px solid var(--btn-outline-border) !important;
+  color: var(--btn-outline-text) !important;
+  border-radius: 5px !important;
+  font-weight: 600 !important;
   font-size: 13px !important;
-  color: var(--wicket-text) !important;
-  border-bottom: 1px solid var(--wicket-border) !important;
-  vertical-align: middle !important;
+  padding: 8px 16px !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
 }
 
-.wp-list-table tbody tr:last-child td,
-.wp-list-table tbody tr:last-child th {
-  border-bottom: none !important;
-}
-
-/* WooCommerce Status Badges & Mark Elements */
-mark.subscription-status,
-mark.order-status,
-.column-status mark,
-.column-status .mark-completed,
-.column-status .status-wc-completed,
-.column-status .status-wc-processing,
-.column-status .status-active,
-.column-status .status-completed,
-.column-status .post-state {
-  display: inline-block !important;
-  background-color: #e6f4ea !important;
-  color: #137333 !important;
-  border-radius: 20px !important;
-  padding: 3px 10px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  text-transform: capitalize !important;
-  border: none !important;
-}
-
-mark.status-pending,
-mark.status-on-hold,
-mark.status-wc-pending,
-mark.status-wc-on-hold,
-.column-status .mark-pending,
-.column-status .status-pending,
-.column-status .status-on-hold {
-  display: inline-block !important;
-  background-color: #fef7e0 !important;
-  color: #b06000 !important;
-  border-radius: 20px !important;
-  padding: 3px 10px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  text-transform: capitalize !important;
-  border: none !important;
-}
-
-mark.status-cancelled,
-mark.status-expired,
-mark.status-failed,
-mark.status-wc-cancelled,
-mark.status-wc-failed,
-mark.status-wc-refunded,
-.column-status .mark-cancelled,
-.column-status .status-cancelled,
-.column-status .status-failed,
-.column-status .status-expired {
-  display: inline-block !important;
-  background-color: #fce8e6 !important;
-  color: #c5221f !important;
-  border-radius: 20px !important;
-  padding: 3px 10px !important;
-  font-size: 11px !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  text-transform: capitalize !important;
-  border: none !important;
-}
-
-/* WooCommerce Subscriptions Action Links */
-.wp-list-table .column-status .row-actions {
-  font-size: 11px !important;
-  margin-top: 4px !important;
-  color: #94a3b8 !important;
-}
-
-.wp-list-table .column-status .row-actions a {
-  color: var(--wicket-brand) !important;
+.button-secondary:hover,
+.button-secondary:focus,
+.button:not(.button-primary):hover,
+.button:not(.button-primary):focus {
+  background: var(--btn-outline-hover-bg) !important;
+  color: var(--btn-outline-text) !important;
+  border-color: var(--btn-outline-border) !important;
   text-decoration: none !important;
 }
 
-.wp-list-table .column-status .row-actions a:hover {
-  text-decoration: underline !important;
+.button-secondary:active,
+.button:not(.button-primary):active {
+  background: var(--btn-outline-active-bg) !important;
+  transform: scale(0.98) !important;
 }
 
-/* =============================================================
- * Wicket MDP Quick Launchpad Mockup
- * ============================================================= */
-.wicket-mdp-launchpad {
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="url"],
+input[type="password"],
+input[type="search"],
+input[type="date"],
+textarea,
+select {
+  font-family: var(--font) !important;
+  font-size: 13px !important;
+  padding: 8px 10px !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: 6px !important;
+  color: var(--field-text) !important;
+  background: var(--field-bg) !important;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--purple-35) !important;
+  border-color: var(--link) !important;
+  box-shadow: none !important;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  accent-color: var(--check-accent) !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin-right: 8px !important;
+  vertical-align: -3px !important;
+}
+
+/* ------------------------------------------------------------
+   WICKET SETTINGS PAGE & TABS
+   ------------------------------------------------------------ */
+.wicket-settings-section-header {
+  margin: 16px 0 10px;
+}
+
+.wicket-settings-section-header h2 {
+  font-size: 20px !important;
+  font-weight: 500 !important;
+  color: var(--white) !important;
+  margin: 0 !important;
+}
+
+.wicket-settings-accent-bar {
+  width: 40px;
+  height: 3px;
+  background: var(--yellow);
+  border-radius: 2px;
+  margin: 10px 0 16px;
+}
+
+.wicket-settings-card {
+  background: var(--card-bg-solid);
+  border: 1px solid var(--card-border-color);
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  padding: 20px;
+}
+
+.wicket-settings-card__row {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.wicket-mdp-launchpad__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--wicket-border);
-  padding-bottom: 12px;
-}
-
-.wicket-mdp-launchpad__title {
-  font-weight: 700;
-  font-size: 14px;
-  color: var(--wicket-dark-bg);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.wicket-mdp-launchpad__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 24px;
+  padding: 14px 0;
+  align-items: flex-start;
 }
 
 @media screen and (max-width: 782px) {
-  .wicket-mdp-launchpad__grid {
-    grid-template-columns: repeat(2, 1fr);
+  .wicket-settings-card__row {
+    flex-direction: column;
+    gap: 10px;
   }
 }
 
-.wicket-mdp-tile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 14px;
-  background: #ffffff;
-  border: 1px solid var(--wicket-border);
-  border-radius: 10px;
-  text-decoration: none !important;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+.wicket-settings-card__label {
+  width: 260px;
+  flex-shrink: 0;
+  font-weight: 500;
+  color: var(--white);
+  font-size: 14px;
 }
 
-.wicket-mdp-tile:hover {
-  border-color: var(--wicket-brand);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(76, 76, 146, 0.12);
-  background: #fafafa;
-}
-
-.wicket-mdp-tile__icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--wicket-light-bg);
-  color: var(--wicket-brand);
+.wicket-radio-label {
   display: flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 10px;
-  font-size: 18px;
-}
-
-.wicket-mdp-tile:hover .wicket-mdp-tile__icon {
-  background: var(--wicket-brand);
-  color: #ffffff;
-}
-
-.wicket-mdp-tile__label {
-  font-weight: 600;
+  margin-bottom: 12px;
+  font-weight: 500;
+  color: var(--white);
   font-size: 13px;
-  color: var(--wicket-dark-bg);
-  margin-bottom: 2px;
+  cursor: pointer;
 }
 
-.wicket-mdp-tile__desc {
-  font-size: 11px;
-  color: var(--wicket-text-light);
-  line-height: 1.3;
+.wicket-settings-desc {
+  color: var(--faint);
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.4;
 }
 
+/* Settings Tabs */
+.nav-tab-wrapper,
+.wrap h2.nav-tab-wrapper {
+  border-bottom: 1px solid var(--card-border-color) !important;
+  margin-bottom: 20px !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  gap: 6px !important;
+}
 
+.nav-tab {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--muted) !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  padding: 8px 18px !important;
+  border-radius: 8px 8px 0 0 !important;
+  transition: all 0.15s ease !important;
+  margin: 0 !important;
+}
+
+.nav-tab:hover,
+.nav-tab:focus {
+  background: var(--tab-hover-bg) !important;
+  color: var(--tab-hover-text) !important;
+}
+
+.nav-tab-active,
+.nav-tab-active:hover,
+.nav-tab-active:focus {
+  background: var(--card-bg-solid) !important;
+  color: var(--white) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-bottom-color: var(--card-bg-solid) !important;
+  margin-bottom: -1px !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* ------------------------------------------------------------
+   NOTIFICATION DRAWER & BACKDROP
+   ------------------------------------------------------------ */
+.wicket-notices-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99990;
+  background: rgba(10, 10, 26, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.wicket-notices-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.wicket-notices-drawer {
+  position: fixed;
+  top: 32px;
+  right: -380px;
+  width: 360px;
+  bottom: 0;
+  background: var(--card-bg-solid);
+  border-left: 1px solid var(--card-border-color);
+  box-shadow: var(--shadow-panel);
+  z-index: 99999;
+  transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.wicket-notices-drawer.is-open {
+  right: 0;
+}
+
+.wicket-drawer-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--card-border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-tint-bg);
+}
+
+.wicket-drawer-header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.wicket-drawer-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--faint);
+  line-height: 1;
+  padding: 0;
+  transition: color 0.15s ease;
+}
+
+.wicket-drawer-close:hover {
+  color: var(--coral);
+}
+
+.wicket-drawer-body {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+  background: var(--content-bg);
+}
+
+.wicket-drawer-body .notice,
+.wicket-drawer-body .update-nag {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-left-width: 4px !important;
+  color: var(--white) !important;
+  border-radius: 8px !important;
+  box-shadow: var(--shadow-card) !important;
+}
+
+/* Hide default footer credits */
+#footer-left {
+  display: none !important;
+}
+
+#footer-upgrade {
+  color: var(--text-secondary) !important;
+  font-size: 12px !important;
+}

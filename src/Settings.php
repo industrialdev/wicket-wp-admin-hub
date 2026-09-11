@@ -22,8 +22,14 @@ final class Settings
     /** User meta key: '1' enabled, '0' opted out, absent = enabled (default). */
     public const META_ENABLED = 'wicket_admin_hub_enabled';
 
+    /** User meta key: theme mode preference ('default', 'dark', 'light', 'system'). */
+    public const META_THEME_MODE = 'wicket_admin_hub_theme_mode';
+
     /** Option key: array of role keys the redesign is disabled for. */
     public const OPTION_DISABLED_ROLES = 'wicket_admin_hub_disabled_roles';
+
+    /** Option key: default colour mode for the site ('dark', 'light', 'system'). */
+    public const OPTION_COLOR_MODE = 'wicket_admin_hub_color_mode';
 
     /** Nonce action for the profile field. */
     private const PROFILE_NONCE_ACTION = 'wicket_admin_hub_profile';
@@ -36,6 +42,9 @@ final class Settings
 
     /** Nonce field name for the settings page. */
     public const SETTINGS_NONCE_NAME = 'wicket_admin_hub_settings_nonce';
+
+    /** Nonce action for theme switching AJAX. */
+    public const THEME_NONCE_ACTION = 'wicket_admin_hub_theme';
 
     /**
      * Memoized result of isEnabledForUser() per request.
@@ -53,6 +62,9 @@ final class Settings
         // Persist the per-user opt-out.
         add_action('personal_options_update', [$this, 'saveProfileField']);
         add_action('edit_user_profile_update', [$this, 'saveProfileField']);
+
+        // Ajax endpoint to switch theme mode live.
+        add_action('wp_ajax_wicket_admin_hub_set_theme', [$this, 'handleAjaxSetTheme']);
     }
 
     /**
@@ -130,7 +142,67 @@ final class Settings
     }
 
     /**
-     * Render the per-user opt-out checkbox on the profile screen.
+     * Get site default colour mode ('dark', 'light', 'system').
+     */
+    public static function getColorMode(): string
+    {
+        $mode = get_option(self::OPTION_COLOR_MODE, 'dark');
+        return in_array($mode, ['dark', 'light', 'system'], true) ? $mode : 'dark';
+    }
+
+    /**
+     * Get user colour mode preference.
+     *
+     * Returns 'default' if user inherits site default, or 'dark', 'light', 'system'.
+     */
+    public static function getUserColorMode(?int $userId = null): string
+    {
+        $userId = $userId ?? get_current_user_id();
+        if ($userId <= 0) {
+            return 'default';
+        }
+
+        $meta = get_user_meta($userId, self::META_THEME_MODE, true);
+        return in_array($meta, ['dark', 'light', 'system'], true) ? $meta : 'default';
+    }
+
+    /**
+     * Get resolved color mode for a user ('dark', 'light', or 'system').
+     */
+    public static function getEffectiveColorMode(?int $userId = null): string
+    {
+        $userMode = self::getUserColorMode($userId);
+        if ($userMode !== 'default') {
+            return $userMode;
+        }
+
+        return self::getColorMode();
+    }
+
+    /**
+     * Handle AJAX request to switch current user's theme mode.
+     */
+    public function handleAjaxSetTheme(): void
+    {
+        check_ajax_referer(self::THEME_NONCE_ACTION, 'nonce');
+
+        $userId = get_current_user_id();
+        if ($userId <= 0) {
+            wp_send_json_error(['message' => __('Not logged in', 'wicket-wp-admin-hub')], 403);
+        }
+
+        $theme = sanitize_text_field(wp_unslash($_POST['theme'] ?? ''));
+        if (!in_array($theme, ['dark', 'light', 'system'], true)) {
+            wp_send_json_error(['message' => __('Invalid theme mode', 'wicket-wp-admin-hub')], 400);
+        }
+
+        update_user_meta($userId, self::META_THEME_MODE, $theme);
+
+        wp_send_json_success(['theme' => $theme]);
+    }
+
+    /**
+     * Render the per-user opt-out checkbox and theme mode preference on the profile screen.
      *
      * @param \WP_User $user
      */
@@ -143,8 +215,9 @@ final class Settings
         }
 
         $enabled = self::userEnabled((int) $user->ID);
+        $themeMode = self::getUserColorMode((int) $user->ID);
         ?>
-		<h2><?php echo esc_html__('Wicket Admin Redesign', 'wicket-wp-admin-hub'); ?></h2>
+		<h2><?php echo esc_html__('Wicket Admin Hub', 'wicket-wp-admin-hub'); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th scope="row">
@@ -174,12 +247,28 @@ final class Settings
 					<?php endif; ?>
 				</td>
 			</tr>
+			<tr>
+				<th scope="row">
+					<label for="wicket_admin_hub_theme_mode"><?php echo esc_html__('Colour mode preference', 'wicket-wp-admin-hub'); ?></label>
+				</th>
+				<td>
+					<select id="wicket_admin_hub_theme_mode" name="<?php echo esc_attr(self::META_THEME_MODE); ?>">
+						<option value="default" <?php selected($themeMode, 'default'); ?>><?php echo esc_html__('Follow site default', 'wicket-wp-admin-hub'); ?></option>
+						<option value="dark" <?php selected($themeMode, 'dark'); ?>><?php echo esc_html__('Dark Mode', 'wicket-wp-admin-hub'); ?></option>
+						<option value="light" <?php selected($themeMode, 'light'); ?>><?php echo esc_html__('Light Mode', 'wicket-wp-admin-hub'); ?></option>
+						<option value="system" <?php selected($themeMode, 'system'); ?>><?php echo esc_html__('Match Browser', 'wicket-wp-admin-hub'); ?></option>
+					</select>
+					<p class="description">
+						<?php echo esc_html__('Choose whether you prefer Dark Mode or Light Mode across the WordPress admin.', 'wicket-wp-admin-hub'); ?>
+					</p>
+				</td>
+			</tr>
 		</table>
 		<?php
     }
 
     /**
-     * Persist the per-user opt-out.
+     * Persist the per-user opt-out and theme mode.
      *
      * @param int $userId
      */
@@ -197,8 +286,14 @@ final class Settings
         }
 
         $enabled = isset($_POST[self::META_ENABLED]) ? '1' : '0';
-
         update_user_meta($userId, self::META_ENABLED, $enabled);
+
+        if (isset($_POST[self::META_THEME_MODE])) {
+            $mode = sanitize_text_field(wp_unslash($_POST[self::META_THEME_MODE]));
+            if (in_array($mode, ['default', 'dark', 'light', 'system'], true)) {
+                update_user_meta($userId, self::META_THEME_MODE, $mode);
+            }
+        }
 
         // Invalidate the memoized value for this user on save.
         unset(self::$cache[$userId]);

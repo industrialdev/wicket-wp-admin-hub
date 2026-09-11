@@ -156,6 +156,20 @@ class LeanAdmin
                 $wp_admin_bar->remove_node($node->id);
             }
         }
+
+        // Add theme mode switcher (Light / Dark mode toggle)
+        $wp_admin_bar->add_node([
+            'id' => 'wicket-theme-toggle',
+            'parent' => 'top-secondary',
+            'title' => '<button type="button" class="wicket-theme-toggle-btn" aria-label="' . esc_attr__('Switch theme mode', 'wicket-wp-admin-hub') . '" data-act="theme">'
+                . '<span class="wicket-theme-icon-sun" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.5"/><line x1="12" y1="1.5" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22.5"/><line x1="4.2" y1="4.2" x2="5.9" y2="5.9"/><line x1="18.1" y1="18.1" x2="19.8" y2="19.8"/><line x1="1.5" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22.5" y2="12"/><line x1="4.2" y1="19.8" x2="5.9" y2="18.1"/><line x1="18.1" y1="5.9" x2="19.8" y2="4.2"/></svg></span>'
+                . '<span class="wicket-theme-icon-moon" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span>'
+                . '</button>',
+            'meta' => [
+                'class' => 'wicket-adminbar-theme-item',
+                'title' => __('Switch theme mode', 'wicket-wp-admin-hub'),
+            ],
+        ]);
     }
 
     /**
@@ -186,7 +200,7 @@ class LeanAdmin
             'wicket',
             __('Wicket', 'wicket-wp-admin-hub'),
             WICKET_ADMIN_HUB_URL . 'assets/css/admin.css',
-            ['#232a31', '#262749', '#4c4c92', '#fff8ec']
+            ['#11161A', '#1C222A', '#fade65', '#E6E7E8']
         );
     }
 

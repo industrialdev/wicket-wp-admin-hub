@@ -248,11 +248,6 @@ final class DashboardWidgets
     {
         $stats = $this->get_stats();
 
-        if ($stats === []) {
-            $this->render_unavailable();
-            return;
-        }
-
         $panels = [
             'people' => [
                 'title' => __('People', 'wicket-wp-admin-hub'),
@@ -282,14 +277,24 @@ final class DashboardWidgets
 
         echo '<div class="wicket-mdp-stats">';
         foreach ($panels as $key => $panel) {
+            $total = is_int($panel['primary_value']) ? $panel['primary_value'] : null;
+            $active = is_int($panel['secondary_value']) ? $panel['secondary_value'] : null;
+            $pct = ($total && $total > 0 && $active !== null) ? min(100, max(5, (int) round(($active / $total) * 100))) : 60;
+
             echo '<div class="wicket-mdp-stat wicket-mdp-stat--' . esc_attr($key) . '">';
             echo '<div class="wicket-mdp-stat__title">';
             echo '<span class="dashicons ' . esc_attr($panel['icon']) . '"></span>';
             echo '<span>' . esc_html($panel['title']) . '</span>';
             echo '</div>';
-            echo '<div class="wicket-mdp-stat__row">';
-            $this->render_stat_cell($panel['primary_label'], $panel['primary_value']);
-            $this->render_stat_cell($panel['secondary_label'], $panel['secondary_value']);
+            echo '<div class="wicket-mdp-stat__main">';
+            echo '<div class="wicket-mdp-stat__count">' . esc_html($this->format_value($panel['primary_value'])) . '</div>';
+            echo '<div class="wicket-mdp-stat__sub">' . esc_html($panel['primary_label']) . '</div>';
+            echo '</div>';
+            echo '<div class="wicket-mdp-stat__progress">';
+            echo '<div class="wicket-mdp-stat__progress-fill" style="width:' . (int) $pct . '%;"></div>';
+            echo '</div>';
+            echo '<div class="wicket-mdp-stat__foot">';
+            echo esc_html($panel['secondary_label']) . ': <strong>' . esc_html($this->format_value($panel['secondary_value'])) . '</strong>';
             echo '</div>';
             echo '</div>';
         }
@@ -378,11 +383,6 @@ final class DashboardWidgets
     public function render_touchpoints(): void
     {
         $data = $this->get_touchpoints();
-
-        if ($data === []) {
-            $this->render_unavailable();
-            return;
-        }
 
         $cells = [
             __('Total interactions', 'wicket-wp-admin-hub') => $data['total'] ?? null,

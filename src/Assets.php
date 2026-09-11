@@ -18,12 +18,49 @@ class Assets
     public function __construct()
     {
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
+        add_action('admin_head', [$this, 'print_early_theme_script'], 1);
+        add_action('wp_head', [$this, 'print_early_theme_script'], 1);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_assets']);
         add_action('login_enqueue_scripts', [$this, 'enqueue_login_assets']);
 
         // Login branding is global (no user context on wp-login.php).
         add_filter('login_headerurl', [$this, 'login_logo_url']);
         add_filter('login_headertext', [$this, 'login_logo_title']);
+    }
+
+    /**
+     * Print early script in <head> to set data-wk-theme immediately and prevent FOUC.
+     */
+    public function print_early_theme_script(): void
+    {
+        if (!Settings::isEnabledForUser()) {
+            return;
+        }
+
+        $userPref = Settings::getUserColorMode();
+        $siteDefault = Settings::getColorMode();
+        $effective = Settings::getEffectiveColorMode();
+        ?>
+        <script id="wicket-admin-hub-early-theme">
+            (function() {
+                try {
+                    var pref = <?php echo json_encode($userPref); ?>;
+                    var siteDefault = <?php echo json_encode($siteDefault); ?>;
+                    var base = (pref && pref !== 'default') ? pref : siteDefault;
+                    var local = localStorage.getItem('wicket_admin_hub_theme');
+                    var theme = local || base;
+                    if (theme === 'system') {
+                        theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+                    }
+                    if (theme === 'light') {
+                        document.documentElement.setAttribute('data-wk-theme', 'light');
+                    } else {
+                        document.documentElement.removeAttribute('data-wk-theme');
+                    }
+                } catch (e) {}
+            })();
+        </script>
+        <?php
     }
 
     /**
@@ -39,6 +76,14 @@ class Assets
 
         wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', [], WICKET_ADMIN_HUB_VERSION);
         wp_register_script('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/js/admin.js', [], WICKET_ADMIN_HUB_VERSION, true);
+
+        wp_localize_script('wicket-admin-hub', 'wicketAdminHubConfig', [
+            'ajaxUrl' => admin_url('admin-ajax.php'),
+            'themeNonce' => wp_create_nonce(Settings::THEME_NONCE_ACTION),
+            'themePref' => Settings::getUserColorMode(),
+            'siteDefaultTheme' => Settings::getColorMode(),
+            'effectiveTheme' => Settings::getEffectiveColorMode(),
+        ]);
 
         wp_enqueue_style('wicket-admin-hub');
         wp_enqueue_script('wicket-admin-hub');
