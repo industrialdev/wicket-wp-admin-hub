@@ -251,43 +251,68 @@
   margin: 0 !important;
 }
 
-/* Unfolded sidebar has no flyouts: hovering a parent must keep the
-   submenu inline, exactly like the open state. (Folded mode keeps
-   the boxed flyout from sidebar.css.) */
-body:not(.folded) #adminmenu li.opensub > .wp-submenu,
-body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu {
-  position: relative !important;
-  left: 0 !important;
+/* --- Hover flyout (unfolded + folded): panel opens to the right of the
+   sidebar for any parent that is not currently open. The active/open
+   parent keeps its inline pills. --- */
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):hover > .wp-submenu,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu {
+  position: absolute !important;
   top: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  padding: 0 0 6px !important;
-  margin: 0 !important;
-  min-width: 0 !important;
+  left: calc(100% + 8px) !important;
+  display: block !important;
   width: auto !important;
+  min-width: 216px !important;
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--shadow-panel) !important;
+  padding: 8px !important;
+  margin: 0 !important;
+  z-index: 9999 !important;
 }
 
-body:not(.folded) #adminmenu li.opensub > .wp-submenu li,
-body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu li {
-  margin: 2px 0 0 !important;
+/* Group title: the parent menu name, uppercase and muted (mockup). */
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu .wp-submenu-head,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu .wp-submenu-head {
+  display: block !important;
+  padding: 8px 12px 10px !important;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--stat-label) !important;
+}
+
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu li,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu li {
+  margin: 0 !important;
   padding: 0 !important;
 }
 
-body:not(.folded) #adminmenu li.opensub > .wp-submenu li:first-child,
-body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu li:first-child {
-  margin-top: 0 !important;
-}
-
-body:not(.folded) #adminmenu li.opensub > .wp-submenu a,
-body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu a {
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu a,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu a {
   display: block !important;
   width: auto !important;
-  padding: 8px 10px 8px 46px !important;
+  padding: 9px 12px !important;
   margin: 0 !important;
   border-radius: 8px !important;
+  font-size: 13px !important;
   font-weight: 500 !important;
+  color: var(--sidebar-text) !important;
+}
+
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu a:hover,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu a:hover,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu li.current > a {
+  background: var(--sidebar-active-bg) !important;
+  color: var(--sidebar-text-active) !important;
+}
+
+/* No caret glyphs on any submenu parent, in any state. */
+#adminmenu li.wp-has-submenu a.menu-top::after {
+  content: none !important;
+  display: none !important;
 }
 
 /* --- Per-item mask images (Feather 24x24, stroke 2) --- */
