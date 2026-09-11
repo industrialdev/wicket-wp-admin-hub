@@ -141,6 +141,7 @@
   padding: 0 10px 6px !important;
   margin: 4px 0 0 !important;
   min-width: 0 !important;
+  width: auto !important;
 }
 
 #adminmenu li.wp-menu-open > .wp-submenu li {
@@ -153,6 +154,8 @@
 }
 
 #adminmenu li.wp-menu-open > .wp-submenu a {
+  display: block !important;
+  width: auto !important;
   padding: 8px 10px 8px 36px !important;
   margin: 0 !important;
   border-radius: 8px !important;
@@ -263,6 +266,7 @@ body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu {
   padding: 0 10px 6px !important;
   margin: 4px 0 0 !important;
   min-width: 0 !important;
+  width: auto !important;
 }
 
 body:not(.folded) #adminmenu li.opensub > .wp-submenu li,
@@ -278,6 +282,8 @@ body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu li:fi
 
 body:not(.folded) #adminmenu li.opensub > .wp-submenu a,
 body:not(.folded) #adminmenu li.wp-has-current-submenu:hover > .wp-submenu a {
+  display: block !important;
+  width: auto !important;
   padding: 8px 10px 8px 36px !important;
   margin: 0 !important;
   border-radius: 8px !important;
