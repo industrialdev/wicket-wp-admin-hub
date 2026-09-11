@@ -12,7 +12,7 @@ use WicketAdminHub\Settings;
  *
  * Registered under the Wicket parent (parent_slug: wicket-settings), same as
  * the Wicket Importer. manage_options gated. One tab ("Roles") lets an admin
- * pick which roles are exempt from the Rejeffined Admin redesign.
+ * pick which roles are exempt from the Admin Hub redesign.
  *
  * The AdminPage host owns the sticky header + nav; the tab callback owns the
  * form. Persistence is handled by an admin_post handler, not HyperFields form

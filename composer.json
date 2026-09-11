@@ -1,6 +1,6 @@
 {
   "name": "industrialdev/wicket-wp-admin-hub",
-  "description": "WordPress admin, rejeffined. A leaner, Wicket-branded workspace for member-focused teams.",
+  "description": "The Wicket Hub. A leaner, Wicket-branded WordPress admin workspace for member-focused teams.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "require": {

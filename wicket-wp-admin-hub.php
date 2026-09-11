@@ -3,7 +3,7 @@
 /**
  * Plugin Name:       Wicket Hub
  * Plugin URI:        https://wicket.io
- * Description:       WordPress admin, rejeffined. A leaner, Wicket-branded workspace that declutters the dashboard, tames the sidebar, and keeps content front and center for your team.
+ * Description:       The Wicket Hub. A leaner, Wicket-branded WordPress admin that declutters the dashboard, tames the sidebar, and keeps content front and center for your team.
  * Version:           0.1.0
  * Author:            Wicket Inc.
  * Text Domain:       wicket-wp-admin-hub

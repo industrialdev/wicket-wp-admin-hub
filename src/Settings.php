@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace WicketAdminHub;
 
 /**
- * Central decision layer for whether the Rejeffined Admin redesign runs for a user.
+ * Central decision layer for whether the Admin Hub redesign runs for a user.
  *
  * Two inputs, one answer:
  *   1. Per-user opt-out (profile checkbox) -> user meta `wicket_admin_hub_enabled`.
@@ -56,7 +56,7 @@ final class Settings
     }
 
     /**
-     * Does the current user get the Rejeffined Admin redesign?
+     * Does the current user get the Admin Hub redesign?
      *
      * Returns true by default. False only when the user explicitly opted out
      * OR their role is on the disabled list. Memoized per user per request.
