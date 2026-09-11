@@ -1,0 +1,512 @@
+/* ============================================================
+   WICKET DESIGN SYSTEM — MASTER TOKENS & THEMING
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/master.css
+
+   This master stylesheet defines the standardized CSS design tokens
+   for Wicket plugins across WordPress. Other plugins can import this
+   stylesheet or declare 'wicket-admin-hub-master' in style dependencies.
+
+   Standardizes:
+   - Font faces (Gibson & Montserrat)
+   - Color primitives & semantic tokens (Dark and Light modes)
+   - Border radius scale & semantic aliases
+   - Border width / size scale & semantic aliases
+   - Spacing & padding scale
+   - Typography scales
+   - Shadows & elevation
+   - Layout constants
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   TYPOGRAPHY — LOCAL FONT FACES
+   ------------------------------------------------------------ */
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-Light.otf") format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-LightItalic.otf") format("opentype");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-RegularItalic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-SemiBold.otf") format("opentype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gibson";
+  src: url("../fonts/Gibson-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-Variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/Montserrat-VariableItalic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ============================================================
+   DESIGN TOKENS — :root (Dark mode default)
+   ============================================================ */
+:root {
+  /* ----------------------------------------------------------
+     1. COLOR PALETTE PRIMITIVES (--wk-color-*)
+     ---------------------------------------------------------- */
+  /* Brand Yellows */
+  --wk-color-yellow: #fade65;
+  --wk-color-yellow-hover: #B9A035;
+  --wk-color-yellow-active: #8F7B27;
+  --wk-color-yellow-tint: #2C2506;
+  --wk-color-yellow-chip: #3A3218;
+
+  /* Brand Indigos / Purples */
+  --wk-color-indigo-dark: #262749;
+  --wk-color-indigo: #4C4C92;
+  --wk-color-indigo-hover: #36366B;
+  --wk-color-indigo-active: #26264D;
+  --wk-color-indigo-light: #C5C7DF;
+  --wk-color-indigo-tint: #D8DAEA;
+  --wk-color-indigo-chip: #EDEDF6;
+  --wk-color-purple-20: rgba(76, 76, 146, 0.2);
+  --wk-color-purple-35: rgba(76, 76, 146, 0.35);
+
+  /* Neutrals & Dark Charcoal Surfaces */
+  --wk-color-black: #000000;
+  --wk-color-navy-dark: #0D1117;
+  --wk-color-navy: #11161A;
+  --wk-color-charcoal-adminbar: #12161D;
+  --wk-color-charcoal: #1C222A;
+  --wk-color-charcoal-light: #232A31;
+  --wk-color-charcoal-lighter: #2E353D;
+  --wk-color-charcoal-hover: #353C43;
+  --wk-color-gray: #494F55;
+  --wk-color-gray-light: #6E757C;
+  --wk-color-gray-muted: #B6B9BC;
+  --wk-color-gray-dim: #9A9AB2;
+  --wk-color-gray-border: #D3D4D6;
+  --wk-color-white-off: #E6E7E8;
+  --wk-color-white-pure: #FFFFFF;
+
+  /* Functional Status & Accents */
+  --wk-color-green: #ACDBC5;
+  --wk-color-green-dark: #196C4E;
+  --wk-color-green-bg: rgba(172, 219, 197, 0.16);
+  --wk-color-coral: #F26C6C;
+  --wk-color-red: #D63638;
+  --wk-color-blue: #8ED6EB;
+  --wk-color-blue-dark: #0E5E77;
+  --wk-color-blue-deep: #1E7A98;
+  --wk-color-amber: #FAAB51;
+  --wk-color-amber-dark: #7A5F00;
+  --wk-color-pink: #D5B4CA;
+  --wk-color-lavender: #A9A9CB;
+
+  /* ----------------------------------------------------------
+     2. STANDARDIZED BORDER RADIUS (--wk-radius-*)
+     ---------------------------------------------------------- */
+  --wk-radius-none: 0px;
+  --wk-radius-xs: 2px;
+  --wk-radius-sm: 4px;
+  --wk-radius-md: 6px;
+  --wk-radius-lg: 8px;
+  --wk-radius-xl: 12px;
+  --wk-radius-2xl: 16px;
+  --wk-radius-3xl: 24px;
+  --wk-radius-pill: 9999px;
+  --wk-radius-circle: 50%;
+
+  /* Semantic Border Radius Aliases */
+  --card-radius: var(--wk-radius-lg);          /* 8px */
+  --border-radius: var(--wk-radius-lg);        /* 8px */
+  --btn-radius: var(--wk-radius-md);           /* 6px */
+  --input-radius: var(--wk-radius-md);         /* 6px */
+  --badge-radius: var(--wk-radius-pill);       /* 9999px */
+  --tag-radius: var(--wk-radius-sm);           /* 4px */
+  --modal-radius: var(--wk-radius-xl);         /* 12px */
+  --panel-radius: var(--wk-radius-xl);         /* 12px */
+  --progress-radius: var(--wk-radius-pill);    /* 9999px */
+  --tab-radius: var(--wk-radius-md);           /* 6px */
+  --table-radius: var(--wk-radius-lg);         /* 8px */
+
+  /* Legacy & Inter-plugin Radius Aliases */
+  --wicket-acc-border-radius-sm: var(--wk-radius-xs);
+  --wicket-acc-border-radius-2: var(--wk-radius-xs);
+  --wicket-acc-border-radius-md: var(--wk-radius-sm);
+  --wicket-acc-border-radius-4: var(--wk-radius-sm);
+  --wicket-acc-border-radius-lg: var(--wk-radius-lg);
+  --wicket-acc-border-radius-8: var(--wk-radius-lg);
+
+  /* ----------------------------------------------------------
+     3. STANDARDIZED BORDER SIZES & WIDTHS (--wk-border-*)
+     ---------------------------------------------------------- */
+  --wk-border-width-none: 0px;
+  --wk-border-width-thin: 1px;
+  --wk-border-width-base: 1px;
+  --wk-border-width-medium: 2px;
+  --wk-border-width-thick: 3px;
+  --wk-border-width-heavy: 4px;
+  --wk-border-style: solid;
+
+  /* Semantic Border Width Aliases */
+  --border-size: var(--wk-border-width-base);         /* 1px */
+  --card-border-width: var(--wk-border-width-base);   /* 1px */
+  --btn-border-width: var(--wk-border-width-base);    /* 1px */
+  --input-border-width: var(--wk-border-width-base);  /* 1px */
+  --focus-ring-width: var(--wk-border-width-medium);  /* 2px */
+  --accent-bar-height: var(--wk-border-width-thick);  /* 3px */
+  --sidebar-border-width: var(--wk-border-width-base);/* 1px */
+  --table-border-width: var(--wk-border-width-base);  /* 1px */
+
+  /* ----------------------------------------------------------
+     4. STANDARDIZED SPACING & SIZING SCALE (--wk-space-*)
+     ---------------------------------------------------------- */
+  --wk-space-0: 0px;
+  --wk-space-1: 0.25rem;  /* 4px */
+  --wk-space-2: 0.5rem;   /* 8px */
+  --wk-space-3: 0.75rem;  /* 12px */
+  --wk-space-4: 1rem;     /* 16px */
+  --wk-space-5: 1.25rem;  /* 20px */
+  --wk-space-6: 1.5rem;   /* 24px */
+  --wk-space-8: 2rem;     /* 32px */
+  --wk-space-10: 2.5rem;  /* 40px */
+  --wk-space-12: 3rem;    /* 48px */
+  --wk-space-16: 4rem;    /* 64px */
+
+  /* Semantic Padding Aliases */
+  --card-padding: var(--wk-space-5);                  /* 20px */
+  --card-padding-sm: 0.75rem 1rem;
+  --btn-padding: 0.5rem 1rem;
+  --btn-padding-sm: 0.35rem 0.65rem;
+  --btn-padding-lg: 0.65rem 1.25rem;
+  --input-padding: 0.45rem 0.75rem;
+  --table-cell-padding: 0.75rem 1rem;
+
+  /* ----------------------------------------------------------
+     5. STANDARDIZED TYPOGRAPHY TOKENS
+     ---------------------------------------------------------- */
+  --font-family-base: 'Gibson', 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-family-heading: 'Gibson', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-body: 'Gibson', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-mono: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font: var(--font-family-base);
+
+  /* Font Sizes */
+  --wk-font-size-xs: 0.6875rem; /* 11px */
+  --wk-font-size-sm: 0.75rem;   /* 12px */
+  --wk-font-size-base: 0.8125rem; /* 13px */
+  --wk-font-size-md: 0.875rem;  /* 14px */
+  --wk-font-size-lg: 1rem;      /* 16px */
+  --wk-font-size-xl: 1.125rem;  /* 18px */
+  --wk-font-size-2xl: 1.25rem;  /* 20px */
+  --wk-font-size-3xl: 1.5rem;   /* 24px */
+  --wk-font-size-4xl: 1.875rem; /* 30px */
+
+  /* Font Weights */
+  --wk-font-weight-light: 300;
+  --wk-font-weight-regular: 400;
+  --wk-font-weight-medium: 500;
+  --wk-font-weight-semibold: 600;
+  --wk-font-weight-bold: 700;
+
+  /* Line Heights */
+  --wk-line-height-tight: 1.2;
+  --wk-line-height-base: 1.45;
+  --wk-line-height-relaxed: 1.6;
+
+  /* ----------------------------------------------------------
+     6. STANDARDIZED SHADOWS & ELEVATION (--wk-shadow-*)
+     ---------------------------------------------------------- */
+  --wk-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.15);
+  --wk-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.2);
+  --wk-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --wk-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+  --wk-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+
+  /* Semantic Shadow Aliases */
+  --shadow-card: var(--wk-shadow-sm);
+  --shadow-panel: 0 20px 50px rgba(10, 10, 26, 0.55);
+  --shadow-dropdown: var(--wk-shadow-lg);
+
+  /* ----------------------------------------------------------
+     7. STANDARDIZED TRANSITIONS & ANIMATIONS
+     ---------------------------------------------------------- */
+  --wk-transition-fast: 0.15s ease;
+  --wk-transition-base: 0.2s ease-in-out;
+  --wk-transition-slow: 0.3s ease;
+
+  /* ----------------------------------------------------------
+     8. STANDARDIZED LAYOUT DIMENSIONS
+     ---------------------------------------------------------- */
+  --adminbar-h: 32px;
+  --sidebar-w: 234px;
+  --sidebar-width: 234px;
+  --sidebar-collapsed-w: 36px;
+  --sidebar-collapsed-width: 36px;
+  --container-max-w: 1400px;
+  --container-max-width: 1400px;
+
+  /* ----------------------------------------------------------
+     9. SEMANTIC THEME VARIABLES — DARK MODE (Default)
+     ---------------------------------------------------------- */
+  --navy: var(--wk-color-navy);
+  --purple: var(--wk-color-gray);
+  --purple-20: var(--wk-color-purple-20);
+  --purple-35: var(--wk-color-purple-35);
+  --white: var(--wk-color-white-off);
+  --muted: var(--wk-color-gray-muted);
+  --faint: var(--wk-color-gray-dim);
+  --focus-ring: var(--wk-color-yellow);
+  --yellow: var(--wk-color-yellow);
+  --coral: var(--wk-color-coral);
+  --green: var(--wk-color-green);
+
+  --content-bg: var(--wk-color-navy);
+  --card-bg-solid: var(--wk-color-charcoal);
+  --card-border-color: var(--wk-color-charcoal-lighter);
+  --card-tint-bg: var(--wk-color-charcoal-light);
+  --card-icon-chip-bg: var(--wk-color-yellow-chip);
+  --card-hover-border: var(--wk-color-yellow);
+
+  --text-primary: var(--wk-color-white-off);
+  --text-secondary: var(--wk-color-gray-muted);
+  --text-muted: var(--wk-color-gray-dim);
+
+  --btn-primary-bg: var(--wk-color-yellow);
+  --btn-primary-text: var(--wk-color-charcoal-light);
+  --btn-primary-hover-bg: var(--wk-color-yellow-hover);
+  --btn-primary-active-bg: var(--wk-color-yellow-active);
+
+  --btn-outline-bg: transparent;
+  --btn-outline-border: var(--wk-color-yellow);
+  --btn-outline-text: var(--wk-color-yellow);
+  --btn-outline-hover-bg: var(--wk-color-yellow-tint);
+  --btn-outline-active-bg: #413708;
+
+  --field-bg: var(--wk-color-charcoal-light);
+  --field-border: var(--wk-color-gray-light);
+  --field-text: var(--wk-color-white-pure);
+
+  --table-head-bg: #1D2329;
+  --table-head-text: var(--wk-color-gray-muted);
+  --table-row-alt-bg: rgba(255, 255, 255, 0.02);
+
+  --link: var(--wk-color-yellow);
+  --link-hover: var(--wk-color-blue);
+  --icon-color: #B0B4B8;
+  --code-text: var(--wk-color-blue);
+
+  --filter-link-color: #9AA4B2;
+  --filter-active: #f9d84a;
+  --filter-sep: #9AA4B2;
+  --border-light: var(--wk-color-charcoal-lighter);
+
+  --wp-adminbar-bg: var(--wk-color-charcoal-adminbar);
+  --wp-adminbar-text: var(--wk-color-white-pure);
+  --wp-adminbar-text-dim: #B7B7D9;
+  --wp-adminbar-hover: rgba(76, 76, 146, 0.4);
+  --wp-adminbar-border: rgba(76, 76, 146, 0.35);
+  --wp-adminbar-chip-bg: rgba(76, 76, 146, 0.2);
+
+  --sidebar-bg: var(--wk-color-navy);
+  --sidebar-active-bg: var(--wk-color-yellow-tint);
+  --sidebar-text: var(--wk-color-white-off);
+  --sidebar-text-active: var(--wk-color-yellow);
+  --sidebar-border: rgba(76, 76, 146, 0.35);
+  --sidebar-icon-color: var(--wk-color-white-off);
+  --sidebar-icon-active-color: var(--wk-color-yellow);
+  --sidebar-badge-bg: var(--wk-color-yellow);
+  --sidebar-badge-text: #2a1414;
+  --sidebar-hover-bg: var(--wk-color-charcoal-hover);
+  --sidebar-hover-text: var(--wk-color-white-off);
+
+  --badge-order-count-bg: #CCA3BE;
+  --badge-order-count-text: var(--wk-color-charcoal-light);
+  --adminbar-badge-bg: var(--wk-color-red);
+
+  --success-bg: var(--wk-color-green-bg);
+  --success-text: var(--wk-color-green);
+
+  --status-completed-bg: #455656;
+  --status-completed-text: var(--wk-color-green);
+  --status-pending-bg: #585537;
+  --status-pending-text: var(--wk-color-yellow);
+  --status-processing-bg: #3E555F;
+  --status-processing-text: var(--wk-color-blue);
+  --status-onhold-bg: #383B62;
+  --status-onhold-text: var(--wk-color-lavender);
+  --status-cancelled-bg: #584631;
+  --status-cancelled-text: var(--wk-color-amber);
+  --status-refunded-bg: #4D4854;
+  --status-refunded-text: var(--wk-color-pink);
+
+  --box-tint: var(--wk-color-charcoal-hover);
+  --tag-bg: var(--wk-color-gray);
+  --tag-text: #CED0D2;
+  --stat-label: var(--wk-color-gray-muted);
+  --check-accent: var(--wk-color-yellow);
+  --tagchip-bg: var(--purple-20);
+  --tagchip-text: var(--code-text);
+  --launchpad-icon-color: var(--wk-color-yellow);
+
+  --progress-track: var(--wk-color-charcoal-hover);
+  --progress-fill: var(--wk-color-yellow);
+
+  --tab-hover-bg: var(--wk-color-charcoal-hover);
+  --tab-hover-text: var(--wk-color-white-off);
+  --tab-hover-border: var(--wk-color-gray);
+  --tab-active-press-bg: var(--wk-color-yellow-tint);
+  --tab-active-border: #D9BC3F;
+  --tab-active-bg: var(--wk-color-yellow-tint);
+
+  --th-sort-active: var(--wk-color-yellow);
+  --th-sort-idle: var(--wk-color-gray-muted);
+}
+
+/* ============================================================
+   DESIGN TOKENS — LIGHT MODE OVERRIDES
+   Triggered via data-wk-theme="light" on <html> or :root
+   ============================================================ */
+:root[data-wk-theme="light"],
+html[data-wk-theme="light"] {
+  --navy: #F9F9FC;
+  --content-bg: #F4F4F6;
+  --purple-20: rgba(76, 76, 146, 0.06);
+  --purple-35: rgba(76, 76, 146, 0.14);
+  --white: #232A31;
+  --muted: #232A31;
+  --faint: #6B6885;
+  --focus-ring: var(--wk-color-indigo);
+  --link: var(--wk-color-indigo);
+  --link-hover: #1E7A98;
+  --icon-color: var(--wk-color-gray);
+  --code-text: #3f3f7a;
+
+  --card-bg-solid: var(--wk-color-white-pure);
+  --card-border-color: rgba(35, 42, 49, 0.16);
+  --card-tint-bg: #FBFBFD;
+  --card-icon-chip-bg: var(--wk-color-indigo-chip);
+  --card-hover-border: var(--wk-color-indigo);
+
+  --text-primary: #232A31;
+  --text-secondary: #595B60;
+  --text-muted: #6B6885;
+
+  --btn-primary-bg: var(--wk-color-indigo);
+  --btn-primary-text: var(--wk-color-white-pure);
+  --btn-primary-hover-bg: var(--wk-color-indigo-hover);
+  --btn-primary-active-bg: var(--wk-color-indigo-active);
+
+  --btn-outline-bg: transparent;
+  --btn-outline-border: var(--wk-color-indigo);
+  --btn-outline-text: var(--wk-color-indigo);
+  --btn-outline-hover-bg: var(--wk-color-indigo-tint);
+  --btn-outline-active-bg: #C0C3DC;
+
+  --field-bg: var(--wk-color-white-pure);
+  --field-border: #8A8A8A;
+  --field-text: #232A31;
+
+  --table-head-bg: var(--wk-color-indigo);
+  --table-head-text: var(--wk-color-white-pure);
+  --table-row-alt-bg: #F6F6F6;
+
+  --filter-link-color: #5A6472;
+  --filter-active: var(--wk-color-indigo);
+  --filter-sep: #9AA4B2;
+  --success-text: #137333;
+
+  --border-light: rgba(76, 76, 146, 0.06);
+
+  /* Admin bar in light mode stays dark deep indigo */
+  --wp-adminbar-bg: var(--wk-color-indigo-dark);
+  --wp-adminbar-text: var(--wk-color-white-pure);
+  --wp-adminbar-text-dim: #D1D2E4;
+  --wp-adminbar-hover: rgba(255, 255, 255, 0.12);
+  --wp-adminbar-border: rgba(255, 255, 255, 0.15);
+  --wp-adminbar-chip-bg: rgba(255, 255, 255, 0.1);
+
+  --sidebar-bg: var(--wk-color-white-pure);
+  --sidebar-active-bg: var(--wk-color-indigo-light);
+  --sidebar-text: #232A31;
+  --sidebar-text-active: var(--wk-color-indigo);
+  --sidebar-border: #E0E0E6;
+  --sidebar-icon-color: #232A31;
+  --sidebar-icon-active-color: var(--wk-color-indigo);
+  --sidebar-badge-bg: var(--wk-color-indigo);
+  --sidebar-badge-text: var(--wk-color-white-pure);
+  --sidebar-hover-bg: var(--wk-color-indigo-light);
+  --sidebar-hover-text: var(--wk-color-indigo);
+
+  --badge-order-count-bg: var(--wk-color-indigo);
+  --badge-order-count-text: var(--wk-color-white-pure);
+
+  --status-completed-bg: #D6EDE2;
+  --status-completed-text: #51675D;
+  --status-pending-bg: #FCEBA5;
+  --status-pending-text: #736322;
+  --status-processing-bg: #C7EBF5;
+  --status-processing-text: #43656E;
+  --status-onhold-bg: #D2D2E4;
+  --status-onhold-text: var(--wk-color-indigo);
+  --status-cancelled-bg: #FCCE99;
+  --status-cancelled-text: #7A4C18;
+  --status-refunded-bg: #E6D1DF;
+  --status-refunded-text: #685361;
+
+  --shadow-card: 0 1px 2px rgba(35, 42, 49, 0.06);
+  --shadow-panel: 0 20px 50px rgba(35, 42, 49, 0.18);
+  --box-tint: rgba(76, 76, 146, 0.06);
+  --tag-bg: rgba(76, 76, 146, 0.16);
+  --tag-text: var(--wk-color-indigo);
+  --stat-label: #6B6885;
+  --check-accent: var(--wk-color-indigo);
+  --tagchip-bg: rgba(76, 76, 146, 0.06);
+  --tagchip-text: #3f3f7a;
+  --launchpad-icon-color: var(--wk-color-indigo);
+
+  --progress-track: #E3E4EC;
+  --progress-fill: var(--wk-color-indigo);
+
+  --tab-hover-bg: #EBECF4;
+  --tab-hover-text: var(--wk-color-indigo);
+  --tab-hover-border: #C5C7DF;
+  --tab-active-press-bg: #D8DAEA;
+  --tab-active-border: var(--wk-color-indigo);
+  --tab-active-bg: rgba(76, 76, 146, 0.06);
+
+  --th-sort-active: #EBECF4;
+  --th-sort-idle: #A0A3CA;
+}

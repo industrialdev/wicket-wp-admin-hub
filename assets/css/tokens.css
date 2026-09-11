@@ -1,0 +1,5 @@
+/* ============================================================
+   WICKET DESIGN SYSTEM — TOKENS ALIAS
+   Alias pointing to master.css for backwards compatibility.
+   ============================================================ */
+@import url("./master.css");

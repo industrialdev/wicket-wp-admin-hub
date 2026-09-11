@@ -74,7 +74,9 @@ class Assets
             return;
         }
 
-        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', [], WICKET_ADMIN_HUB_VERSION);
+        wp_register_style('wicket-admin-hub-master', WICKET_ADMIN_HUB_URL . 'assets/css/master.css', [], WICKET_ADMIN_HUB_VERSION);
+        wp_register_style('wicket-admin-hub-tokens', WICKET_ADMIN_HUB_URL . 'assets/css/master.css', [], WICKET_ADMIN_HUB_VERSION);
+        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_VERSION);
         wp_register_script('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/js/admin.js', [], WICKET_ADMIN_HUB_VERSION, true);
 
         wp_localize_script('wicket-admin-hub', 'wicketAdminHubConfig', [
