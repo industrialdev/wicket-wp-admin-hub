@@ -2,40 +2,40 @@
 
 declare(strict_types=1);
 
-namespace WicketRejeffinedAdmin;
+namespace WicketAdminHub;
 
 /**
  * Central decision layer for whether the Rejeffined Admin redesign runs for a user.
  *
  * Two inputs, one answer:
- *   1. Per-user opt-out (profile checkbox) -> user meta `wicket_rejeffined_admin_enabled`.
+ *   1. Per-user opt-out (profile checkbox) -> user meta `wicket_admin_hub_enabled`.
  *      Absent means ON (redesign enabled by default). '0' means opted out.
- *   2. Per-role disable (Settings page) -> option `wicket_rejeffined_admin_disabled_roles`,
+ *   2. Per-role disable (Settings page) -> option `wicket_admin_hub_disabled_roles`,
  *      an array of role keys. A user in any disabled role gets the redesign off.
  *
- * The composition root (WicketRejeffinedAdmin::setup) calls isEnabledForUser() once and
+ * The composition root (WicketAdminHub::setup) calls isEnabledForUser() once and
  * skips registering LeanAdmin when it returns false. Login-page branding has
  * no user context and stays global, so it is not routed through here.
  */
 final class Settings
 {
     /** User meta key: '1' enabled, '0' opted out, absent = enabled (default). */
-    public const META_ENABLED = 'wicket_rejeffined_admin_enabled';
+    public const META_ENABLED = 'wicket_admin_hub_enabled';
 
     /** Option key: array of role keys the redesign is disabled for. */
-    public const OPTION_DISABLED_ROLES = 'wicket_rejeffined_admin_disabled_roles';
+    public const OPTION_DISABLED_ROLES = 'wicket_admin_hub_disabled_roles';
 
     /** Nonce action for the profile field. */
-    private const PROFILE_NONCE_ACTION = 'wicket_rejeffined_admin_profile';
+    private const PROFILE_NONCE_ACTION = 'wicket_admin_hub_profile';
 
     /** Nonce field name for the profile field. */
-    private const PROFILE_NONCE_NAME = 'wicket_rejeffined_admin_profile_nonce';
+    private const PROFILE_NONCE_NAME = 'wicket_admin_hub_profile_nonce';
 
     /** Nonce action for the settings page. */
-    public const SETTINGS_NONCE_ACTION = 'wicket_rejeffined_admin_settings';
+    public const SETTINGS_NONCE_ACTION = 'wicket_admin_hub_settings';
 
     /** Nonce field name for the settings page. */
-    public const SETTINGS_NONCE_NAME = 'wicket_rejeffined_admin_settings_nonce';
+    public const SETTINGS_NONCE_NAME = 'wicket_admin_hub_settings_nonce';
 
     /**
      * Memoized result of isEnabledForUser() per request.
@@ -144,30 +144,30 @@ final class Settings
 
         $enabled = self::userEnabled((int) $user->ID);
         ?>
-		<h2><?php echo esc_html__('Wicket Admin Redesign', 'wicket-wp-rejeffined-admin'); ?></h2>
+		<h2><?php echo esc_html__('Wicket Admin Redesign', 'wicket-wp-admin-hub'); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th scope="row">
-					<label for="wicket_rejeffined_admin_enabled"><?php echo esc_html__('Use Wicket admin redesign', 'wicket-wp-rejeffined-admin'); ?></label>
+					<label for="wicket_admin_hub_enabled"><?php echo esc_html__('Use Wicket admin redesign', 'wicket-wp-admin-hub'); ?></label>
 				</th>
 				<td>
 					<?php wp_nonce_field(self::PROFILE_NONCE_ACTION, self::PROFILE_NONCE_NAME); ?>
-					<label for="wicket_rejeffined_admin_enabled">
+					<label for="wicket_admin_hub_enabled">
 						<input
 							type="checkbox"
-							id="wicket_rejeffined_admin_enabled"
+							id="wicket_admin_hub_enabled"
 							name="<?php echo esc_attr(self::META_ENABLED); ?>"
 							value="1"
 							<?php checked($enabled); ?>
 						>
-						<?php echo esc_html__('Apply the lean, Wicket-branded admin experience. Uncheck to use the default WordPress admin.', 'wicket-wp-rejeffined-admin'); ?>
+						<?php echo esc_html__('Apply the lean, Wicket-branded admin experience. Uncheck to use the default WordPress admin.', 'wicket-wp-admin-hub'); ?>
 					</label>
 					<?php if (self::userRoleDisabled((int) $user->ID)) : ?>
 						<p class="description">
 							<?php
                             echo esc_html__(
-                                'Note: your role is currently disabled from the redesign in the Wicket Rejeffined Admin settings, so unchecking this has no effect until that is lifted.',
-                                'wicket-wp-rejeffined-admin'
+                                'Note: your role is currently disabled from the redesign in the Wicket Hub settings, so unchecking this has no effect until that is lifted.',
+                                'wicket-wp-admin-hub'
                             );
 							?>
 						</p>

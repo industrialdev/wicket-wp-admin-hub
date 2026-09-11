@@ -2,23 +2,23 @@
 
 declare(strict_types=1);
 
-namespace WicketRejeffinedAdmin;
+namespace WicketAdminHub;
 
 /**
- * Main Wicket Rejeffined Admin plugin class.
+ * Main Wicket Admin Hub plugin class.
  *
- * @method \WicketRejeffinedAdmin\Assets Assets()
- * @method \WicketRejeffinedAdmin\Settings Settings()
- * @method \WicketRejeffinedAdmin\Admin\SettingsPage SettingsPage()
- * @method \WicketRejeffinedAdmin\Admin\LeanAdmin LeanAdmin()
- * @method \WicketRejeffinedAdmin\Admin\DashboardWidgets DashboardWidgets()
+ * @method \WicketAdminHub\Assets Assets()
+ * @method \WicketAdminHub\Settings Settings()
+ * @method \WicketAdminHub\Admin\SettingsPage SettingsPage()
+ * @method \WicketAdminHub\Admin\LeanAdmin LeanAdmin()
+ * @method \WicketAdminHub\Admin\DashboardWidgets DashboardWidgets()
  */
-final class WicketRejeffinedAdmin
+final class WicketAdminHub
 {
     /**
      * Singleton instance.
      */
-    protected static ?WicketRejeffinedAdmin $instance = null;
+    protected static ?WicketAdminHub $instance = null;
 
     /**
      * Service instances registered in the plugin.
@@ -64,13 +64,13 @@ final class WicketRejeffinedAdmin
     }
 
     /**
-     * Magic method to access services as methods (e.g. WicketRejeffinedAdmin::get_instance()->Assets()).
+     * Magic method to access services as methods (e.g. WicketAdminHub::get_instance()->Assets()).
      */
     public function __call(string $name, array $arguments)
     {
         if (isset($this->instances[$name])) {
             return $this->instances[$name];
         }
-        throw new \BadMethodCallException("Service '{$name}' does not exist in Wicket Rejeffined Admin instances.");
+        throw new \BadMethodCallException("Service '{$name}' does not exist in Wicket Admin Hub instances.");
     }
 }

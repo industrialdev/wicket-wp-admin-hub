@@ -1,5 +1,5 @@
 /**
- * Wicket Rejeffined Admin - Advanced landing page filter.
+ * Wicket Admin Hub - Advanced landing page filter.
  *
  * Vanilla, no dependencies. Filters cards by the search box against each
  * card's data-search (label + description + owner). Hides emptied sections

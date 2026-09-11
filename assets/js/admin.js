@@ -1,5 +1,5 @@
 /**
- * Wicket Rejeffined Admin - Admin Actions
+ * Wicket Admin Hub - Admin Actions
  * Enhances the wp-admin user experience by grouping notices and cleaning up clutter.
  */
 

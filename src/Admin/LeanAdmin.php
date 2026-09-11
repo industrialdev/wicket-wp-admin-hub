@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WicketRejeffinedAdmin\Admin;
+namespace WicketAdminHub\Admin;
 
 /**
  * Handles PHP modifications to wp-admin to make it lean, less cluttered, and aligned with Wicket.
@@ -129,7 +129,7 @@ class LeanAdmin
                 'meta' => [
                     'target' => '_blank',
                     'rel' => 'noopener noreferrer',
-                    'title' => __('Wicket', 'wicket-wp-rejeffined-admin'),
+                    'title' => __('Wicket', 'wicket-wp-admin-hub'),
                 ],
             ]);
         } else {
@@ -164,7 +164,7 @@ class LeanAdmin
     public function customize_footer_text(): string
     {
         return sprintf(
-            __('Thank you for creating with <a href="%1$s" target="_blank" rel="noopener noreferrer">Wicket</a>.', 'wicket-wp-rejeffined-admin'),
+            __('Thank you for creating with <a href="%1$s" target="_blank" rel="noopener noreferrer">Wicket</a>.', 'wicket-wp-admin-hub'),
             'https://wicket.io'
         );
     }
@@ -174,7 +174,7 @@ class LeanAdmin
      */
     public function customize_footer_version(): string
     {
-        return __('Member Data Platform', 'wicket-wp-rejeffined-admin');
+        return __('Member Data Platform', 'wicket-wp-admin-hub');
     }
 
     /**
@@ -184,8 +184,8 @@ class LeanAdmin
     {
         wp_admin_css_color(
             'wicket',
-            __('Wicket', 'wicket-wp-rejeffined-admin'),
-            WICKET_REJEFFINED_ADMIN_URL . 'assets/css/admin.css',
+            __('Wicket', 'wicket-wp-admin-hub'),
+            WICKET_ADMIN_HUB_URL . 'assets/css/admin.css',
             ['#232a31', '#262749', '#4c4c92', '#fff8ec']
         );
     }
@@ -207,7 +207,7 @@ class LeanAdmin
         global $menu;
         foreach ($menu as $key => $item) {
             if (($item[2] ?? '') === 'wicket_member_wp') {
-                $menu[$key][0] = __('Memberships', 'wicket-wp-rejeffined-admin');
+                $menu[$key][0] = __('Memberships', 'wicket-wp-admin-hub');
                 break;
             }
         }
@@ -221,7 +221,7 @@ class LeanAdmin
         // of WooCommerce's screen. See add_wc_top_level().
         if (post_type_exists('shop_order')) {
             $this->add_wc_top_level(
-                __('Orders', 'wicket-wp-rejeffined-admin'),
+                __('Orders', 'wicket-wp-admin-hub'),
                 'edit_others_shop_orders',
                 'wicket-orders',
                 'wc-orders',
@@ -234,7 +234,7 @@ class LeanAdmin
 
             // Customers (WooCommerce Analytics).
             $this->add_wc_top_level(
-                __('Customers', 'wicket-wp-rejeffined-admin'),
+                __('Customers', 'wicket-wp-admin-hub'),
                 'view_woocommerce_reports',
                 'wicket-customers',
                 'wc-admin&path=/customers',
@@ -304,7 +304,7 @@ class LeanAdmin
         foreach (($submenu['woocommerce'] ?? []) as $sub) {
             if (($sub[2] ?? '') === 'wc-orders--shop_subscription') {
                 $this->add_wc_top_level(
-                    __('Subscriptions', 'wicket-wp-rejeffined-admin'),
+                    __('Subscriptions', 'wicket-wp-admin-hub'),
                     'manage_woocommerce',
                     'wicket-subscriptions',
                     'wc-orders--shop_subscription',
@@ -334,8 +334,8 @@ class LeanAdmin
     public function regroup_admin_menus(): void
     {
         add_menu_page(
-            __('Advanced', 'wicket-wp-rejeffined-admin'),
-            __('Advanced', 'wicket-wp-rejeffined-admin'),
+            __('Advanced', 'wicket-wp-admin-hub'),
+            __('Advanced', 'wicket-wp-admin-hub'),
             'manage_options',
             'wicket-advanced',
             [$this, 'render_advanced_page'],
@@ -364,85 +364,85 @@ class LeanAdmin
     {
         return [
             // --- WordPress core ---
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Settings', 'wicket-wp-rejeffined-admin'), 'desc' => __('General, reading, writing, permalinks.', 'wicket-wp-rejeffined-admin'), 'url' => 'options-general.php', 'check' => ['kind' => 'top', 'slug' => 'options-general.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Tools', 'wicket-wp-rejeffined-admin'), 'desc' => __('Import, export, and site tools.', 'wicket-wp-rejeffined-admin'), 'url' => 'tools.php', 'check' => ['kind' => 'top', 'slug' => 'tools.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Plugins', 'wicket-wp-rejeffined-admin'), 'desc' => __('Install, activate, and update plugins.', 'wicket-wp-rejeffined-admin'), 'url' => 'plugins.php', 'check' => ['kind' => 'top', 'slug' => 'plugins.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Users', 'wicket-wp-rejeffined-admin'), 'desc' => __('Manage user accounts.', 'wicket-wp-rejeffined-admin'), 'url' => 'users.php', 'check' => ['kind' => 'top', 'slug' => 'users.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Comments', 'wicket-wp-rejeffined-admin'), 'desc' => __('Moderate comments and trackbacks.', 'wicket-wp-rejeffined-admin'), 'url' => 'edit-comments.php', 'check' => ['kind' => 'top', 'slug' => 'edit-comments.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Appearance', 'wicket-wp-rejeffined-admin'), 'desc' => __('Themes and global design.', 'wicket-wp-rejeffined-admin'), 'url' => 'themes.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'themes.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Customize', 'wicket-wp-rejeffined-admin'), 'desc' => __('Theme customizer.', 'wicket-wp-rejeffined-admin'), 'url' => 'customize.php', 'check' => ['kind' => 'token', 'token' => 'customize.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Widgets', 'wicket-wp-rejeffined-admin'), 'desc' => __('Widget areas and blocks.', 'wicket-wp-rejeffined-admin'), 'url' => 'widgets.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'widgets.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Fonts', 'wicket-wp-rejeffined-admin'), 'desc' => __('Font library.', 'wicket-wp-rejeffined-admin'), 'url' => 'font-library.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'font-library.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Menus', 'wicket-wp-rejeffined-admin'), 'desc' => __('Navigation menus.', 'wicket-wp-rejeffined-admin'), 'url' => 'nav-menus.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'nav-menus.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Updates', 'wicket-wp-rejeffined-admin'), 'desc' => __('WordPress, plugin, and theme updates.', 'wicket-wp-rejeffined-admin'), 'url' => 'update-core.php', 'check' => ['kind' => 'token', 'token' => 'update-core.php']],
-            ['owner' => __('WordPress', 'wicket-wp-rejeffined-admin'), 'label' => __('Licenses', 'wicket-wp-rejeffined-admin'), 'desc' => __('Software licenses for extensions.', 'wicket-wp-rejeffined-admin'), 'url' => 'index.php?page=smyles-licenses', 'check' => ['kind' => 'token', 'token' => 'smyles-licenses']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Settings', 'wicket-wp-admin-hub'), 'desc' => __('General, reading, writing, permalinks.', 'wicket-wp-admin-hub'), 'url' => 'options-general.php', 'check' => ['kind' => 'top', 'slug' => 'options-general.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Tools', 'wicket-wp-admin-hub'), 'desc' => __('Import, export, and site tools.', 'wicket-wp-admin-hub'), 'url' => 'tools.php', 'check' => ['kind' => 'top', 'slug' => 'tools.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Plugins', 'wicket-wp-admin-hub'), 'desc' => __('Install, activate, and update plugins.', 'wicket-wp-admin-hub'), 'url' => 'plugins.php', 'check' => ['kind' => 'top', 'slug' => 'plugins.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Users', 'wicket-wp-admin-hub'), 'desc' => __('Manage user accounts.', 'wicket-wp-admin-hub'), 'url' => 'users.php', 'check' => ['kind' => 'top', 'slug' => 'users.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Comments', 'wicket-wp-admin-hub'), 'desc' => __('Moderate comments and trackbacks.', 'wicket-wp-admin-hub'), 'url' => 'edit-comments.php', 'check' => ['kind' => 'top', 'slug' => 'edit-comments.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Appearance', 'wicket-wp-admin-hub'), 'desc' => __('Themes and global design.', 'wicket-wp-admin-hub'), 'url' => 'themes.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'themes.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Customize', 'wicket-wp-admin-hub'), 'desc' => __('Theme customizer.', 'wicket-wp-admin-hub'), 'url' => 'customize.php', 'check' => ['kind' => 'token', 'token' => 'customize.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Widgets', 'wicket-wp-admin-hub'), 'desc' => __('Widget areas and blocks.', 'wicket-wp-admin-hub'), 'url' => 'widgets.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'widgets.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Fonts', 'wicket-wp-admin-hub'), 'desc' => __('Font library.', 'wicket-wp-admin-hub'), 'url' => 'font-library.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'font-library.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Menus', 'wicket-wp-admin-hub'), 'desc' => __('Navigation menus.', 'wicket-wp-admin-hub'), 'url' => 'nav-menus.php', 'check' => ['kind' => 'sub', 'parent' => 'themes.php', 'slug' => 'nav-menus.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Updates', 'wicket-wp-admin-hub'), 'desc' => __('WordPress, plugin, and theme updates.', 'wicket-wp-admin-hub'), 'url' => 'update-core.php', 'check' => ['kind' => 'token', 'token' => 'update-core.php']],
+            ['owner' => __('WordPress', 'wicket-wp-admin-hub'), 'label' => __('Licenses', 'wicket-wp-admin-hub'), 'desc' => __('Software licenses for extensions.', 'wicket-wp-admin-hub'), 'url' => 'index.php?page=smyles-licenses', 'check' => ['kind' => 'token', 'token' => 'smyles-licenses']],
 
             // --- Wicket ---
-            ['owner' => __('Wicket', 'wicket-wp-rejeffined-admin'), 'label' => __('Wicket Settings', 'wicket-wp-rejeffined-admin'), 'desc' => __('MDP connection and options.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=wicket-settings', 'check' => ['kind' => 'top', 'slug' => 'wicket-settings']],
+            ['owner' => __('Wicket', 'wicket-wp-admin-hub'), 'label' => __('Wicket Settings', 'wicket-wp-admin-hub'), 'desc' => __('MDP connection and options.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=wicket-settings', 'check' => ['kind' => 'top', 'slug' => 'wicket-settings']],
 
             // --- WooCommerce ---
-            ['owner' => __('WooCommerce', 'wicket-wp-rejeffined-admin'), 'label' => __('WooCommerce Home', 'wicket-wp-rejeffined-admin'), 'desc' => __('Store dashboard.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=wc-admin', 'check' => ['kind' => 'top', 'slug' => 'woocommerce']],
-            ['owner' => __('WooCommerce', 'wicket-wp-rejeffined-admin'), 'label' => __('Payments', 'wicket-wp-rejeffined-admin'), 'desc' => __('Payment gateways and checkout.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=wc-settings&tab=checkout&from=PAYMENTS_MENU_ITEM', 'check' => ['kind' => 'top-needle', 'needle' => 'PAYMENTS_MENU_ITEM']],
+            ['owner' => __('WooCommerce', 'wicket-wp-admin-hub'), 'label' => __('WooCommerce Home', 'wicket-wp-admin-hub'), 'desc' => __('Store dashboard.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=wc-admin', 'check' => ['kind' => 'top', 'slug' => 'woocommerce']],
+            ['owner' => __('WooCommerce', 'wicket-wp-admin-hub'), 'label' => __('Payments', 'wicket-wp-admin-hub'), 'desc' => __('Payment gateways and checkout.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=wc-settings&tab=checkout&from=PAYMENTS_MENU_ITEM', 'check' => ['kind' => 'top-needle', 'needle' => 'PAYMENTS_MENU_ITEM']],
 
             // --- ACF ---
-            ['owner' => __('Advanced Custom Fields', 'wicket-wp-rejeffined-admin'), 'label' => __('Field Groups', 'wicket-wp-rejeffined-admin'), 'desc' => __('Custom field groups.', 'wicket-wp-rejeffined-admin'), 'url' => 'edit.php?post_type=acf-field-group', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=acf-field-group']],
-            ['owner' => __('Advanced Custom Fields', 'wicket-wp-rejeffined-admin'), 'label' => __('Options', 'wicket-wp-rejeffined-admin'), 'desc' => __('Global options page.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=acf-options-global', 'check' => ['kind' => 'top', 'slug' => 'acf-options-global']],
+            ['owner' => __('Advanced Custom Fields', 'wicket-wp-admin-hub'), 'label' => __('Field Groups', 'wicket-wp-admin-hub'), 'desc' => __('Custom field groups.', 'wicket-wp-admin-hub'), 'url' => 'edit.php?post_type=acf-field-group', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=acf-field-group']],
+            ['owner' => __('Advanced Custom Fields', 'wicket-wp-admin-hub'), 'label' => __('Options', 'wicket-wp-admin-hub'), 'desc' => __('Global options page.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=acf-options-global', 'check' => ['kind' => 'top', 'slug' => 'acf-options-global']],
 
             // --- WPML ---
-            ['owner' => __('WPML', 'wicket-wp-rejeffined-admin'), 'label' => __('Languages', 'wicket-wp-rejeffined-admin'), 'desc' => __('Multilingual content settings.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=sitepress-multilingual-cms/menu/languages.php', 'check' => ['kind' => 'top', 'slug' => 'sitepress-multilingual-cms/menu/languages.php']],
+            ['owner' => __('WPML', 'wicket-wp-admin-hub'), 'label' => __('Languages', 'wicket-wp-admin-hub'), 'desc' => __('Multilingual content settings.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=sitepress-multilingual-cms/menu/languages.php', 'check' => ['kind' => 'top', 'slug' => 'sitepress-multilingual-cms/menu/languages.php']],
 
             // --- Code Snippets ---
-            ['owner' => __('Code Snippets', 'wicket-wp-rejeffined-admin'), 'label' => __('Code Snippets', 'wicket-wp-rejeffined-admin'), 'desc' => __('Header/footer code snippets.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=hfcm-list', 'check' => ['kind' => 'top', 'slug' => 'hfcm-list']],
+            ['owner' => __('Code Snippets', 'wicket-wp-admin-hub'), 'label' => __('Code Snippets', 'wicket-wp-admin-hub'), 'desc' => __('Header/footer code snippets.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=hfcm-list', 'check' => ['kind' => 'top', 'slug' => 'hfcm-list']],
 
             // --- Private Content (WPPCP) ---
-            ['owner' => __('Private Content', 'wicket-wp-rejeffined-admin'), 'label' => __('Private Content', 'wicket-wp-rejeffined-admin'), 'desc' => __('Content protection and permissions.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=wppcp-settings', 'check' => ['kind' => 'top', 'slug' => 'wppcp-settings']],
-            ['owner' => __('Private Content', 'wicket-wp-rejeffined-admin'), 'label' => __('Product Tabs', 'wicket-wp-rejeffined-admin'), 'desc' => __('WooCommerce product tab rules.', 'wicket-wp-rejeffined-admin'), 'url' => 'edit.php?post_type=wppcp_fproduct_tabs', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=wppcp_fproduct_tabs']],
+            ['owner' => __('Private Content', 'wicket-wp-admin-hub'), 'label' => __('Private Content', 'wicket-wp-admin-hub'), 'desc' => __('Content protection and permissions.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=wppcp-settings', 'check' => ['kind' => 'top', 'slug' => 'wppcp-settings']],
+            ['owner' => __('Private Content', 'wicket-wp-admin-hub'), 'label' => __('Product Tabs', 'wicket-wp-admin-hub'), 'desc' => __('WooCommerce product tab rules.', 'wicket-wp-admin-hub'), 'url' => 'edit.php?post_type=wppcp_fproduct_tabs', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=wppcp_fproduct_tabs']],
 
             // --- Developer tools ---
-            ['owner' => __('Adminify', 'wicket-wp-rejeffined-admin'), 'label' => __('Adminify', 'wicket-wp-rejeffined-admin'), 'desc' => __('Admin theme and tweaks.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=adminify', 'check' => ['kind' => 'top', 'slug' => 'adminify']],
-            ['owner' => __('Role Based Pricing', 'wicket-wp-rejeffined-admin'), 'label' => __('Role Based Pricing', 'wicket-wp-rejeffined-admin'), 'desc' => __('Customer group pricing rules.', 'wicket-wp-rejeffined-admin'), 'url' => 'edit.php?post_type=csp_rules', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=csp_rules']],
-            ['owner' => __('AutomateWoo', 'wicket-wp-rejeffined-admin'), 'label' => __('AutomateWoo', 'wicket-wp-rejeffined-admin'), 'desc' => __('Workflows and automations.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=automatewoo-dashboard', 'check' => ['kind' => 'top', 'slug' => 'automatewoo']],
+            ['owner' => __('Adminify', 'wicket-wp-admin-hub'), 'label' => __('Adminify', 'wicket-wp-admin-hub'), 'desc' => __('Admin theme and tweaks.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=adminify', 'check' => ['kind' => 'top', 'slug' => 'adminify']],
+            ['owner' => __('Role Based Pricing', 'wicket-wp-admin-hub'), 'label' => __('Role Based Pricing', 'wicket-wp-admin-hub'), 'desc' => __('Customer group pricing rules.', 'wicket-wp-admin-hub'), 'url' => 'edit.php?post_type=csp_rules', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=csp_rules']],
+            ['owner' => __('AutomateWoo', 'wicket-wp-admin-hub'), 'label' => __('AutomateWoo', 'wicket-wp-admin-hub'), 'desc' => __('Workflows and automations.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=automatewoo-dashboard', 'check' => ['kind' => 'top', 'slug' => 'automatewoo']],
 
             // --- Events Calendar ---
-            ['owner' => __('Events Calendar', 'wicket-wp-rejeffined-admin'), 'label' => __('Settings', 'wicket-wp-rejeffined-admin'), 'desc' => __('Calendar display and options.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tec-events-settings', 'check' => ['kind' => 'token', 'token' => 'tec-events-settings']],
-            ['owner' => __('Events Calendar', 'wicket-wp-rejeffined-admin'), 'label' => __('Help Hub', 'wicket-wp-rejeffined-admin'), 'desc' => __('Guides and documentation.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tec-events-help-hub', 'check' => ['kind' => 'token', 'token' => 'tec-events-help-hub']],
-            ['owner' => __('Events Calendar', 'wicket-wp-rejeffined-admin'), 'label' => __('Troubleshooting', 'wicket-wp-rejeffined-admin'), 'desc' => __('Diagnostics and fixes.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tec-troubleshooting', 'check' => ['kind' => 'token', 'token' => 'tec-troubleshooting']],
-            ['owner' => __('Events Calendar', 'wicket-wp-rejeffined-admin'), 'label' => __('First-Time Setup', 'wicket-wp-rejeffined-admin'), 'desc' => __('Onboarding wizard.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=first-time-setup', 'check' => ['kind' => 'token', 'token' => 'first-time-setup']],
-            ['owner' => __('Events Calendar', 'wicket-wp-rejeffined-admin'), 'label' => __('Add-ons', 'wicket-wp-rejeffined-admin'), 'desc' => __('Events add-on store.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tribe-app-shop', 'check' => ['kind' => 'token', 'token' => 'tribe-app-shop']],
+            ['owner' => __('Events Calendar', 'wicket-wp-admin-hub'), 'label' => __('Settings', 'wicket-wp-admin-hub'), 'desc' => __('Calendar display and options.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tec-events-settings', 'check' => ['kind' => 'token', 'token' => 'tec-events-settings']],
+            ['owner' => __('Events Calendar', 'wicket-wp-admin-hub'), 'label' => __('Help Hub', 'wicket-wp-admin-hub'), 'desc' => __('Guides and documentation.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tec-events-help-hub', 'check' => ['kind' => 'token', 'token' => 'tec-events-help-hub']],
+            ['owner' => __('Events Calendar', 'wicket-wp-admin-hub'), 'label' => __('Troubleshooting', 'wicket-wp-admin-hub'), 'desc' => __('Diagnostics and fixes.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tec-troubleshooting', 'check' => ['kind' => 'token', 'token' => 'tec-troubleshooting']],
+            ['owner' => __('Events Calendar', 'wicket-wp-admin-hub'), 'label' => __('First-Time Setup', 'wicket-wp-admin-hub'), 'desc' => __('Onboarding wizard.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=first-time-setup', 'check' => ['kind' => 'token', 'token' => 'first-time-setup']],
+            ['owner' => __('Events Calendar', 'wicket-wp-admin-hub'), 'label' => __('Add-ons', 'wicket-wp-admin-hub'), 'desc' => __('Events add-on store.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tribe-app-shop', 'check' => ['kind' => 'token', 'token' => 'tribe-app-shop']],
 
             // --- Event Tickets ---
-            ['owner' => __('Event Tickets', 'wicket-wp-rejeffined-admin'), 'label' => __('Settings', 'wicket-wp-rejeffined-admin'), 'desc' => __('Ticketing options.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tec-tickets-settings', 'check' => ['kind' => 'token', 'token' => 'tec-tickets-settings']],
-            ['owner' => __('Event Tickets', 'wicket-wp-rejeffined-admin'), 'label' => __('Help Hub', 'wicket-wp-rejeffined-admin'), 'desc' => __('Ticket guides.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tec-tickets-help-hub', 'check' => ['kind' => 'token', 'token' => 'tec-tickets-help-hub']],
-            ['owner' => __('Event Tickets', 'wicket-wp-rejeffined-admin'), 'label' => __('Troubleshooting', 'wicket-wp-rejeffined-admin'), 'desc' => __('Ticket diagnostics.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tec-tickets-troubleshooting', 'check' => ['kind' => 'token', 'token' => 'tec-tickets-troubleshooting']],
-            ['owner' => __('Event Tickets', 'wicket-wp-rejeffined-admin'), 'label' => __('Setup', 'wicket-wp-rejeffined-admin'), 'desc' => __('Ticket onboarding.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=tickets-setup', 'check' => ['kind' => 'token', 'token' => 'tickets-setup']],
+            ['owner' => __('Event Tickets', 'wicket-wp-admin-hub'), 'label' => __('Settings', 'wicket-wp-admin-hub'), 'desc' => __('Ticketing options.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tec-tickets-settings', 'check' => ['kind' => 'token', 'token' => 'tec-tickets-settings']],
+            ['owner' => __('Event Tickets', 'wicket-wp-admin-hub'), 'label' => __('Help Hub', 'wicket-wp-admin-hub'), 'desc' => __('Ticket guides.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tec-tickets-help-hub', 'check' => ['kind' => 'token', 'token' => 'tec-tickets-help-hub']],
+            ['owner' => __('Event Tickets', 'wicket-wp-admin-hub'), 'label' => __('Troubleshooting', 'wicket-wp-admin-hub'), 'desc' => __('Ticket diagnostics.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tec-tickets-troubleshooting', 'check' => ['kind' => 'token', 'token' => 'tec-tickets-troubleshooting']],
+            ['owner' => __('Event Tickets', 'wicket-wp-admin-hub'), 'label' => __('Setup', 'wicket-wp-admin-hub'), 'desc' => __('Ticket onboarding.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=tickets-setup', 'check' => ['kind' => 'token', 'token' => 'tickets-setup']],
 
             // --- WP Job Manager ---
-            ['owner' => __('WP Job Manager', 'wicket-wp-rejeffined-admin'), 'label' => __('Settings', 'wicket-wp-rejeffined-admin'), 'desc' => __('Job listing options.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=job-manager-settings', 'check' => ['kind' => 'token', 'token' => 'job-manager-settings']],
-            ['owner' => __('WP Job Manager', 'wicket-wp-rejeffined-admin'), 'label' => __('Field Editor', 'wicket-wp-rejeffined-admin'), 'desc' => __('Customize resume and job fields.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=field-editor-settings', 'check' => ['kind' => 'token', 'token' => 'field-editor-settings']],
-            ['owner' => __('WP Job Manager', 'wicket-wp-rejeffined-admin'), 'label' => __('Job Fields', 'wicket-wp-rejeffined-admin'), 'desc' => __('Job submission form fields.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=edit_job_fields', 'check' => ['kind' => 'token', 'token' => 'edit_job_fields']],
-            ['owner' => __('WP Job Manager', 'wicket-wp-rejeffined-admin'), 'label' => __('Company Fields', 'wicket-wp-rejeffined-admin'), 'desc' => __('Company information fields.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=edit_company_fields', 'check' => ['kind' => 'token', 'token' => 'edit_company_fields']],
-            ['owner' => __('WP Job Manager', 'wicket-wp-rejeffined-admin'), 'label' => __('Applications', 'wicket-wp-rejeffined-admin'), 'desc' => __('Application flow landing.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=job-manager-landing-application', 'check' => ['kind' => 'token', 'token' => 'job-manager-landing-application']],
-            ['owner' => __('WP Job Manager', 'wicket-wp-rejeffined-admin'), 'label' => __('Resumes', 'wicket-wp-rejeffined-admin'), 'desc' => __('Resume add-on landing.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=job-manager-landing-resumes', 'check' => ['kind' => 'token', 'token' => 'job-manager-landing-resumes']],
-            ['owner' => __('WP Job Manager', 'wicket-wp-rejeffined-admin'), 'label' => __('Add-ons', 'wicket-wp-rejeffined-admin'), 'desc' => __('Job Manager marketplace.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=job-manager-marketplace', 'check' => ['kind' => 'token', 'token' => 'job-manager-marketplace']],
+            ['owner' => __('WP Job Manager', 'wicket-wp-admin-hub'), 'label' => __('Settings', 'wicket-wp-admin-hub'), 'desc' => __('Job listing options.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=job-manager-settings', 'check' => ['kind' => 'token', 'token' => 'job-manager-settings']],
+            ['owner' => __('WP Job Manager', 'wicket-wp-admin-hub'), 'label' => __('Field Editor', 'wicket-wp-admin-hub'), 'desc' => __('Customize resume and job fields.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=field-editor-settings', 'check' => ['kind' => 'token', 'token' => 'field-editor-settings']],
+            ['owner' => __('WP Job Manager', 'wicket-wp-admin-hub'), 'label' => __('Job Fields', 'wicket-wp-admin-hub'), 'desc' => __('Job submission form fields.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=edit_job_fields', 'check' => ['kind' => 'token', 'token' => 'edit_job_fields']],
+            ['owner' => __('WP Job Manager', 'wicket-wp-admin-hub'), 'label' => __('Company Fields', 'wicket-wp-admin-hub'), 'desc' => __('Company information fields.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=edit_company_fields', 'check' => ['kind' => 'token', 'token' => 'edit_company_fields']],
+            ['owner' => __('WP Job Manager', 'wicket-wp-admin-hub'), 'label' => __('Applications', 'wicket-wp-admin-hub'), 'desc' => __('Application flow landing.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=job-manager-landing-application', 'check' => ['kind' => 'token', 'token' => 'job-manager-landing-application']],
+            ['owner' => __('WP Job Manager', 'wicket-wp-admin-hub'), 'label' => __('Resumes', 'wicket-wp-admin-hub'), 'desc' => __('Resume add-on landing.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=job-manager-landing-resumes', 'check' => ['kind' => 'token', 'token' => 'job-manager-landing-resumes']],
+            ['owner' => __('WP Job Manager', 'wicket-wp-admin-hub'), 'label' => __('Add-ons', 'wicket-wp-admin-hub'), 'desc' => __('Job Manager marketplace.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=job-manager-marketplace', 'check' => ['kind' => 'token', 'token' => 'job-manager-marketplace']],
 
             // --- GiveWP ---
-            ['owner' => __('GiveWP', 'wicket-wp-rejeffined-admin'), 'label' => __('Settings', 'wicket-wp-rejeffined-admin'), 'desc' => __('Donation options.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=give-settings', 'check' => ['kind' => 'token', 'token' => 'give-settings']],
-            ['owner' => __('GiveWP', 'wicket-wp-rejeffined-admin'), 'label' => __('Tools', 'wicket-wp-rejeffined-admin'), 'desc' => __('Imports, exports, and logs.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=give-tools', 'check' => ['kind' => 'token', 'token' => 'give-tools']],
-            ['owner' => __('GiveWP', 'wicket-wp-rejeffined-admin'), 'label' => __('Add-ons', 'wicket-wp-rejeffined-admin'), 'desc' => __('GiveWP extensions.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=give-add-ons', 'check' => ['kind' => 'token', 'token' => 'give-add-ons']],
-            ['owner' => __('GiveWP', 'wicket-wp-rejeffined-admin'), 'label' => __('Setup', 'wicket-wp-rejeffined-admin'), 'desc' => __('Onboarding wizard.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=give-setup', 'check' => ['kind' => 'token', 'token' => 'give-setup']],
+            ['owner' => __('GiveWP', 'wicket-wp-admin-hub'), 'label' => __('Settings', 'wicket-wp-admin-hub'), 'desc' => __('Donation options.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=give-settings', 'check' => ['kind' => 'token', 'token' => 'give-settings']],
+            ['owner' => __('GiveWP', 'wicket-wp-admin-hub'), 'label' => __('Tools', 'wicket-wp-admin-hub'), 'desc' => __('Imports, exports, and logs.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=give-tools', 'check' => ['kind' => 'token', 'token' => 'give-tools']],
+            ['owner' => __('GiveWP', 'wicket-wp-admin-hub'), 'label' => __('Add-ons', 'wicket-wp-admin-hub'), 'desc' => __('GiveWP extensions.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=give-add-ons', 'check' => ['kind' => 'token', 'token' => 'give-add-ons']],
+            ['owner' => __('GiveWP', 'wicket-wp-admin-hub'), 'label' => __('Setup', 'wicket-wp-admin-hub'), 'desc' => __('Onboarding wizard.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=give-setup', 'check' => ['kind' => 'token', 'token' => 'give-setup']],
 
             // --- Gravity Forms ---
-            ['owner' => __('Gravity Forms', 'wicket-wp-rejeffined-admin'), 'label' => __('Settings', 'wicket-wp-rejeffined-admin'), 'desc' => __('Form and add-on settings.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=gf_settings', 'check' => ['kind' => 'token', 'token' => 'gf_settings']],
-            ['owner' => __('Gravity Forms', 'wicket-wp-rejeffined-admin'), 'label' => __('Import / Export', 'wicket-wp-rejeffined-admin'), 'desc' => __('Move forms and entries.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=gf_export', 'check' => ['kind' => 'token', 'token' => 'gf_export']],
-            ['owner' => __('Gravity Forms', 'wicket-wp-rejeffined-admin'), 'label' => __('Add-ons', 'wicket-wp-rejeffined-admin'), 'desc' => __('Installed add-ons.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=gf_addons', 'check' => ['kind' => 'token', 'token' => 'gf_addons']],
-            ['owner' => __('Gravity Forms', 'wicket-wp-rejeffined-admin'), 'label' => __('System Status', 'wicket-wp-rejeffined-admin'), 'desc' => __('Environment and health.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=gf_system_status', 'check' => ['kind' => 'token', 'token' => 'gf_system_status']],
-            ['owner' => __('Gravity Forms', 'wicket-wp-rejeffined-admin'), 'label' => __('Help', 'wicket-wp-rejeffined-admin'), 'desc' => __('Docs and support.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=gf_help', 'check' => ['kind' => 'token', 'token' => 'gf_help']],
+            ['owner' => __('Gravity Forms', 'wicket-wp-admin-hub'), 'label' => __('Settings', 'wicket-wp-admin-hub'), 'desc' => __('Form and add-on settings.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=gf_settings', 'check' => ['kind' => 'token', 'token' => 'gf_settings']],
+            ['owner' => __('Gravity Forms', 'wicket-wp-admin-hub'), 'label' => __('Import / Export', 'wicket-wp-admin-hub'), 'desc' => __('Move forms and entries.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=gf_export', 'check' => ['kind' => 'token', 'token' => 'gf_export']],
+            ['owner' => __('Gravity Forms', 'wicket-wp-admin-hub'), 'label' => __('Add-ons', 'wicket-wp-admin-hub'), 'desc' => __('Installed add-ons.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=gf_addons', 'check' => ['kind' => 'token', 'token' => 'gf_addons']],
+            ['owner' => __('Gravity Forms', 'wicket-wp-admin-hub'), 'label' => __('System Status', 'wicket-wp-admin-hub'), 'desc' => __('Environment and health.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=gf_system_status', 'check' => ['kind' => 'token', 'token' => 'gf_system_status']],
+            ['owner' => __('Gravity Forms', 'wicket-wp-admin-hub'), 'label' => __('Help', 'wicket-wp-admin-hub'), 'desc' => __('Docs and support.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=gf_help', 'check' => ['kind' => 'token', 'token' => 'gf_help']],
 
             // --- User Role Editor ---
-            ['owner' => __('User Role Editor', 'wicket-wp-rejeffined-admin'), 'label' => __('User Role Editor', 'wicket-wp-rejeffined-admin'), 'desc' => __('Edit roles and capabilities.', 'wicket-wp-rejeffined-admin'), 'url' => 'users.php?page=users-user-role-editor.php', 'check' => ['kind' => 'token', 'token' => 'users-user-role-editor.php']],
+            ['owner' => __('User Role Editor', 'wicket-wp-admin-hub'), 'label' => __('User Role Editor', 'wicket-wp-admin-hub'), 'desc' => __('Edit roles and capabilities.', 'wicket-wp-admin-hub'), 'url' => 'users.php?page=users-user-role-editor.php', 'check' => ['kind' => 'token', 'token' => 'users-user-role-editor.php']],
 
             // --- WooCommerce extensions ---
-            ['owner' => __('WooCommerce extensions', 'wicket-wp-rejeffined-admin'), 'label' => __('Paid Listings Packages', 'wicket-wp-rejeffined-admin'), 'desc' => __('Listings package management.', 'wicket-wp-rejeffined-admin'), 'url' => 'admin.php?page=wc_paid_listings_packages', 'check' => ['kind' => 'token', 'token' => 'wc_paid_listings_packages']],
+            ['owner' => __('WooCommerce extensions', 'wicket-wp-admin-hub'), 'label' => __('Paid Listings Packages', 'wicket-wp-admin-hub'), 'desc' => __('Listings package management.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=wc_paid_listings_packages', 'check' => ['kind' => 'token', 'token' => 'wc_paid_listings_packages']],
         ];
     }
 
@@ -483,21 +483,21 @@ class LeanAdmin
         }
         ?>
         <div class="wrap wicket-advanced-index">
-            <h1><?php echo esc_html__('Advanced', 'wicket-wp-rejeffined-admin'); ?></h1>
+            <h1><?php echo esc_html__('Advanced', 'wicket-wp-admin-hub'); ?></h1>
             <p class="wicket-advanced-index__intro">
-                <?php esc_html_e('Every configuration and developer screen, grouped by the tool that owns it. Use search to jump.', 'wicket-wp-rejeffined-admin'); ?>
+                <?php esc_html_e('Every configuration and developer screen, grouped by the tool that owns it. Use search to jump.', 'wicket-wp-admin-hub'); ?>
             </p>
 
             <input
                 type="search"
                 id="wicket-advanced-index-search"
                 class="wicket-advanced-index__search"
-                placeholder="<?php esc_attr_e('Search menus...', 'wicket-wp-rejeffined-admin'); ?>"
+                placeholder="<?php esc_attr_e('Search menus...', 'wicket-wp-admin-hub'); ?>"
                 autocomplete="off"
             >
 
             <?php if ($sections === []) : ?>
-                <p class="wicket-advanced-index__empty"><?php esc_html_e('No advanced menus are available for this site.', 'wicket-wp-rejeffined-admin'); ?></p>
+                <p class="wicket-advanced-index__empty"><?php esc_html_e('No advanced menus are available for this site.', 'wicket-wp-admin-hub'); ?></p>
             <?php else : ?>
                 <div class="wicket-advanced-index__sections" id="wicket-advanced-index-sections">
                     <?php foreach ($sections as $owner => $items) : ?>
@@ -521,7 +521,7 @@ class LeanAdmin
                         </section>
                     <?php endforeach; ?>
                 </div>
-                <p class="wicket-advanced-index__empty" id="wicket-advanced-index-empty" hidden><?php esc_html_e('No matching menus.', 'wicket-wp-rejeffined-admin'); ?></p>
+                <p class="wicket-advanced-index__empty" id="wicket-advanced-index-empty" hidden><?php esc_html_e('No matching menus.', 'wicket-wp-admin-hub'); ?></p>
             <?php endif; ?>
         </div>
         <?php

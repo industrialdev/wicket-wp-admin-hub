@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "bf1d35d0a093bf111d41475b8f307a29",
+    "content-hash": "a7d9f0b419f48636b55ee67ba511539d",
     "packages": [
         {
             "name": "estebanforge/hyperfields",

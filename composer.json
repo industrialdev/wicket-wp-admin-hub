@@ -1,5 +1,5 @@
 {
-  "name": "industrialdev/wicket-wp-rejeffined-admin",
+  "name": "industrialdev/wicket-wp-admin-hub",
   "description": "WordPress admin, rejeffined. A leaner, Wicket-branded workspace for member-focused teams.",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
@@ -12,7 +12,7 @@
   },
   "autoload": {
     "psr-4": {
-      "WicketRejeffinedAdmin\\": "src/"
+      "WicketAdminHub\\": "src/"
     }
   },
   "scripts": {

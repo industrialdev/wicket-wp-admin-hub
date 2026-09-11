@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace WicketRejeffinedAdmin\Admin;
+namespace WicketAdminHub\Admin;
 
 use Throwable;
 
@@ -60,7 +60,7 @@ final class DashboardWidgets
 
         wp_add_dashboard_widget(
             'wicket-mdp-overview',
-            __('Wicket Overview', 'wicket-wp-rejeffined-admin'),
+            __('Wicket Overview', 'wicket-wp-admin-hub'),
             [$this, 'render_overview'],
             null,
             null,
@@ -69,7 +69,7 @@ final class DashboardWidgets
 
         wp_add_dashboard_widget(
             'wicket-mdp-launch',
-            __('Wicket MDP', 'wicket-wp-rejeffined-admin'),
+            __('Wicket MDP', 'wicket-wp-admin-hub'),
             [$this, 'render_launch'],
             null,
             null,
@@ -78,7 +78,7 @@ final class DashboardWidgets
 
         wp_add_dashboard_widget(
             'wicket-mdp-touchpoints',
-            __('Touchpoints', 'wicket-wp-rejeffined-admin'),
+            __('Touchpoints', 'wicket-wp-admin-hub'),
             [$this, 'render_touchpoints'],
             null,
             null,
@@ -87,7 +87,7 @@ final class DashboardWidgets
 
         wp_add_dashboard_widget(
             'wicket-mdp-todos',
-            __("My To-Do's", 'wicket-wp-rejeffined-admin'),
+            __("My To-Do's", 'wicket-wp-admin-hub'),
             [$this, 'render_todos'],
             null,
             null,
@@ -119,14 +119,14 @@ final class DashboardWidgets
         echo '<div class="wicket-mdp-launchpad__header">';
         echo '<div class="wicket-mdp-launchpad__title">';
         echo '<span class="dashicons dashicons-controls-play"></span>';
-        echo esc_html__('Quick Launchpad', 'wicket-wp-rejeffined-admin');
+        echo esc_html__('Quick Launchpad', 'wicket-wp-admin-hub');
         echo '</div>';
 
         if ($url !== '') {
             printf(
                 '<a class="button button-primary wicket-mdp-launch__btn" href="%s" target="_blank" rel="noopener noreferrer"><span class="dashicons dashicons-external"></span> %s</a>',
                 esc_url($url),
-                esc_html__('Open MDP Web App', 'wicket-wp-rejeffined-admin'),
+                esc_html__('Open MDP Web App', 'wicket-wp-admin-hub'),
             );
         }
         echo '</div>';
@@ -134,38 +134,38 @@ final class DashboardWidgets
         // Shortcut tiles
         $tiles = [
             [
-                'title' => __('Memberships', 'wicket-wp-rejeffined-admin'),
-                'desc' => __('Manage member tiers & renewals', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Memberships', 'wicket-wp-admin-hub'),
+                'desc' => __('Manage member tiers & renewals', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-id-alt',
                 'url' => admin_url('admin.php?page=wicket_member_wp'),
             ],
             [
-                'title' => __('Orders', 'wicket-wp-rejeffined-admin'),
-                'desc' => __('View & process store transactions', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Orders', 'wicket-wp-admin-hub'),
+                'desc' => __('View & process store transactions', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-clipboard',
                 'url' => admin_url('admin.php?page=wc-orders'),
             ],
             [
-                'title' => __('Subscriptions', 'wicket-wp-rejeffined-admin'),
-                'desc' => __('Recurring member subscriptions', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Subscriptions', 'wicket-wp-admin-hub'),
+                'desc' => __('Recurring member subscriptions', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-update',
                 'url' => admin_url('admin.php?page=wc-orders--shop_subscription'),
             ],
             [
-                'title' => __('Org Rosters', 'wicket-wp-rejeffined-admin'),
-                'desc' => __('Organization roster management', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Org Rosters', 'wicket-wp-admin-hub'),
+                'desc' => __('Organization roster management', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-groups',
                 'url' => admin_url('admin.php?page=wicket-aorm'),
             ],
             [
-                'title' => __('Financial Mapping', 'wicket-wp-rejeffined-admin'),
-                'desc' => __('GL codes & revenue deferral', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Financial Mapping', 'wicket-wp-admin-hub'),
+                'desc' => __('GL codes & revenue deferral', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-chart-bar',
                 'url' => admin_url('edit.php?post_type=product'),
             ],
             [
-                'title' => __('Customers', 'wicket-wp-rejeffined-admin'),
-                'desc' => __('View member profiles & history', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Customers', 'wicket-wp-admin-hub'),
+                'desc' => __('View member profiles & history', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-admin-users',
                 'url' => admin_url('admin.php?page=wicket-customers'),
             ],
@@ -255,27 +255,27 @@ final class DashboardWidgets
 
         $panels = [
             'people' => [
-                'title' => __('People', 'wicket-wp-rejeffined-admin'),
+                'title' => __('People', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-admin-users',
-                'primary_label' => __('Records', 'wicket-wp-rejeffined-admin'),
+                'primary_label' => __('Records', 'wicket-wp-admin-hub'),
                 'primary_value' => $stats['people']['total'] ?? null,
-                'secondary_label' => __('Active Members', 'wicket-wp-rejeffined-admin'),
+                'secondary_label' => __('Active Members', 'wicket-wp-admin-hub'),
                 'secondary_value' => $stats['people']['active'] ?? null,
             ],
             'organizations' => [
-                'title' => __('Organizations', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Organizations', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-building',
-                'primary_label' => __('Records', 'wicket-wp-rejeffined-admin'),
+                'primary_label' => __('Records', 'wicket-wp-admin-hub'),
                 'primary_value' => $stats['organizations']['total'] ?? null,
-                'secondary_label' => __('Active Members', 'wicket-wp-rejeffined-admin'),
+                'secondary_label' => __('Active Members', 'wicket-wp-admin-hub'),
                 'secondary_value' => $stats['organizations']['active'] ?? null,
             ],
             'groups' => [
-                'title' => __('Groups', 'wicket-wp-rejeffined-admin'),
+                'title' => __('Groups', 'wicket-wp-admin-hub'),
                 'icon' => 'dashicons-groups',
-                'primary_label' => __('Group Members', 'wicket-wp-rejeffined-admin'),
+                'primary_label' => __('Group Members', 'wicket-wp-admin-hub'),
                 'primary_value' => $stats['groups']['totalMembers'] ?? null,
-                'secondary_label' => __('Groups Created', 'wicket-wp-rejeffined-admin'),
+                'secondary_label' => __('Groups Created', 'wicket-wp-admin-hub'),
                 'secondary_value' => $stats['groups']['totalGroups'] ?? null,
             ],
         ];
@@ -305,7 +305,7 @@ final class DashboardWidgets
      */
     private function get_stats(): array
     {
-        $cached = get_transient('wicket_rejeffined_admin_mdp_stats');
+        $cached = get_transient('wicket_admin_hub_mdp_stats');
         if (is_array($cached)) {
             return $cached;
         }
@@ -321,7 +321,7 @@ final class DashboardWidgets
             'groups' => $this->fetch_group_stats($client),
         ];
 
-        set_transient('wicket_rejeffined_admin_mdp_stats', $stats, self::CACHE_TTL);
+        set_transient('wicket_admin_hub_mdp_stats', $stats, self::CACHE_TTL);
 
         return $stats;
     }
@@ -385,10 +385,10 @@ final class DashboardWidgets
         }
 
         $cells = [
-            __('Total interactions', 'wicket-wp-rejeffined-admin') => $data['total'] ?? null,
-            __('Avg. Monthly Interactions', 'wicket-wp-rejeffined-admin') => $data['avg'] ?? null,
-            __('Top month', 'wicket-wp-rejeffined-admin') => $data['topMonth'] ?? null,
-            __('Top service', 'wicket-wp-rejeffined-admin') => $data['topService'] ?? null,
+            __('Total interactions', 'wicket-wp-admin-hub') => $data['total'] ?? null,
+            __('Avg. Monthly Interactions', 'wicket-wp-admin-hub') => $data['avg'] ?? null,
+            __('Top month', 'wicket-wp-admin-hub') => $data['topMonth'] ?? null,
+            __('Top service', 'wicket-wp-admin-hub') => $data['topService'] ?? null,
         ];
 
         echo '<div class="wicket-mdp-touchpoints">';
@@ -416,7 +416,7 @@ final class DashboardWidgets
      */
     private function get_touchpoints(): array
     {
-        $cached = get_transient('wicket_rejeffined_admin_mdp_touchpoints');
+        $cached = get_transient('wicket_admin_hub_mdp_touchpoints');
         if (is_array($cached)) {
             return $cached;
         }
@@ -475,7 +475,7 @@ final class DashboardWidgets
             'topService' => $topServiceName,
         ];
 
-        set_transient('wicket_rejeffined_admin_mdp_touchpoints', $data, self::CACHE_TTL);
+        set_transient('wicket_admin_hub_mdp_touchpoints', $data, self::CACHE_TTL);
 
         return $data;
     }
@@ -491,14 +491,14 @@ final class DashboardWidgets
             : '';
 
         if ($personUuid === '' || !is_string($personUuid)) {
-            echo '<p class="wicket-mdp-empty">' . esc_html__('No Wicket person linked to your account.', 'wicket-wp-rejeffined-admin') . '</p>';
+            echo '<p class="wicket-mdp-empty">' . esc_html__('No Wicket person linked to your account.', 'wicket-wp-admin-hub') . '</p>';
             return;
         }
 
         $todos = $this->get_todos($personUuid);
 
         if ($todos === []) {
-            echo '<p class="wicket-mdp-empty">' . esc_html__("You don't currently have any to-do's assigned to you.", 'wicket-wp-rejeffined-admin') . '</p>';
+            echo '<p class="wicket-mdp-empty">' . esc_html__("You don't currently have any to-do's assigned to you.", 'wicket-wp-admin-hub') . '</p>';
             $this->render_cache_disclaimer();
             return;
         }
@@ -510,12 +510,12 @@ final class DashboardWidgets
             $status = $todo['status'] ?? '';
 
             echo '<li class="wicket-mdp-todos__item">';
-            echo '<span class="wicket-mdp-todos__title">' . esc_html($title !== '' ? $title : __('(untitled)', 'wicket-wp-rejeffined-admin')) . '</span>';
+            echo '<span class="wicket-mdp-todos__title">' . esc_html($title !== '' ? $title : __('(untitled)', 'wicket-wp-admin-hub')) . '</span>';
             echo '<span class="wicket-mdp-todos__meta">';
             if ($due !== null) {
                 echo '<span class="wicket-mdp-todos__due">' . esc_html(sprintf(
                     /* translators: 1: due date. */
-                    __('Due %s', 'wicket-wp-rejeffined-admin'),
+                    __('Due %s', 'wicket-wp-admin-hub'),
                     $this->format_month($due),
                 )) . '</span>';
             }
@@ -537,7 +537,7 @@ final class DashboardWidgets
      */
     private function get_todos(string $personUuid): array
     {
-        $cacheKey = 'wicket_rejeffined_admin_mdp_todos_' . $personUuid;
+        $cacheKey = 'wicket_admin_hub_mdp_todos_' . $personUuid;
         $cached = get_transient($cacheKey);
         if (is_array($cached)) {
             return $cached;
@@ -682,7 +682,7 @@ final class DashboardWidgets
      */
     private function render_unavailable(): void
     {
-        echo '<p class="wicket-mdp-empty">' . esc_html__('Wicket MDP data is unavailable. Check the Wicket connection in Wicket settings.', 'wicket-wp-rejeffined-admin') . '</p>';
+        echo '<p class="wicket-mdp-empty">' . esc_html__('Wicket MDP data is unavailable. Check the Wicket connection in Wicket settings.', 'wicket-wp-admin-hub') . '</p>';
     }
 
     /**
@@ -695,7 +695,7 @@ final class DashboardWidgets
             '<p class="wicket-mdp-disclaimer">%s</p>',
             esc_html(sprintf(
                 /* translators: 1: cache duration in minutes. */
-                __('Data is cached and refreshed every %d minutes.', 'wicket-wp-rejeffined-admin'),
+                __('Data is cached and refreshed every %d minutes.', 'wicket-wp-admin-hub'),
                 (int) (self::CACHE_TTL / 60),
             )),
         );
