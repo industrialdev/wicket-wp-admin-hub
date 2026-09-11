@@ -110,6 +110,26 @@
    folded-mode flyout; an expanded parent renders its children as
    plain rounded pills directly beneath it (mockup: Dashboard > Home).
    ============================================================ */
+/* Open parent: the li itself goes transparent so the expanded submenu does
+   not sit inside one big slab; the olive pill lives on each anchor. */
+#adminmenu li.menu-top.wp-menu-open,
+#adminmenu li.menu-top.wp-has-current-submenu.wp-menu-open,
+#adminmenu li.menu-top.wp-has-current-submenu.opensub {
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+
+#adminmenu li.wp-has-current-submenu > a.menu-top,
+#adminmenu li.wp-menu-open > a.menu-top,
+#adminmenu li.wp-menu-open > a.menu-top:hover {
+  background: var(--sidebar-active-bg) !important;
+  color: var(--sidebar-text-active) !important;
+  font-weight: 500 !important;
+}
+
+/* Inline (expanded) submenu: free-standing pills beneath the parent,
+   small gap above, child labels aligned with the parent label
+   (parent label x = padding 12 + icon 24 + gap 10 = 46). */
 #adminmenu li.wp-menu-open > .wp-submenu {
   position: relative !important;
   left: 0 !important;
@@ -118,20 +138,25 @@
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 2px 0 6px !important;
-  margin: 0 !important;
+  padding: 0 10px 6px !important;
+  margin: 4px 0 0 !important;
   min-width: 0 !important;
 }
 
 #adminmenu li.wp-menu-open > .wp-submenu li {
-  margin: 1px 0 !important;
+  margin: 2px 0 0 !important;
   padding: 0 !important;
 }
 
+#adminmenu li.wp-menu-open > .wp-submenu li:first-child {
+  margin-top: 0 !important;
+}
+
 #adminmenu li.wp-menu-open > .wp-submenu a {
-  padding: 7px 10px 7px 28px !important;
+  padding: 8px 10px 8px 36px !important;
   margin: 0 !important;
   border-radius: 8px !important;
+  font-weight: 500 !important;
 }
 
 /* Active child pill: same olive treatment as its open parent. */
@@ -140,6 +165,7 @@
 #adminmenu li.wp-menu-open > .wp-submenu li.wp-has-current-submenu > a {
   background: var(--sidebar-active-bg) !important;
   color: var(--sidebar-text-active) !important;
+  font-weight: 500 !important;
 }
 
 /* ============================================================
