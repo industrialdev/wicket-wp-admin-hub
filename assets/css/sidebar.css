@@ -93,24 +93,6 @@ body.folded #adminmenu {
   color: var(--sidebar-icon-active-color) !important;
 }
 
-/* Submenu flyout */
-#adminmenu .wp-submenu {
-  background: var(--card-bg-solid) !important;
-  border: 1px solid var(--card-border-color) !important;
-  border-radius: 8px !important;
-  box-shadow: var(--shadow-panel) !important;
-  padding: 6px 0 !important;
-  min-width: 190px !important;
-}
-
-#adminmenu li.wp-has-submenu.wp-not-current-submenu:hover .wp-submenu,
-#adminmenu li.wp-has-current-submenu:hover .wp-submenu {
-  left: 234px !important;
-}
-
-body.folded #adminmenu li.wp-has-submenu:hover .wp-submenu {
-  left: 52px !important;
-}
 
 #adminmenu .wp-submenu a {
   color: var(--sidebar-text) !important;

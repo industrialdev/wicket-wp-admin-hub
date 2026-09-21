@@ -130,7 +130,14 @@
 /* Inline (expanded) submenu: free-standing pills beneath the parent,
    full pill width, no extra gap, child labels aligned with the parent
    label (parent label x = padding 12 + icon 24 + gap 10 = 46). */
-#adminmenu li.wp-menu-open > .wp-submenu {
+#adminmenu li.wp-menu-open > .wp-submenu,
+#adminmenu li.wp-has-current-submenu > .wp-submenu,
+#adminmenu li.wp-menu-open:hover > .wp-submenu,
+#adminmenu li.wp-has-current-submenu:hover > .wp-submenu,
+#adminmenu li.wp-menu-open.opensub > .wp-submenu,
+#adminmenu li.wp-has-current-submenu.opensub > .wp-submenu,
+#adminmenu li.wp-menu-open > .wp-submenu:hover,
+#adminmenu li.wp-has-current-submenu > .wp-submenu:hover {
   position: relative !important;
   left: 0 !important;
   top: 0 !important;
@@ -142,30 +149,47 @@
   margin: 0 !important;
   min-width: 0 !important;
   width: auto !important;
+  transform: none !important;
+  display: block !important;
 }
 
-#adminmenu li.wp-menu-open > .wp-submenu li {
+#adminmenu li.wp-menu-open > .wp-submenu li,
+#adminmenu li.wp-has-current-submenu > .wp-submenu li {
   margin: 2px 0 0 !important;
   padding: 0 !important;
 }
 
-#adminmenu li.wp-menu-open > .wp-submenu li:first-child {
+#adminmenu li.wp-menu-open > .wp-submenu li:first-child,
+#adminmenu li.wp-has-current-submenu > .wp-submenu li:first-child {
   margin-top: 0 !important;
 }
 
-#adminmenu li.wp-menu-open > .wp-submenu a {
+#adminmenu li.wp-menu-open > .wp-submenu a,
+#adminmenu li.wp-has-current-submenu > .wp-submenu a {
   display: block !important;
   width: auto !important;
   padding: 8px 10px 8px 46px !important;
   margin: 0 !important;
   border-radius: 8px !important;
   font-weight: 500 !important;
+  color: var(--sidebar-text) !important;
+}
+
+#adminmenu li.wp-menu-open > .wp-submenu li:not(.current) a:hover,
+#adminmenu li.wp-menu-open > .wp-submenu li:not(.current) a:focus,
+#adminmenu li.wp-has-current-submenu > .wp-submenu li:not(.current) a:hover,
+#adminmenu li.wp-has-current-submenu > .wp-submenu li:not(.current) a:focus {
+  background: var(--sidebar-hover-bg) !important;
+  color: var(--sidebar-hover-text) !important;
 }
 
 /* Active child pill: same olive treatment as its open parent. */
 #adminmenu li.wp-menu-open > .wp-submenu li.current > a,
 #adminmenu li.wp-menu-open > .wp-submenu li.current a:hover,
-#adminmenu li.wp-menu-open > .wp-submenu li.wp-has-current-submenu > a {
+#adminmenu li.wp-menu-open > .wp-submenu li.wp-has-current-submenu > a,
+#adminmenu li.wp-has-current-submenu > .wp-submenu li.current > a,
+#adminmenu li.wp-has-current-submenu > .wp-submenu li.current a:hover,
+#adminmenu li.wp-has-current-submenu > .wp-submenu li.wp-has-current-submenu > a {
   background: var(--sidebar-active-bg) !important;
   color: var(--sidebar-text-active) !important;
   font-weight: 500 !important;
@@ -254,8 +278,10 @@
 /* --- Hover flyout (unfolded + folded): panel opens to the right of the
    sidebar for any parent that is not currently open. The active/open
    parent keeps its inline pills. --- */
-body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):hover > .wp-submenu,
-body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu {
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu):hover > .wp-submenu,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu,
+body.folded #adminmenu li.wp-has-submenu:hover > .wp-submenu,
+body.folded #adminmenu li.wp-has-submenu.opensub > .wp-submenu {
   position: absolute !important;
   top: 0 !important;
   left: calc(100% + 8px) !important;
@@ -276,8 +302,8 @@ body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-
    to the submenu element, so the pointer never leaves the hover chain
    while traveling across the gap. A few px of overlap on the sidebar
    and above/below the panel make diagonal travel safe too. */
-body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):hover > .wp-submenu::before,
-body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu::before,
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu):hover > .wp-submenu::before,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu::before,
 body.folded #adminmenu li.wp-has-submenu:hover > .wp-submenu::before,
 body.folded #adminmenu li.wp-has-submenu.opensub > .wp-submenu::before {
   content: '';
@@ -290,8 +316,9 @@ body.folded #adminmenu li.wp-has-submenu.opensub > .wp-submenu::before {
 }
 
 /* Group title: the parent menu name, uppercase and muted (mockup). */
-body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu .wp-submenu-head,
-body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu .wp-submenu-head {
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu .wp-submenu-head,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu .wp-submenu-head,
+body.folded #adminmenu li.wp-has-submenu > .wp-submenu .wp-submenu-head {
   display: block !important;
   padding: 8px 12px 10px !important;
   margin: 0 !important;
@@ -302,14 +329,16 @@ body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-
   color: var(--stat-label) !important;
 }
 
-body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu li,
-body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu li {
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu li,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu li,
+body.folded #adminmenu li.wp-has-submenu > .wp-submenu li {
   margin: 0 !important;
   padding: 0 !important;
 }
 
-body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu a,
-body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu a {
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu a,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu a,
+body.folded #adminmenu li.wp-has-submenu > .wp-submenu a {
   display: block !important;
   width: auto !important;
   padding: 9px 12px !important;
@@ -320,9 +349,11 @@ body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-
   color: var(--sidebar-text) !important;
 }
 
-body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open) > .wp-submenu a:hover,
-body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu a:hover,
-body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open) > .wp-submenu li.current > a {
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu a:hover,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu a:hover,
+body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu li.current > a,
+body.folded #adminmenu li.wp-has-submenu > .wp-submenu a:hover,
+body.folded #adminmenu li.wp-has-submenu > .wp-submenu li.current > a {
   background: var(--sidebar-active-bg) !important;
   color: var(--sidebar-text-active) !important;
 }
