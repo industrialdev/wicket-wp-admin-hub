@@ -13,3 +13,9 @@
   color: var(--text-secondary) !important;
   font-size: 12px !important;
 }
+
+/* On the dashboard, the widget container renders the platform tag,
+   so suppress the duplicate wpfooter credit. */
+body.index-php #wpfooter {
+  display: none !important;
+}

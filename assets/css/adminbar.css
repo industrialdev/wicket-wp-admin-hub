@@ -17,13 +17,79 @@
   font-family: var(--font) !important;
 }
 
-#wpadminbar .quicklinks .ab-top-secondary {
-  float: right;
-  display: flex;
-  align-items: center;
-  height: 32px;
+/* Left: 4-square grid app launcher */
+#wpadminbar #wp-admin-bar-wp-logo > .ab-item {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 12px !important;
+  height: 32px !important;
+  color: var(--wp-adminbar-text-dim) !important;
 }
 
+#wpadminbar #wp-admin-bar-wp-logo:hover > .ab-item {
+  color: var(--white) !important;
+  background: var(--wp-adminbar-hover) !important;
+}
+
+#wpadminbar #wp-admin-bar-wp-logo .wicket-adminbar-grid-icon {
+  display: inline-flex !important;
+  width: 16px !important;
+  height: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Left: Site name (clean, no home dashicon) */
+#wpadminbar #wp-admin-bar-site-name > .ab-item {
+  color: var(--wp-adminbar-text) !important;
+  font-weight: 500 !important;
+  padding: 0 12px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  white-space: nowrap !important;
+}
+
+#wpadminbar #wp-admin-bar-site-name .ab-icon,
+#wpadminbar #wp-admin-bar-site-name > .ab-item::before {
+  display: none !important;
+}
+
+/* Right-side secondary bar */
+#wpadminbar .quicklinks .ab-top-secondary {
+  float: right !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Order right-side items per Patrick's prototype:
+   1. Search / Command Palette
+   2. Theme Toggle (Sun/Moon)
+   3. Notification Bell
+   4. User Profile (Howdy, Name) */
+#wpadminbar #wp-admin-bar-command-palette {
+  order: 1 !important;
+  margin: 0 !important;
+}
+
+#wpadminbar #wp-admin-bar-wicket-theme-toggle {
+  order: 2 !important;
+  margin: 0 !important;
+}
+
+#wpadminbar #wp-admin-bar-wicket-notices {
+  order: 3 !important;
+  margin: 0 !important;
+}
+
+#wpadminbar #wp-admin-bar-my-account {
+  order: 4 !important;
+  margin: 0 !important;
+}
+
+/* General admin bar item text & hover */
 #wpadminbar a.ab-item,
 #wpadminbar > #wp-toolbar span.ab-label,
 #wpadminbar > #wp-toolbar span.noticon {
@@ -63,11 +129,46 @@
   color: var(--link) !important;
 }
 
+/* Command Palette (Search) styling matching prototype */
+#wpadminbar #wp-admin-bar-command-palette > .ab-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 0 12px !important;
+  color: var(--wp-adminbar-text-dim) !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  background: transparent !important;
+}
+
+#wpadminbar #wp-admin-bar-command-palette .wicket-adminbar-search-icon {
+  display: inline-flex !important;
+  width: 14px !important;
+  height: 14px !important;
+  flex-shrink: 0 !important;
+}
+
+#wpadminbar #wp-admin-bar-command-palette .wicket-adminbar-search-kbd {
+  font-size: 11px !important;
+  font-family: inherit !important;
+  border: 1px solid var(--purple) !important;
+  border-radius: 4px !important;
+  padding: 1px 5px !important;
+  background: var(--wp-adminbar-chip-bg) !important;
+  color: var(--wp-adminbar-text-dim) !important;
+  line-height: 1.2 !important;
+}
+
+#wpadminbar #wp-admin-bar-command-palette:hover > .ab-item,
+#wpadminbar #wp-admin-bar-command-palette:hover .wicket-adminbar-search-kbd {
+  color: var(--white) !important;
+}
+
 /* Theme toggle button in admin bar */
 .wicket-adminbar-theme-item {
   display: flex !important;
   align-items: center !important;
-  padding: 0 6px !important;
+  padding: 0 2px !important;
 }
 
 .wicket-theme-toggle-btn {
@@ -76,9 +177,9 @@
   justify-content: center !important;
   width: 26px !important;
   height: 26px !important;
-  border-radius: 6px !important;
-  border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  background: rgba(255, 255, 255, 0.06) !important;
+  border-radius: 8px !important;
+  border: 1px solid var(--purple) !important;
+  background: var(--wp-adminbar-chip-bg) !important;
   color: var(--wp-adminbar-text-dim) !important;
   cursor: pointer !important;
   padding: 0 !important;
@@ -89,7 +190,7 @@
 .wicket-theme-toggle-btn:hover {
   background: var(--wp-adminbar-hover) !important;
   color: var(--white) !important;
-  border-color: rgba(255, 255, 255, 0.3) !important;
+  border-color: var(--white) !important;
 }
 
 .wicket-theme-icon-sun,
@@ -110,28 +211,47 @@
 }
 
 /* In light mode, show Moon icon (switch to dark) */
-:root[data-wk-theme="light"] .wicket-theme-icon-sun {
+:root[data-wk-theme="light"] .wicket-theme-icon-sun,
+html[data-wk-theme="light"] .wicket-theme-icon-sun {
   display: none !important;
 }
-:root[data-wk-theme="light"] .wicket-theme-icon-moon {
+:root[data-wk-theme="light"] .wicket-theme-icon-moon,
+html[data-wk-theme="light"] .wicket-theme-icon-moon {
   display: flex !important;
 }
 
-/* Notifications badge in top admin bar */
-#wp-admin-bar-wicket-notices a.ab-item {
+/* Notifications bell button in top admin bar */
+#wpadminbar #wp-admin-bar-wicket-notices {
+  display: flex !important;
+  align-items: center !important;
+}
+
+#wpadminbar #wp-admin-bar-wicket-notices .wicket-notices-btn,
+#wpadminbar #wp-admin-bar-wicket-notices > .ab-item {
   display: flex !important;
   align-items: center !important;
   gap: 6px !important;
+  padding: 0 12px !important;
+  background: none !important;
+  border: none !important;
+  color: var(--wp-adminbar-text-dim) !important;
+  cursor: pointer !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  box-shadow: none !important;
 }
 
-#wp-admin-bar-wicket-notices .ab-icon.dashicons-bell {
-  font-size: 16px !important;
+#wpadminbar #wp-admin-bar-wicket-notices:hover .wicket-notices-btn,
+#wpadminbar #wp-admin-bar-wicket-notices:hover > .ab-item {
+  background: var(--wp-adminbar-hover) !important;
+  color: var(--white) !important;
+}
+
+#wpadminbar #wp-admin-bar-wicket-notices .wicket-notices-icon {
+  display: inline-flex !important;
   width: 16px !important;
   height: 16px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: var(--wp-adminbar-text-dim) !important;
+  flex-shrink: 0 !important;
 }
 
 .wicket-notices-badge {
@@ -147,4 +267,36 @@
   justify-content: center !important;
   padding: 0 4px !important;
   line-height: 1 !important;
+}
+
+.wicket-notices-badge:empty,
+.wicket-notices-badge[style*="display: none"],
+.wicket-notices-badge[style*="display:none"] {
+  display: none !important;
+}
+
+/* User Profile (Howdy, Name & 18x18 avatar) */
+#wpadminbar #wp-admin-bar-my-account > .ab-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 12px !important;
+  color: var(--wp-adminbar-text-dim) !important;
+  white-space: nowrap !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}
+
+#wpadminbar #wp-admin-bar-my-account:hover > .ab-item {
+  color: var(--white) !important;
+  background: var(--wp-adminbar-hover) !important;
+}
+
+#wpadminbar #wp-admin-bar-my-account > .ab-item .avatar {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 4px !important;
+  margin: 0 0 0 4px !important;
+  object-fit: cover !important;
+  float: none !important;
 }

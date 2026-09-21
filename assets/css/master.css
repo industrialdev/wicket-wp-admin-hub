@@ -402,7 +402,7 @@
 :root[data-wk-theme="light"],
 html[data-wk-theme="light"] {
   --navy: #F9F9FC;
-  --content-bg: #F4F4F6;
+  --content-bg: var(--navy);
   --purple-20: rgba(76, 76, 146, 0.06);
   --purple-35: rgba(76, 76, 146, 0.14);
   --white: #232A31;
@@ -421,7 +421,7 @@ html[data-wk-theme="light"] {
   --card-hover-border: var(--wk-color-indigo);
 
   --text-primary: #232A31;
-  --text-secondary: #595B60;
+  --text-secondary: var(--muted);
   --text-muted: #6B6885;
 
   --btn-primary-bg: var(--wk-color-indigo);
@@ -453,16 +453,16 @@ html[data-wk-theme="light"] {
   /* Admin bar in light mode stays dark deep indigo */
   --wp-adminbar-bg: var(--wk-color-indigo-dark);
   --wp-adminbar-text: var(--wk-color-white-pure);
-  --wp-adminbar-text-dim: #D1D2E4;
-  --wp-adminbar-hover: rgba(255, 255, 255, 0.12);
-  --wp-adminbar-border: rgba(255, 255, 255, 0.15);
-  --wp-adminbar-chip-bg: rgba(255, 255, 255, 0.1);
+  --wp-adminbar-text-dim: #B7B7D9;
+  --wp-adminbar-hover: rgba(76, 76, 146, 0.4);
+  --wp-adminbar-border: rgba(76, 76, 146, 0.35);
+  --wp-adminbar-chip-bg: rgba(76, 76, 146, 0.2);
 
   --sidebar-bg: var(--wk-color-white-pure);
   --sidebar-active-bg: var(--wk-color-indigo-light);
   --sidebar-text: #232A31;
   --sidebar-text-active: var(--wk-color-indigo);
-  --sidebar-border: #E0E0E6;
+  --sidebar-border: rgba(76, 76, 146, 0.35);
   --sidebar-icon-color: #232A31;
   --sidebar-icon-active-color: var(--wk-color-indigo);
   --sidebar-badge-bg: var(--wk-color-indigo);

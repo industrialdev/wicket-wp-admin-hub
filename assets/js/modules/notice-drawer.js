@@ -15,10 +15,6 @@
       '.error-message:not(.inline):not(.wicket-keep-notice)'
     );
 
-    if (notices.length === 0) {
-      return;
-    }
-
     // Create notices drawer and backdrop
     const backdrop = document.createElement('div');
     backdrop.id = 'wicket-notices-backdrop';
@@ -37,32 +33,53 @@
       '</div>' +
       '<div class="wicket-drawer-body"></div>';
 
-    // Create trigger button in top admin bar
-    const menuItem = document.createElement('li');
-    menuItem.id = 'wp-admin-bar-wicket-notices';
-    menuItem.className = 'menupop';
-    menuItem.innerHTML =
-      '<a class="ab-item" href="#" aria-haspopup="true" aria-label="System notifications">' +
-      '<span class="ab-icon dashicons dashicons-bell"></span>' +
-      '<span class="wicket-notices-badge">' + notices.length + '</span>' +
-      '</a>';
+    // Hook existing trigger in admin bar or create fallback
+    let menuItem = document.getElementById('wp-admin-bar-wicket-notices');
+    if (!menuItem) {
+      menuItem = document.createElement('li');
+      menuItem.id = 'wp-admin-bar-wicket-notices';
+      menuItem.className = 'menupop';
+      menuItem.innerHTML =
+        '<a class="ab-item" href="#" aria-haspopup="true" aria-label="System notifications">' +
+        '<span class="ab-icon dashicons dashicons-bell"></span>' +
+        '<span class="wicket-notices-badge"></span>' +
+        '</a>';
 
-    // Append trigger to admin bar top-secondary
-    const topSecondary = document.getElementById('wp-admin-bar-top-secondary');
-    if (topSecondary) {
-      topSecondary.prepend(menuItem);
+      const topSecondary = document.getElementById('wp-admin-bar-top-secondary');
+      if (topSecondary) {
+        topSecondary.prepend(menuItem);
+      }
     }
+
+    const badge = menuItem.querySelector('.wicket-notices-badge');
+    if (badge) {
+      if (notices.length > 0) {
+        badge.textContent = notices.length;
+        badge.style.display = 'inline-flex';
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+
     document.body.append(backdrop);
     document.body.append(drawer);
 
     const drawerBody = drawer.querySelector('.wicket-drawer-body');
 
-    // Move notices into the drawer body
-    notices.forEach(function(notice) {
-      notice.style.margin = '10px 0';
-      notice.style.display = 'block';
-      drawerBody.append(notice);
-    });
+    if (notices.length > 0) {
+      // Move notices into the drawer body
+      notices.forEach(function(notice) {
+        notice.style.margin = '10px 0';
+        notice.style.display = 'block';
+        drawerBody.append(notice);
+      });
+    } else {
+      const emptyMsg = document.createElement('div');
+      emptyMsg.className = 'wicket-notices-empty';
+      emptyMsg.style.cssText = 'padding: 20px; color: var(--text-secondary); font-size: 13px;';
+      emptyMsg.textContent = 'No new notifications';
+      drawerBody.append(emptyMsg);
+    }
 
     function openDrawer() {
       drawer.classList.add('is-open');

@@ -111,31 +111,24 @@ class LeanAdmin
     {
         global $wp_admin_bar;
 
-        // Replace the WordPress logo with the Wicket logo (from the account
-        // centre plugin), linking to wicket.io in a new tab. Reuse the wp-logo
-        // node id so it keeps its leftmost position, and drop its default
-        // dropdown (About WP, WP.org, docs) so it is just a clickable logo.
+        // Replace the WordPress logo with the 4-square app launcher grid icon,
+        // linking to dashboard home per Patrick's prototype.
         foreach ((array) $wp_admin_bar->get_nodes() as $node) {
             if (($node->parent ?? '') === 'wp-logo') {
                 $wp_admin_bar->remove_node($node->id);
             }
         }
 
-        if (defined('WICKET_ACC_URL')) {
-            $wp_admin_bar->add_node([
-                'id' => 'wp-logo',
-                'title' => '<img src="' . esc_url(WICKET_ACC_URL . 'assets/images/wicket-logo-20-white.svg') . '" alt="Wicket" height="20" width="20" style="vertical-align:middle;" />',
-                'href' => 'https://wicket.io',
-                'meta' => [
-                    'target' => '_blank',
-                    'rel' => 'noopener noreferrer',
-                    'title' => __('Wicket', 'wicket-wp-admin-hub'),
-                ],
-            ]);
-        } else {
-            // Account centre inactive: just remove the WP logo.
-            $wp_admin_bar->remove_node('wp-logo');
-        }
+        $wp_admin_bar->add_node([
+            'id' => 'wp-logo',
+            'title' => '<span class="wicket-adminbar-grid-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>',
+            'href' => admin_url(),
+            'meta' => [
+                'title' => __('Dashboard home', 'wicket-wp-admin-hub'),
+                'class' => 'wicket-adminbar-grid-item',
+            ],
+        ]);
+
         $wp_admin_bar->remove_node('comments'); // Remove comments notification
         $wp_admin_bar->remove_node('updates'); // Remove updates count
         $wp_admin_bar->remove_node('new-content'); // Remove "New" menu dropdown
@@ -157,6 +150,23 @@ class LeanAdmin
             }
         }
 
+        // Move Command Palette to top-secondary (right-aligned search with kbd shortcut)
+        $cmd_palette = $wp_admin_bar->get_node('command-palette');
+        if ($cmd_palette) {
+            $wp_admin_bar->remove_node('command-palette');
+            $wp_admin_bar->add_node([
+                'id' => 'command-palette',
+                'parent' => 'top-secondary',
+                'title' => '<span class="wicket-adminbar-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span><span class="wicket-adminbar-search-kbd">Ctrl+K</span>',
+                'href' => '#',
+                'meta' => [
+                    'onclick' => 'if(window.wp && wp.data && wp.data.dispatch) { wp.data.dispatch("core/commands").open(); } return false;',
+                    'title' => __('Search', 'wicket-wp-admin-hub'),
+                    'class' => 'wicket-adminbar-search-item hide-if-no-js',
+                ],
+            ]);
+        }
+
         // Add theme mode switcher (Light / Dark mode toggle)
         $wp_admin_bar->add_node([
             'id' => 'wicket-theme-toggle',
@@ -168,6 +178,20 @@ class LeanAdmin
             'meta' => [
                 'class' => 'wicket-adminbar-theme-item',
                 'title' => __('Switch theme mode', 'wicket-wp-admin-hub'),
+            ],
+        ]);
+
+        // Notifications bell button
+        $wp_admin_bar->add_node([
+            'id' => 'wicket-notices',
+            'parent' => 'top-secondary',
+            'title' => '<button type="button" class="wicket-notices-btn" aria-label="' . esc_attr__('Notifications', 'wicket-wp-admin-hub') . '" aria-expanded="false" data-act="notif">'
+                . '<span class="wicket-notices-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></span>'
+                . '<span class="wicket-notices-badge" style="display:none;"></span>'
+                . '</button>',
+            'meta' => [
+                'class' => 'wicket-adminbar-notices-item',
+                'title' => __('Notifications', 'wicket-wp-admin-hub'),
             ],
         ]);
     }
@@ -413,7 +437,7 @@ class LeanAdmin
             ['owner' => __('Private Content', 'wicket-wp-admin-hub'), 'label' => __('Product Tabs', 'wicket-wp-admin-hub'), 'desc' => __('WooCommerce product tab rules.', 'wicket-wp-admin-hub'), 'url' => 'edit.php?post_type=wppcp_fproduct_tabs', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=wppcp_fproduct_tabs']],
 
             // --- Developer tools ---
-            ['owner' => __('Adminify', 'wicket-wp-admin-hub'), 'label' => __('Adminify', 'wicket-wp-admin-hub'), 'desc' => __('Admin theme and tweaks.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=adminify', 'check' => ['kind' => 'top', 'slug' => 'adminify']],
+            ['owner' => __('Wicket Hub', 'wicket-wp-admin-hub'), 'label' => __('Wicket Hub', 'wicket-wp-admin-hub'), 'desc' => __('Admin theme and tweaks.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=adminify', 'check' => ['kind' => 'top', 'slug' => 'adminify']],
             ['owner' => __('Role Based Pricing', 'wicket-wp-admin-hub'), 'label' => __('Role Based Pricing', 'wicket-wp-admin-hub'), 'desc' => __('Customer group pricing rules.', 'wicket-wp-admin-hub'), 'url' => 'edit.php?post_type=csp_rules', 'check' => ['kind' => 'top', 'slug' => 'edit.php?post_type=csp_rules']],
             ['owner' => __('AutomateWoo', 'wicket-wp-admin-hub'), 'label' => __('AutomateWoo', 'wicket-wp-admin-hub'), 'desc' => __('Workflows and automations.', 'wicket-wp-admin-hub'), 'url' => 'admin.php?page=automatewoo-dashboard', 'check' => ['kind' => 'top', 'slug' => 'automatewoo']],
 

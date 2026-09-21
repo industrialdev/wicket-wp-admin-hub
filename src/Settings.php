@@ -217,7 +217,7 @@ final class Settings
         $enabled = self::userEnabled((int) $user->ID);
         $themeMode = self::getUserColorMode((int) $user->ID);
         ?>
-		<h2><?php echo esc_html__('Wicket Admin Hub', 'wicket-wp-admin-hub'); ?></h2>
+		<h2><?php echo esc_html__('Wicket Hub', 'wicket-wp-admin-hub'); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
 				<th scope="row">

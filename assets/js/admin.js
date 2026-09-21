@@ -17,5 +17,12 @@
         window.WicketAdminHub.initDashboard();
       }
     }
+
+    if (/Macintosh|Mac OS X|Mac_PowerPC/i.test(navigator.userAgent)) {
+      var kbd = document.querySelector('.wicket-adminbar-search-kbd');
+      if (kbd) {
+        kbd.textContent = '⌘K';
+      }
+    }
   });
 })();
