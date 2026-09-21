@@ -5,12 +5,46 @@
    ============================================================ */
 
 #wpadminbar {
+  --wp-adminbar-bg: #1A1930;
+  --wp-adminbar-text: #FFFFFF;
+  --wp-adminbar-text-dim: #B7B7D9;
+  --wp-adminbar-border: rgba(76, 76, 146, 0.35);
+  --wp-adminbar-hover: rgba(76, 76, 146, 0.4);
+  --wp-adminbar-chip-bg: rgba(76, 76, 146, 0.2);
+  --adminbar-badge-bg: #D63638;
+  --white: #FFFFFF;
+  --purple: rgba(76, 76, 146, 0.4);
+  --card-bg-solid: #262545;
+  --card-border-color: rgba(76, 76, 146, 0.35);
+  --sidebar-hover-bg: rgba(76, 76, 146, 0.2);
+  --link: #8ED6EB;
+  --shadow-panel: 0 10px 25px rgba(0, 0, 0, 0.3);
+  --font: "Gibson", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+
   height: 32px !important;
   min-height: 32px !important;
   background: var(--wp-adminbar-bg) !important;
   border-bottom: 1px solid var(--wp-adminbar-border) !important;
   color: var(--wp-adminbar-text) !important;
   box-shadow: none !important;
+}
+
+:root[data-wk-theme="light"] #wpadminbar,
+html[data-wk-theme="light"] #wpadminbar {
+  --wp-adminbar-bg: #2B2A4A;
+  --wp-adminbar-text: #FFFFFF;
+  --wp-adminbar-text-dim: #B7B7D9;
+  --wp-adminbar-border: rgba(76, 76, 146, 0.45);
+  --wp-adminbar-hover: rgba(76, 76, 146, 0.5);
+  --wp-adminbar-chip-bg: rgba(76, 76, 146, 0.25);
+  --adminbar-badge-bg: #D63638;
+  --white: #FFFFFF;
+  --purple: rgba(76, 76, 146, 0.45);
+  --card-bg-solid: #262545;
+  --card-border-color: rgba(76, 76, 146, 0.45);
+  --sidebar-hover-bg: rgba(76, 76, 146, 0.25);
+  --link: #8ED6EB;
+  --shadow-panel: 0 10px 25px rgba(0, 0, 0, 0.3);
 }
 
 #wpadminbar * {
@@ -165,13 +199,13 @@
 }
 
 /* Theme toggle button in admin bar */
-.wicket-adminbar-theme-item {
+#wpadminbar .wicket-adminbar-theme-item {
   display: flex !important;
   align-items: center !important;
   padding: 0 2px !important;
 }
 
-.wicket-theme-toggle-btn {
+#wpadminbar .wicket-theme-toggle-btn {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -187,14 +221,14 @@
   transition: all 0.15s ease !important;
 }
 
-.wicket-theme-toggle-btn:hover {
+#wpadminbar .wicket-theme-toggle-btn:hover {
   background: var(--wp-adminbar-hover) !important;
   color: var(--white) !important;
   border-color: var(--white) !important;
 }
 
-.wicket-theme-icon-sun,
-.wicket-theme-icon-moon {
+#wpadminbar .wicket-theme-icon-sun,
+#wpadminbar .wicket-theme-icon-moon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -203,20 +237,20 @@
 }
 
 /* In dark mode default, show Sun icon (switch to light) */
-.wicket-theme-icon-sun {
+#wpadminbar .wicket-theme-icon-sun {
   display: flex !important;
 }
-.wicket-theme-icon-moon {
+#wpadminbar .wicket-theme-icon-moon {
   display: none !important;
 }
 
 /* In light mode, show Moon icon (switch to dark) */
-:root[data-wk-theme="light"] .wicket-theme-icon-sun,
-html[data-wk-theme="light"] .wicket-theme-icon-sun {
+:root[data-wk-theme="light"] #wpadminbar .wicket-theme-icon-sun,
+html[data-wk-theme="light"] #wpadminbar .wicket-theme-icon-sun {
   display: none !important;
 }
-:root[data-wk-theme="light"] .wicket-theme-icon-moon,
-html[data-wk-theme="light"] .wicket-theme-icon-moon {
+:root[data-wk-theme="light"] #wpadminbar .wicket-theme-icon-moon,
+html[data-wk-theme="light"] #wpadminbar .wicket-theme-icon-moon {
   display: flex !important;
 }
 
@@ -254,7 +288,7 @@ html[data-wk-theme="light"] .wicket-theme-icon-moon {
   flex-shrink: 0 !important;
 }
 
-.wicket-notices-badge {
+#wpadminbar .wicket-notices-badge {
   background: var(--adminbar-badge-bg) !important;
   color: #ffffff !important;
   border-radius: 999px !important;
@@ -269,9 +303,9 @@ html[data-wk-theme="light"] .wicket-theme-icon-moon {
   line-height: 1 !important;
 }
 
-.wicket-notices-badge:empty,
-.wicket-notices-badge[style*="display: none"],
-.wicket-notices-badge[style*="display:none"] {
+#wpadminbar .wicket-notices-badge:empty,
+#wpadminbar .wicket-notices-badge[style*="display: none"],
+#wpadminbar .wicket-notices-badge[style*="display:none"] {
   display: none !important;
 }
 

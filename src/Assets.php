@@ -19,7 +19,6 @@ class Assets
     {
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
         add_action('admin_head', [$this, 'print_early_theme_script'], 1);
-        add_action('wp_head', [$this, 'print_early_theme_script'], 1);
         add_action('wp_enqueue_scripts', [$this, 'enqueue_frontend_assets']);
         add_action('login_enqueue_scripts', [$this, 'enqueue_login_assets']);
 
@@ -142,8 +141,8 @@ class Assets
             return;
         }
 
-        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', [], WICKET_ADMIN_HUB_ASSET_VER);
-        wp_enqueue_style('wicket-admin-hub');
+        wp_register_style('wicket-admin-hub-bar', WICKET_ADMIN_HUB_URL . 'assets/css/adminbar.css', [], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_enqueue_style('wicket-admin-hub-bar');
     }
 
     /**
