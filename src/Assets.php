@@ -79,6 +79,7 @@ class Assets
         wp_register_style('wicket-admin-hub-base', WICKET_ADMIN_HUB_URL . 'assets/css/base.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-adminbar', WICKET_ADMIN_HUB_URL . 'assets/css/adminbar.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-sidebar', WICKET_ADMIN_HUB_URL . 'assets/css/sidebar.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-menu-visibility', WICKET_ADMIN_HUB_URL . 'assets/css/menu-visibility.css', ['wicket-admin-hub-sidebar'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-cards', WICKET_ADMIN_HUB_URL . 'assets/css/cards.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-dashboard', WICKET_ADMIN_HUB_URL . 'assets/css/dashboard.css', ['wicket-admin-hub-cards'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-tables', WICKET_ADMIN_HUB_URL . 'assets/css/tables.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
@@ -88,8 +89,22 @@ class Assets
         wp_register_style('wicket-admin-hub-notices', WICKET_ADMIN_HUB_URL . 'assets/css/notices.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-footer', WICKET_ADMIN_HUB_URL . 'assets/css/footer.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
 
-        // Aggregate Main Admin Stylesheet
-        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        // Aggregate Main Admin Stylesheet with explicit dependencies on all modules
+        wp_register_style('wicket-admin-hub', WICKET_ADMIN_HUB_URL . 'assets/css/admin.css', [
+            'wicket-admin-hub-master',
+            'wicket-admin-hub-base',
+            'wicket-admin-hub-adminbar',
+            'wicket-admin-hub-sidebar',
+            'wicket-admin-hub-menu-visibility',
+            'wicket-admin-hub-cards',
+            'wicket-admin-hub-dashboard',
+            'wicket-admin-hub-tables',
+            'wicket-admin-hub-buttons',
+            'wicket-admin-hub-forms',
+            'wicket-admin-hub-settings',
+            'wicket-admin-hub-notices',
+            'wicket-admin-hub-footer',
+        ], WICKET_ADMIN_HUB_ASSET_VER);
 
         // Modular JS Script Handles
         wp_register_script('wicket-admin-hub-theme', WICKET_ADMIN_HUB_URL . 'assets/js/modules/theme-switcher.js', [], WICKET_ADMIN_HUB_ASSET_VER, true);

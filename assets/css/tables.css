@@ -1,61 +1,148 @@
 /* ============================================================
-   WICKET ADMIN HUB — TABLES & WOOCOMMERCE ORDER LISTS
+   WICKET ADMIN HUB — TABLES & LIST SCREENS
    Package: industrialdev/wicket-wp-admin-hub
    Source: assets/css/tables.css
    ============================================================ */
 
+/* ------------------------------------------------------------
+   1. TABLE CONTAINER & STRUCTURE
+   ------------------------------------------------------------ */
 .wp-list-table,
 table.widefat {
+  width: 100% !important;
   background: var(--card-bg-solid) !important;
   border: 1px solid var(--card-border-color) !important;
-  border-radius: var(--table-radius, 12px) !important;
+  border-radius: 12px !important;
   box-shadow: var(--shadow-card) !important;
   border-collapse: separate !important;
   border-spacing: 0 !important;
   overflow: hidden !important;
+  margin: 8px 0 !important;
 }
 
+/* Round top corners on header cells */
+.wp-list-table thead tr:first-child th:first-child,
+table.widefat thead tr:first-child th:first-child {
+  border-top-left-radius: 11px !important;
+}
+
+.wp-list-table thead tr:first-child th:last-child,
+table.widefat thead tr:first-child th:last-child {
+  border-top-right-radius: 11px !important;
+}
+
+/* Round bottom corners on last row body cells */
+.wp-list-table tbody tr:last-child td:first-child,
+table.widefat tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 11px !important;
+}
+
+.wp-list-table tbody tr:last-child td:last-child,
+table.widefat tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 11px !important;
+}
+
+.wp-list-table tbody tr:last-child td,
+table.widefat tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Hide duplicate WordPress footer */
+.wp-list-table tfoot,
+table.widefat tfoot {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------
+   2. TABLE HEADER (THEAD)
+   ------------------------------------------------------------ */
 .wp-list-table thead th,
 table.widefat thead th {
   background: var(--table-head-bg) !important;
   color: var(--table-head-text) !important;
   font-size: 12px !important;
   font-weight: 600 !important;
-  padding: 10px 12px !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  padding: 12px 14px !important;
   border-bottom: 1px solid var(--card-border-color) !important;
   border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  vertical-align: middle !important;
   white-space: nowrap !important;
+  line-height: 1.4 !important;
 }
 
 .wp-list-table thead th a,
 table.widefat thead th a {
   color: var(--table-head-text) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  padding: 0 !important;
 }
 
-.wp-list-table thead th.sorted a {
+.wp-list-table thead th.sorted a,
+table.widefat thead th.sorted a {
   color: var(--th-sort-active) !important;
 }
 
-.wp-list-table thead th .sorting-indicators {
+.wp-list-table thead th .sorting-indicators,
+table.widefat thead th .sorting-indicators,
+.wp-list-table thead th .sorting-indicator,
+table.widefat thead th .sorting-indicator {
   color: var(--th-sort-idle) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin-left: 4px !important;
 }
 
-.wp-list-table tfoot th,
-table.widefat tfoot th {
-  background: var(--table-head-bg) !important;
-  color: var(--table-head-text) !important;
-  border-top: 1px solid var(--card-border-color) !important;
-  border-bottom: none !important;
+/* ------------------------------------------------------------
+   3. CHECKBOX COLUMN
+   ------------------------------------------------------------ */
+.wp-list-table th.check-column,
+table.widefat th.check-column,
+.wp-list-table td.check-column,
+table.widefat td.check-column {
+  width: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  padding: 12px 10px !important;
+  text-align: center !important;
+  vertical-align: middle !important;
 }
 
+.wp-list-table th.check-column input[type="checkbox"],
+table.widefat th.check-column input[type="checkbox"],
+.wp-list-table td.check-column input[type="checkbox"],
+table.widefat td.check-column input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  border-radius: 4px !important;
+  accent-color: var(--check-accent) !important;
+  margin: 0 auto !important;
+  display: block !important;
+  vertical-align: middle !important;
+}
+
+/* ------------------------------------------------------------
+   4. TABLE BODY & CELLS
+   ------------------------------------------------------------ */
 .wp-list-table tbody tr,
 table.widefat tbody tr {
   background: transparent !important;
+  transition: background-color 0.15s ease !important;
 }
 
 .wp-list-table tbody tr:nth-child(even),
 table.widefat tbody tr:nth-child(even) {
-  background: var(--table-row-alt-bg) !important;
+  background: transparent !important;
 }
 
 .wp-list-table tbody tr:hover,
@@ -65,43 +152,178 @@ table.widefat tbody tr:hover {
 
 .wp-list-table tbody td,
 table.widefat tbody td {
-  padding: 12px !important;
-  border-bottom: 1px solid var(--border-light) !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--card-border-color) !important;
   border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
   color: var(--muted) !important;
   font-size: 13px !important;
   vertical-align: middle !important;
+  line-height: 1.45 !important;
 }
 
+/* Row title (crisp white in dark mode, charcoal in light mode) */
 .wp-list-table .row-title,
-.wp-list-table td.column-primary strong a {
-  color: var(--link) !important;
-  font-weight: 600 !important;
+.wp-list-table td.column-primary strong a,
+.wp-list-table td.column-title strong a {
+  color: var(--white) !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease !important;
 }
 
+:root[data-wk-theme="light"] .wp-list-table .row-title,
+:root[data-wk-theme="light"] .wp-list-table td.column-primary strong a,
+:root[data-wk-theme="light"] .wp-list-table td.column-title strong a {
+  color: var(--text-primary) !important;
+}
+
+.wp-list-table .row-title:hover,
+.wp-list-table td.column-primary strong a:hover,
+.wp-list-table td.column-title strong a:hover {
+  color: var(--link) !important;
+  text-decoration: underline !important;
+}
+
+/* Post states (e.g. "— Draft", "— Password Protected") */
+.wp-list-table .post-state {
+  color: var(--muted) !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  margin-left: 4px !important;
+}
+
+/* Author column link */
+.wp-list-table td.column-author,
+.wp-list-table td.column-author a {
+  color: var(--link) !important;
+  font-weight: 400 !important;
+  text-decoration: none !important;
+}
+
+.wp-list-table td.column-author a:hover {
+  text-decoration: underline !important;
+}
+
+/* Comments count badge pill */
+.wp-list-table .post-com-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 22px !important;
+  height: 20px !important;
+  padding: 0 6px !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  background: var(--tag-bg) !important;
+  color: var(--tag-text) !important;
+  text-decoration: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.wp-list-table .post-com-count:after,
+.wp-list-table .post-com-count:before {
+  display: none !important;
+}
+
+.wp-list-table .post-com-count-wrapper > span[aria-hidden="true"] {
+  display: none !important;
+}
+
+.wp-list-table .post-com-count.post-com-count-no-pending,
+.wp-list-table .post-com-count.post-com-count-no-comments,
+.wp-list-table .post-com-count-no-comments,
+.wp-list-table .post-com-count.no-comments,
+.wp-list-table .column-comments .no-comments {
+  background: transparent !important;
+  color: var(--stat-label) !important;
+}
+
+.wp-list-table thead th .comment-grey-bubble:before,
+.wp-list-table thead th.column-comments .vers:before {
+  color: var(--table-head-text) !important;
+}
+
+.wp-list-table th.column-comments,
+.wp-list-table td.column-comments {
+  width: 70px !important;
+  text-align: center !important;
+}
+
+/* Date column */
+.wp-list-table th.column-date,
+.wp-list-table td.column-date {
+  text-align: left !important;
+}
+.wp-list-table td.column-date {
+  color: var(--muted) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+}
+
+.wp-list-table td.column-date abbr {
+  color: inherit !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+
+/* Row actions on hover */
 .row-actions {
   color: var(--faint) !important;
   padding: 4px 0 0 !important;
+  font-size: 12px !important;
 }
 
 .row-actions a {
   color: var(--link) !important;
+  text-decoration: none !important;
+}
+
+.row-actions a:hover {
+  text-decoration: underline !important;
 }
 
 .row-actions .trash a {
   color: var(--coral) !important;
 }
 
-/* Subsubsub navigation links */
+.row-actions span {
+  color: var(--faint) !important;
+}
+
+/* ------------------------------------------------------------
+   5. SUBSUBSUB VIEWS (All, Published, Drafts)
+   ------------------------------------------------------------ */
 .subsubsub {
-  color: var(--filter-link-color) !important;
+  color: var(--muted) !important;
   font-size: 13px !important;
   margin: 12px 0 !important;
+  padding: 0 !important;
+  list-style: none !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+  float: left !important;
+}
+
+.subsubsub li {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 .subsubsub a {
   color: var(--filter-link-color) !important;
+  font-weight: 500 !important;
   text-decoration: none !important;
+  transition: color 0.15s ease !important;
 }
 
 .subsubsub a:hover {
@@ -116,9 +338,320 @@ table.widefat tbody td {
 
 .subsubsub .count {
   color: inherit !important;
+  font-weight: inherit !important;
 }
 
-/* Status pills */
+/* ------------------------------------------------------------
+   6. SEARCH BOX
+   ------------------------------------------------------------ */
+.search-box {
+  float: right !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 8px 0 12px 0 !important;
+  position: relative !important;
+}
+
+.search-box input[type="search"],
+.search-box input[type="text"] {
+  width: 200px !important;
+  height: 37px !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: 5px !important;
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  font-size: 13px !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+}
+
+/* Search button is a solid primary CTA */
+.search-box input[type="submit"],
+.search-box #search-submit {
+  height: 37px !important;
+  min-height: 37px !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--btn-primary-bg) !important;
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  cursor: pointer !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  transition: background-color 0.15s ease, border-color 0.15s ease !important;
+}
+
+.search-box input[type="submit"]:hover,
+.search-box #search-submit:hover {
+  background: var(--btn-primary-hover-bg) !important;
+  border-color: var(--btn-primary-hover-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+.search-box input[type="submit"]:active,
+.search-box #search-submit:active {
+  background: var(--btn-primary-active-bg) !important;
+  border-color: var(--btn-primary-active-bg) !important;
+}
+
+/* ------------------------------------------------------------
+   7. TABLENAV BAR & FILTER ACTIONS
+   ------------------------------------------------------------ */
+.tablenav {
+  clear: both !important;
+  height: auto !important;
+  min-height: 37px !important;
+  margin: 10px 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.tablenav.top {
+  margin: 10px 0 12px 0 !important;
+}
+
+.tablenav.bottom {
+  margin: 12px 0 20px 0 !important;
+}
+
+.tablenav .alignleft.actions,
+.tablenav .actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  float: none !important;
+}
+
+.tablenav .actions select {
+  height: 37px !important;
+  min-height: 37px !important;
+  padding: 8px 12px !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: 5px !important;
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  font-size: 13px !important;
+  line-height: 1.4 !important;
+  width: auto !important;
+  max-width: 200px !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+}
+
+.tablenav .actions .button,
+.tablenav .actions input.button {
+  height: 37px !important;
+  min-height: 37px !important;
+  padding: 8px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--btn-outline-border) !important;
+  background: var(--btn-outline-bg) !important;
+  color: var(--btn-outline-text) !important;
+  cursor: pointer !important;
+  line-height: 1.5 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+.tablenav .actions .button:hover,
+.tablenav .actions input.button:hover {
+  background: var(--btn-outline-hover-bg) !important;
+  color: var(--btn-outline-text) !important;
+  border-color: var(--btn-outline-border) !important;
+}
+
+.tablenav .actions .button:active,
+.tablenav .actions input.button:active {
+  background: var(--btn-outline-active-bg) !important;
+  transform: scale(0.98) !important;
+}
+
+/* ------------------------------------------------------------
+   8. PAGINATION CONTROLS
+   ------------------------------------------------------------ */
+.tablenav .tablenav-pages {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  float: none !important;
+  height: 37px !important;
+}
+
+.tablenav-pages .displaying-num {
+  color: var(--stat-label) !important;
+  font-size: 12px !important;
+  margin-right: 6px !important;
+  line-height: 37px !important;
+}
+
+.tablenav-pages .pagination-links {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.tablenav-pages .pagination-links a.button,
+.tablenav-pages .pagination-links .tablenav-pages-navspan.button {
+  min-width: 30px !important;
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border-radius: 5px !important;
+  border: 1px solid var(--card-border-color) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.tablenav-pages .pagination-links a.button:hover {
+  background: var(--card-tint-bg) !important;
+  color: var(--white) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.tablenav-pages .pagination-links .tablenav-pages-navspan.button {
+  opacity: 0.4 !important;
+  cursor: default !important;
+  border: 1px solid var(--card-border-color) !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+}
+
+.tablenav-pages .paging-input {
+  color: var(--muted) !important;
+  font-size: 13px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 4px !important;
+}
+
+.tablenav-pages .paging-input .current-page {
+  height: 30px !important;
+  min-width: 34px !important;
+  width: 34px !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: 5px !important;
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  font-size: 13px !important;
+  text-align: center !important;
+  padding: 0 4px !important;
+  box-sizing: border-box !important;
+}
+
+.tablenav-pages .paging-input .total-pages {
+  color: var(--muted) !important;
+  font-weight: inherit !important;
+}
+
+/* ------------------------------------------------------------
+   9. SCREEN OPTIONS & HELP TOGGLE BUTTONS
+   ------------------------------------------------------------ */
+#screen-meta-links {
+  position: absolute !important;
+  top: 20px !important;
+  right: 24px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  gap: 8px !important;
+  z-index: 100 !important;
+}
+
+#screen-meta-links .screen-meta-toggle {
+  float: none !important;
+  margin: 0 !important;
+}
+
+#screen-meta-links .show-settings {
+  font-family: inherit !important;
+  appearance: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  border-radius: 5px !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s, color 0.15s !important;
+  background: transparent !important;
+  border: 1px solid var(--card-border-color) !important;
+  color: var(--muted) !important;
+  height: auto !important;
+  line-height: 1.4 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+#screen-meta-links .show-settings:hover,
+#screen-meta-links .show-settings:focus {
+  background: var(--card-tint-bg) !important;
+  color: var(--white) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+#screen-meta-links .show-settings:after {
+  content: " ▼" !important;
+  font-size: 9px !important;
+  margin-left: 6px !important;
+  color: inherit !important;
+  vertical-align: middle !important;
+}
+
+#screen-meta {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 8px !important;
+  margin: 0 0 20px 0 !important;
+  color: var(--muted) !important;
+  box-shadow: var(--shadow-panel) !important;
+}
+
+#screen-meta legend,
+#screen-meta h5 {
+  color: var(--white) !important;
+  font-weight: 600 !important;
+}
+
+#screen-meta label {
+  color: var(--muted) !important;
+}
+
+/* ------------------------------------------------------------
+   10. WOOCOMMERCE ORDER STATUS PILLS
+   ------------------------------------------------------------ */
 mark.order-status,
 .order-status,
 .status-pill,
@@ -184,42 +717,4 @@ mark.order-status.status-failed,
 .status-pill--failed {
   background: var(--status-cancelled-bg) !important;
   color: var(--coral) !important;
-}
-
-/* Tablenav & pagination */
-.tablenav {
-  height: auto !important;
-  margin: 14px 0 !important;
-  padding: 0 !important;
-}
-
-.tablenav .actions {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-}
-
-.tablenav-pages .pagination-links a.button,
-.tablenav-pages .pagination-links .tablenav-pages-navspan.button {
-  height: 32px !important;
-  width: 32px !important;
-  padding: 0 !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  border-radius: var(--btn-radius, 5px) !important;
-  border: 1px solid var(--field-border) !important;
-  background-color: var(--field-bg) !important;
-  color: var(--field-text) !important;
-}
-
-.tablenav-pages .paging-input .current-page {
-  height: 30px !important;
-  min-width: 34px !important;
-  border: 1px solid var(--field-border) !important;
-  border-radius: var(--btn-radius, 5px) !important;
-  background: var(--field-bg) !important;
-  color: var(--field-text) !important;
-  font-size: 13px !important;
-  text-align: center !important;
 }

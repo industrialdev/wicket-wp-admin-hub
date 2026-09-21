@@ -4,9 +4,9 @@
    Source: assets/css/dashboard.css
    ============================================================ */
 
-/* Hide screen options & help tabs on dashboard */
-#screen-meta-links,
-#screen-meta {
+/* Hide screen options & help tabs on dashboard only */
+body.index-php #screen-meta-links,
+body.index-php #screen-meta {
   display: none !important;
 }
 

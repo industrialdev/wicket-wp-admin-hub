@@ -3,32 +3,10 @@
    Package: industrialdev/wicket-wp-admin-hub
    Source: assets/css/admin.css
 
-   Aggregates modular design system layers:
-   - master.css   : Standardized tokens, CSS variables, & fonts
-   - base.css     : Core resets, layout canvas, and base typography
-   - adminbar.css : Top WordPress admin bar & theme toggle button
-   - sidebar.css  : Left navigation sidebar & flyouts
-   - menu-visibility.css : Menu hiding, pill submenus, dashboard icon
-   - cards.css    : Postbox containers & cards
-   - dashboard.css: Wicket MDP dashboard widgets & stat meters
-   - tables.css   : List tables, filters, status pills, & pagination
-   - buttons.css  : Button CTAs & interaction states
-   - forms.css    : Form controls, inputs, selects, & checkboxes
-   - settings.css : Wicket settings page, tabs, & accent bars
-   - notices.css  : Slide-out notification drawer & backdrop
-   - footer.css   : Admin footer styling
+   Aggregates modular design system layers via WordPress style dependencies
+   in WicketAdminHub\Assets::enqueue_admin_assets().
    ============================================================ */
 
-@import url("./master.css");
-@import url("./base.css");
-@import url("./adminbar.css");
-@import url("./sidebar.css");
-@import url("./menu-visibility.css");
-@import url("./cards.css");
-@import url("./dashboard.css");
-@import url("./tables.css");
-@import url("./buttons.css");
-@import url("./forms.css");
-@import url("./settings.css");
-@import url("./notices.css");
-@import url("./footer.css");
+/* Modular stylesheets are registered and enqueued as individual <link> tags
+   with cache-busting version hashes by Assets.php. */
+
