@@ -271,6 +271,10 @@ body.folded #adminmenu .wp-menu-image {
   margin: 0 !important;
 }
 
+body.folded #adminmenu .wp-menu-name {
+  display: none !important;
+}
+
 body.folded #collapse-menu {
   margin: 8px 8px 12px !important;
   padding: 12px 0 0 !important;
