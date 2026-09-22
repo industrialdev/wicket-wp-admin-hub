@@ -33,6 +33,7 @@ body.wp-admin {
   margin-left: 234px !important;
   padding: 20px 24px !important;
   min-height: 100vh;
+  transition: margin-left .28s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 body.folded #wpcontent {

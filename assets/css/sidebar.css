@@ -9,10 +9,9 @@
 #adminmenu {
   width: 234px !important;
   background: var(--sidebar-bg) !important;
-}
-
-#adminmenuback {
-  border-right: 1px solid var(--border-light) !important;
+  box-sizing: border-box !important;
+  border-right: 1px solid var(--sidebar-border) !important;
+  transition: width .28s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 body.folded #adminmenuback,
@@ -41,6 +40,9 @@ body.folded #adminmenu {
   min-height: 36px !important;
   display: flex !important;
   align-items: center !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  transition: padding .28s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s ease, color 0.15s ease !important;
 }
 
 #adminmenu .wp-menu-image {
@@ -50,7 +52,9 @@ body.folded #adminmenu {
   align-items: center !important;
   justify-content: center !important;
   margin-right: 10px !important;
+  flex-shrink: 0 !important;
   float: none !important;
+  transition: margin .28s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 #adminmenu .wp-menu-image::before,
@@ -158,10 +162,12 @@ body.folded #adminmenu {
   font-size: 13px !important;
   font-weight: 500 !important;
   text-align: left !important;
-  transition: background 0.15s ease, color 0.15s ease !important;
   outline: none !important;
   position: relative !important;
   box-shadow: none !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  transition: width .28s cubic-bezier(0.4, 0, 0.2, 1), padding .28s cubic-bezier(0.4, 0, 0.2, 1), background 0.15s ease, color 0.15s ease !important;
 }
 
 #collapse-button:hover,
@@ -190,7 +196,7 @@ body.folded #adminmenu {
   mask-repeat: no-repeat !important;
   -webkit-mask-position: center !important;
   mask-position: center !important;
-  transition: transform 0.25s ease, color 0.15s ease !important;
+  transition: transform 0.25s ease, margin .28s cubic-bezier(0.4, 0, 0.2, 1), color 0.15s ease !important;
 }
 
 #collapse-button .collapse-button-icon::after {
@@ -214,9 +220,22 @@ body.folded #adminmenu {
   font-weight: 500 !important;
   line-height: normal !important;
   letter-spacing: normal !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  transition: opacity .22s ease !important;
 }
 
 /* Folded State: collapsed sidebar */
+body.folded #adminmenu a.menu-top {
+  width: 36px !important;
+  padding: 6px 0 !important;
+  justify-content: center !important;
+}
+
+body.folded #adminmenu .wp-menu-image {
+  margin: 0 !important;
+}
+
 body.folded #collapse-menu {
   margin: 8px 8px 12px !important;
   padding: 12px 0 0 !important;
