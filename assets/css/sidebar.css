@@ -121,13 +121,48 @@ body.folded #adminmenu {
   margin: 8px 12px !important;
 }
 
+#adminmenu .wp-menu-name {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#adminmenu .menu-counter,
 #adminmenu .awaiting-mod,
-#adminmenu .update-plugins {
+#adminmenu .update-plugins,
+#adminmenu .count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 18px !important;
+  height: 18px !important;
+  padding: 0 5px !important;
+  margin: 0 0 0 auto !important;
+  border-radius: 999px !important;
   background: var(--sidebar-badge-bg) !important;
   color: var(--sidebar-badge-text) !important;
-  border-radius: 999px !important;
+  font-family: var(--font) !important;
+  font-size: 10px !important;
   font-weight: 600 !important;
-  font-size: 11px !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  flex-shrink: 0 !important;
+}
+
+#adminmenu .plugin-count,
+#adminmenu .pending-count {
+  line-height: 1 !important;
+  color: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+#adminmenu li span.count-0 {
+  display: none !important;
 }
 
 /* ----------------------------------------------------------

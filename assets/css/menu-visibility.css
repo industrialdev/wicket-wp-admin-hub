@@ -166,7 +166,8 @@
 
 #adminmenu li.wp-menu-open > .wp-submenu a,
 #adminmenu li.wp-has-current-submenu > .wp-submenu a {
-  display: block !important;
+  display: flex !important;
+  align-items: center !important;
   width: auto !important;
   padding: 8px 10px 8px 46px !important;
   margin: 0 !important;
@@ -248,6 +249,10 @@
 /* WP core pads .wp-menu-name (8px 8px 8px 36px), which pushes the label
    far from the icon. The flex anchor controls spacing; reset it. */
 #adminmenu .wp-menu-name {
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
 }
