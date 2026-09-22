@@ -482,8 +482,8 @@ html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:active
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 26px !important;
-  height: 26px !important;
+  width: 22px !important;
+  height: 22px !important;
   border-radius: 8px !important;
   border: 1px solid var(--purple) !important;
   background: var(--wp-adminbar-chip-bg) !important;

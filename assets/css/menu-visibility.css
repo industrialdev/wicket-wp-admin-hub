@@ -244,29 +244,6 @@
   display: none !important;
 }
 
-/* Collapse-menu button glyph: brand color instead of WP black. */
-#collapse-button .collapse-button-icon {
-  display: inline-block !important;
-  width: 18px !important;
-  height: 18px !important;
-  color: var(--sidebar-text) !important;
-  background-color: currentColor !important;
-  -webkit-mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E") !important;
-  mask-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='15 18 9 12 15 6'/%3E%3C/svg%3E") !important;
-  -webkit-mask-size: contain !important;
-  mask-size: contain !important;
-  -webkit-mask-repeat: no-repeat !important;
-  mask-repeat: no-repeat !important;
-  -webkit-mask-position: center !important;
-  mask-position: center !important;
-}
-#collapse-button .collapse-button-icon::after {
-  content: none !important;
-}
-#collapse-button:hover .collapse-button-icon,
-#collapse-button:focus .collapse-button-icon {
-  color: var(--sidebar-text-active) !important;
-}
 
 /* WP core pads .wp-menu-name (8px 8px 8px 36px), which pushes the label
    far from the icon. The flex anchor controls spacing; reset it. */
