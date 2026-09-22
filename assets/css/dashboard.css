@@ -323,10 +323,3 @@ body.index-php #screen-meta {
   font-style: italic;
 }
 
-.wicket-mdp-platform-tag {
-  text-align: right;
-  color: var(--text-secondary);
-  font-size: 12px;
-  margin-top: 20px;
-  padding-bottom: 24px;
-}

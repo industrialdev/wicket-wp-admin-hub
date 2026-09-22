@@ -545,7 +545,6 @@ final class DashboardWidgets
         if ($todos === []) {
             echo '<div class="wicket-mdp-empty">' . esc_html__("You don't currently have any to-do's assigned to you.", 'wicket-wp-admin-hub') . '</div>';
             $this->render_cache_disclaimer();
-            echo '<div class="wicket-mdp-platform-tag">' . esc_html__('Member Data Platform', 'wicket-wp-admin-hub') . '</div>';
             return;
         }
 
@@ -574,7 +573,6 @@ final class DashboardWidgets
         echo '</ul>';
 
         $this->render_cache_disclaimer();
-        echo '<div class="wicket-mdp-platform-tag">' . esc_html__('Member Data Platform', 'wicket-wp-admin-hub') . '</div>';
     }
 
     /**

@@ -111,21 +111,29 @@ class LeanAdmin
     {
         global $wp_admin_bar;
 
-        // Replace the WordPress logo with the 4-square app launcher grid icon,
-        // linking to dashboard home per Patrick's prototype.
+        // Replace the WordPress logo with the Wicket logo,
+        // linking to wicket.io in a new tab. Reuse the wp-logo
+        // node id so it keeps its leftmost position, and drop its default
+        // dropdown (About WP, WP.org, docs) so it is just a clickable logo.
         foreach ((array) $wp_admin_bar->get_nodes() as $node) {
             if (($node->parent ?? '') === 'wp-logo') {
                 $wp_admin_bar->remove_node($node->id);
             }
         }
 
+        $logo_url = defined('WICKET_ADMIN_HUB_URL')
+            ? WICKET_ADMIN_HUB_URL . 'assets/images/wicket-logo-20-white.svg'
+            : (defined('WICKET_ACC_URL') ? WICKET_ACC_URL . 'assets/images/wicket-logo-20-white.svg' : '');
+
         $wp_admin_bar->add_node([
             'id' => 'wp-logo',
-            'title' => '<span class="wicket-adminbar-grid-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>',
-            'href' => admin_url(),
+            'title' => '<img src="' . esc_url($logo_url) . '" alt="' . esc_attr__('Wicket', 'wicket-wp-admin-hub') . '" height="20" width="20" style="vertical-align:middle;" />',
+            'href' => 'https://wicket.io',
             'meta' => [
-                'title' => __('Dashboard home', 'wicket-wp-admin-hub'),
-                'class' => 'wicket-adminbar-grid-item',
+                'target' => '_blank',
+                'rel' => 'noopener noreferrer',
+                'title' => __('Wicket', 'wicket-wp-admin-hub'),
+                'class' => 'wicket-adminbar-logo-item',
             ],
         ]);
 

@@ -9,13 +9,25 @@
   display: none !important;
 }
 
+#wpfooter {
+  margin-left: 234px !important;
+  padding: 16px 24px 24px !important;
+  color: var(--text-secondary) !important;
+}
+
+body.folded #wpfooter {
+  margin-left: 52px !important;
+}
+
+@media screen and (max-width: 782px) {
+  #wpfooter {
+    margin-left: 0 !important;
+    padding: 12px 14px 20px !important;
+  }
+}
+
 #footer-upgrade {
   color: var(--text-secondary) !important;
   font-size: 12px !important;
 }
 
-/* On the dashboard, the widget container renders the platform tag,
-   so suppress the duplicate wpfooter credit. */
-body.index-php #wpfooter {
-  display: none !important;
-}

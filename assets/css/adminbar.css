@@ -51,26 +51,25 @@ html[data-wk-theme="light"] #wpadminbar {
   font-family: var(--font) !important;
 }
 
-/* Left: 4-square grid app launcher */
+/* Left: Wicket logo */
 #wpadminbar #wp-admin-bar-wp-logo > .ab-item {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   padding: 0 12px !important;
   height: 32px !important;
-  color: var(--wp-adminbar-text-dim) !important;
 }
 
 #wpadminbar #wp-admin-bar-wp-logo:hover > .ab-item {
-  color: var(--white) !important;
   background: var(--wp-adminbar-hover) !important;
 }
 
-#wpadminbar #wp-admin-bar-wp-logo .wicket-adminbar-grid-icon {
-  display: inline-flex !important;
-  width: 16px !important;
-  height: 16px !important;
-  flex-shrink: 0 !important;
+#wpadminbar #wp-admin-bar-wp-logo img {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
+  max-height: 20px !important;
 }
 
 /* Left: Site name (clean, no home dashicon) */
@@ -196,6 +195,280 @@ html[data-wk-theme="light"] #wpadminbar {
 #wpadminbar #wp-admin-bar-command-palette:hover > .ab-item,
 #wpadminbar #wp-admin-bar-command-palette:hover .wicket-adminbar-search-kbd {
   color: var(--white) !important;
+}
+
+/* ============================================================
+   COMMAND PALETTE MODAL (Search Bar Dialog)
+   Aligns core/commands modal to Wicket Design System
+   Dark mode (default) and Light mode [data-wk-theme="light"]
+   ============================================================ */
+
+/* Backdrop / Overlay */
+.commands-command-menu__overlay.components-modal__screen-overlay {
+  background: rgba(10, 10, 26, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  -webkit-backdrop-filter: blur(4px) !important;
+  z-index: 100000 !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__overlay.components-modal__screen-overlay,
+html[data-wk-theme="light"] .commands-command-menu__overlay.components-modal__screen-overlay {
+  background: rgba(26, 26, 46, 0.45) !important;
+}
+
+/* Modal Frame Container */
+.components-modal__frame.commands-command-menu {
+  background: var(--card-bg-solid, #1C222A) !important;
+  border: 1px solid var(--card-border-color, #2E353D) !important;
+  border-radius: var(--modal-radius, 12px) !important;
+  box-shadow: var(--shadow-panel, 0 20px 50px rgba(10, 10, 26, 0.55)) !important;
+  max-width: 540px !important;
+  overflow: hidden !important;
+  font-family: var(--font) !important;
+  color: var(--text-primary, #E6E7E8) !important;
+  top: calc(12% + 32px) !important;
+  transition: all 0.2s ease !important;
+}
+
+:root[data-wk-theme="light"] .components-modal__frame.commands-command-menu,
+html[data-wk-theme="light"] .components-modal__frame.commands-command-menu {
+  background: #FFFFFF !important;
+  border: 1px solid rgba(76, 76, 146, 0.2) !important;
+  box-shadow: 0 20px 45px rgba(38, 39, 73, 0.18) !important;
+  color: #232A31 !important;
+}
+
+.commands-command-menu .components-modal__content {
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+.commands-command-menu__container {
+  font-family: var(--font) !important;
+}
+
+/* Header & Search Input Box */
+.commands-command-menu__header {
+  padding: 12px 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  background: var(--card-tint-bg, #232A31) !important;
+  border-bottom: 1px solid var(--card-border-color, #2E353D) !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__header,
+html[data-wk-theme="light"] .commands-command-menu__header {
+  background: #F5F5FA !important;
+  border-bottom: 1px solid rgba(76, 76, 146, 0.15) !important;
+}
+
+.commands-command-menu__header-search-icon {
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--wk-color-yellow, #FADE65) !important;
+  fill: currentColor !important;
+  flex-shrink: 0 !important;
+  opacity: 0.9 !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__header-search-icon,
+html[data-wk-theme="light"] .commands-command-menu__header-search-icon {
+  color: var(--wk-color-indigo, #4C4C92) !important;
+}
+
+.commands-command-menu__container [cmdk-input] {
+  font-family: var(--font) !important;
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: var(--text-primary, #E6E7E8) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 4px 0 !important;
+  line-height: 24px !important;
+  box-shadow: none !important;
+  outline: none !important;
+  width: 100% !important;
+}
+
+.commands-command-menu__container [cmdk-input]::placeholder {
+  color: var(--text-muted, #9A9AB2) !important;
+  font-size: 14px !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-input],
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-input] {
+  color: #232A31 !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-input]::placeholder,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-input]::placeholder {
+  color: #6B6885 !important;
+}
+
+/* Command Suggestions List */
+.commands-command-menu__container [cmdk-root] > [cmdk-list] {
+  max-height: 340px !important;
+  background: var(--card-bg-solid, #1C222A) !important;
+  padding: 8px !important;
+  border-top: none !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--card-border-color) transparent;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-root] > [cmdk-list],
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-root] > [cmdk-list] {
+  background: #FFFFFF !important;
+  scrollbar-color: rgba(76, 76, 146, 0.2) transparent;
+}
+
+.commands-command-menu__container [cmdk-root] > [cmdk-list]:has([cmdk-group-items]:not(:empty)),
+.commands-command-menu__container [cmdk-root] > [cmdk-list]:has([cmdk-empty]) {
+  border-top: none !important;
+}
+
+.commands-command-menu__container [cmdk-root] > [cmdk-list] [cmdk-list-sizer] > [cmdk-group] > [cmdk-group-items]:not(:empty) {
+  padding: 0 !important;
+}
+
+/* Individual Result Items */
+.commands-command-menu__container [cmdk-item] {
+  font-family: var(--font) !important;
+  font-size: 13px !important;
+  border-radius: var(--btn-radius, 6px) !important;
+  color: var(--text-primary, #E6E7E8) !important;
+  cursor: pointer !important;
+  margin-bottom: 2px !important;
+  transition: background 0.12s ease, color 0.12s ease !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item],
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item] {
+  color: #232A31 !important;
+}
+
+.commands-command-menu__container [cmdk-item] > div {
+  min-height: 38px !important;
+  padding: 8px 12px !important;
+  gap: 10px !important;
+}
+
+/* Result Item Icons */
+.commands-command-menu__container [cmdk-item] svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: var(--text-muted, #9A9AB2) !important;
+  color: var(--text-muted, #9A9AB2) !important;
+  flex-shrink: 0 !important;
+  transition: fill 0.12s ease, color 0.12s ease !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item] svg,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item] svg {
+  fill: #6B6885 !important;
+  color: #6B6885 !important;
+}
+
+/* Highlighted / Matched Text in Items */
+.commands-command-menu__item mark {
+  color: var(--wk-color-yellow, #FADE65) !important;
+  background: transparent !important;
+  font-weight: 600 !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__item mark,
+html[data-wk-theme="light"] .commands-command-menu__item mark {
+  color: var(--wk-color-indigo, #4C4C92) !important;
+}
+
+/* Category Tag (e.g. 'View', 'Commands') */
+.commands-command-menu__item-category {
+  font-family: var(--font) !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.5px !important;
+  color: var(--text-muted, #9A9AB2) !important;
+  background: var(--card-tint-bg, #232A31) !important;
+  border: 1px solid var(--card-border-color, #2E353D) !important;
+  border-radius: var(--tag-radius, 4px) !important;
+  padding: 2px 6px !important;
+  line-height: 1.2 !important;
+  margin-left: auto !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__item-category,
+html[data-wk-theme="light"] .commands-command-menu__item-category {
+  color: #6B6885 !important;
+  background: #F0F0F8 !important;
+  border-color: rgba(76, 76, 146, 0.15) !important;
+}
+
+/* Hover / Selected State — Dark Mode (Brand Yellow Accent) */
+.commands-command-menu__container [cmdk-item][aria-selected="true"],
+.commands-command-menu__container [cmdk-item]:hover,
+.commands-command-menu__container [cmdk-item]:active {
+  background: var(--wk-color-yellow-tint, #2C2506) !important;
+  color: var(--wk-color-yellow, #FADE65) !important;
+}
+
+.commands-command-menu__container [cmdk-item][aria-selected="true"] svg,
+.commands-command-menu__container [cmdk-item]:hover svg,
+.commands-command-menu__container [cmdk-item]:active svg {
+  fill: var(--wk-color-yellow, #FADE65) !important;
+  color: var(--wk-color-yellow, #FADE65) !important;
+}
+
+.commands-command-menu__container [cmdk-item][aria-selected="true"] .commands-command-menu__item-category,
+.commands-command-menu__container [cmdk-item]:hover .commands-command-menu__item-category,
+.commands-command-menu__container [cmdk-item]:active .commands-command-menu__item-category {
+  background: var(--wk-color-yellow-chip, #3A3218) !important;
+  color: var(--wk-color-yellow, #FADE65) !important;
+  border-color: rgba(250, 222, 101, 0.3) !important;
+}
+
+/* Hover / Selected State — Light Mode (Brand Indigo Accent) */
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item][aria-selected="true"],
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:hover,
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:active,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item][aria-selected="true"],
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:hover,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:active {
+  background: var(--wk-color-indigo-chip, #EDEDF6) !important;
+  color: var(--wk-color-indigo, #4C4C92) !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item][aria-selected="true"] svg,
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:hover svg,
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:active svg,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item][aria-selected="true"] svg,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:hover svg,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:active svg {
+  fill: var(--wk-color-indigo, #4C4C92) !important;
+  color: var(--wk-color-indigo, #4C4C92) !important;
+}
+
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item][aria-selected="true"] .commands-command-menu__item-category,
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:hover .commands-command-menu__item-category,
+:root[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:active .commands-command-menu__item-category,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item][aria-selected="true"] .commands-command-menu__item-category,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:hover .commands-command-menu__item-category,
+html[data-wk-theme="light"] .commands-command-menu__container [cmdk-item]:active .commands-command-menu__item-category {
+  background: #E0E2F0 !important;
+  color: var(--wk-color-indigo, #4C4C92) !important;
+  border-color: rgba(76, 76, 146, 0.25) !important;
+}
+
+/* Empty State (No results) */
+.commands-command-menu__container [cmdk-empty] {
+  color: var(--text-muted, #9A9AB2) !important;
+  font-family: var(--font) !important;
+  font-size: 13px !important;
+  padding: 32px 16px !important;
+  text-align: center !important;
 }
 
 /* Theme toggle button in admin bar */
