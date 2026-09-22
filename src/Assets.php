@@ -28,11 +28,41 @@ class Assets
     }
 
     /**
+     * Determine if the current admin screen is loading the Gutenberg block editor.
+     *
+     * Used to completely step away from the Gutenberg editor so custom styles,
+     * scripts, and color schemes do not interfere with block editor live previews or UI.
+     */
+    public static function isBlockEditor(): bool
+    {
+        if (!function_exists('get_current_screen')) {
+            return false;
+        }
+
+        $screen = get_current_screen();
+        if (!$screen instanceof \WP_Screen) {
+            return false;
+        }
+
+        // FSE Site editor screen
+        if ($screen->base === 'site-editor') {
+            return true;
+        }
+
+        // Standard WordPress method since 5.0 (covers edit-form-blocks, widgets-form-blocks)
+        if (method_exists($screen, 'is_block_editor') && $screen->is_block_editor()) {
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
      * Print early script in <head> to set data-wk-theme immediately and prevent FOUC.
      */
     public function print_early_theme_script(): void
     {
-        if (!Settings::isEnabledForUser()) {
+        if (!Settings::isEnabledForUser() || self::isBlockEditor()) {
             return;
         }
 
@@ -65,11 +95,11 @@ class Assets
     /**
      * Enqueue styles + scripts on all admin pages.
      *
-     * Skipped entirely for users the redesign is disabled for.
+     * Skipped entirely for users the redesign is disabled for or when the Gutenberg block editor is active.
      */
     public function enqueue_admin_assets(string $hook): void
     {
-        if (!Settings::isEnabledForUser()) {
+        if (!Settings::isEnabledForUser() || self::isBlockEditor()) {
             return;
         }
 

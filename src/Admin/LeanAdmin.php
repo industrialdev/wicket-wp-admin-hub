@@ -240,10 +240,14 @@ class LeanAdmin
     }
 
     /**
-     * Force the default color scheme to be 'wicket' for all users.
+     * Force the default color scheme to be 'wicket' for all users, except on Gutenberg screens.
      */
     public function force_wicket_color_scheme(string $color_scheme): string
     {
+        if (\WicketAdminHub\Assets::isBlockEditor()) {
+            return $color_scheme === 'wicket' ? 'fresh' : $color_scheme;
+        }
+
         return 'wicket';
     }
 
