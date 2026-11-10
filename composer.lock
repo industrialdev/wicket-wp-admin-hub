@@ -4,59 +4,8 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a7d9f0b419f48636b55ee67ba511539d",
-    "packages": [
-        {
-            "name": "estebanforge/hyperfields",
-            "version": "1.5.1",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/EstebanForge/HyperFields.git",
-                "reference": "38c6ed35b84a2106f456c2df646bee8526527be8"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/EstebanForge/HyperFields/zipball/38c6ed35b84a2106f456c2df646bee8526527be8",
-                "reference": "38c6ed35b84a2106f456c2df646bee8526527be8",
-                "shasum": ""
-            },
-            "require": {
-                "php": ">=8.2"
-            },
-            "require-dev": {
-                "brain/monkey": "^2",
-                "friendsofphp/php-cs-fixer": "^3",
-                "mockery/mockery": "^1",
-                "pestphp/pest": "^4",
-                "phpunit/phpunit": "^12"
-            },
-            "type": "library",
-            "autoload": {
-                "files": [
-                    "bootstrap.php"
-                ],
-                "psr-4": {
-                    "HyperFields\\": "src/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Esteban Cuevas",
-                    "email": "esteban@actitud.xyz"
-                }
-            ],
-            "description": "HyperFields: A powerful custom field system for WordPress, providing metaboxes, options pages, and conditional logic.",
-            "support": {
-                "issues": "https://github.com/EstebanForge/HyperFields/issues",
-                "source": "https://github.com/EstebanForge/HyperFields/tree/1.5.1"
-            },
-            "time": "2026-08-03T19:02:28+00:00"
-        }
-    ],
+    "content-hash": "303a024a5ae732dd92a3faeb811f66bf",
+    "packages": [],
     "packages-dev": [
         {
             "name": "clue/ndjson-react",
@@ -2810,5 +2759,5 @@
         "php": ">=8.2"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
