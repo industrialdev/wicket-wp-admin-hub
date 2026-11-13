@@ -319,7 +319,7 @@
   --field-border: var(--wk-color-gray-light);
   --field-text: var(--wk-color-white-pure);
 
-  --table-head-bg: #1D2329;
+  --table-head-bg: var(--wk-color-indigo-dark);
   --table-head-text: var(--wk-color-gray-muted);
   --table-row-alt-bg: rgba(255, 255, 255, 0.02);
 
