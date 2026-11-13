@@ -4,6 +4,29 @@
    Source: assets/css/notices.css
    ============================================================ */
 
+/* Hide page-level notices from first paint until the drawer collects them,
+   preventing the flash of inline notices before DOMContentLoaded. Selector
+   list mirrors the collector in notice-drawer.js; :where() keeps specificity
+   low so the drawer-body rule below always overrides. */
+.wp-admin .notice:where(:not(.inline):not(.wicket-keep-notice)),
+.wp-admin .update-nag:where(:not(.wicket-keep-notice)),
+.wp-admin .updated:where(:not(.inline):not(.wicket-keep-notice)),
+.wp-admin div.error:where(:not(.inline):not(.wicket-keep-notice)),
+.wp-admin .error-message:where(:not(.inline):not(.wicket-keep-notice)),
+.wp-admin section.wpml-banner:where(:not(.wicket-keep-notice)) {
+  display: none;
+}
+
+/* Notices inside the drawer render normally. */
+.wp-admin .wicket-drawer-body .notice,
+.wp-admin .wicket-drawer-body .update-nag,
+.wp-admin .wicket-drawer-body .updated,
+.wp-admin .wicket-drawer-body div.error,
+.wp-admin .wicket-drawer-body .error-message,
+.wp-admin .wicket-drawer-body .wpml-banner {
+  display: block;
+}
+
 .wicket-notices-backdrop {
   position: fixed;
   inset: 0;

@@ -10,9 +10,11 @@
   window.WicketAdminHub.initNoticeDrawer = function() {
     const notices = document.querySelectorAll(
       '.notice:not(.inline):not(.wicket-keep-notice), ' +
-      '.update-nag:not(.inline):not(.wicket-keep-notice), ' +
+      '.update-nag:not(.wicket-keep-notice), ' +
       '.updated:not(.inline):not(.wicket-keep-notice), ' +
-      '.error-message:not(.inline):not(.wicket-keep-notice)'
+      'div.error:not(.inline):not(.wicket-keep-notice), ' +
+      '.error-message:not(.inline):not(.wicket-keep-notice), ' +
+      'section.wpml-banner:not(.wicket-keep-notice)'
     );
 
     // Create notices drawer and backdrop
@@ -66,13 +68,19 @@
 
     const drawerBody = drawer.querySelector('.wicket-drawer-body');
 
+    function moveNoticeIntoDrawer(notice) {
+      // Core's common.js ready handler re-inserts any div.notice after the
+      // first .wrap h1/h2, which pulls notices back out of this drawer; core
+      // skips .below-h2, a class with no CSS anywhere (WWID-2986).
+      notice.classList.add('below-h2');
+      notice.style.margin = '10px 0';
+      notice.style.display = 'block';
+      drawerBody.append(notice);
+    }
+
     if (notices.length > 0) {
       // Move notices into the drawer body
-      notices.forEach(function(notice) {
-        notice.style.margin = '10px 0';
-        notice.style.display = 'block';
-        drawerBody.append(notice);
-      });
+      notices.forEach(moveNoticeIntoDrawer);
     } else {
       const emptyMsg = document.createElement('div');
       emptyMsg.className = 'wicket-notices-empty';
@@ -80,6 +88,30 @@
       emptyMsg.textContent = 'No new notifications';
       drawerBody.append(emptyMsg);
     }
+
+    // notices.css hides page notices from first paint; notices injected later
+    // (AJAX) must move into the drawer too, or they stay hidden (WWID-2986).
+    const noticeObserver = new MutationObserver(function(mutationList) {
+      mutationList.forEach(function(mutation) {
+        [].forEach.call(mutation.addedNodes, function(node) {
+          if (
+            node.nodeType === Node.ELEMENT_NODE &&
+            node.matches(
+              '.notice:not(.inline):not(.wicket-keep-notice), ' +
+              '.update-nag:not(.wicket-keep-notice), ' +
+              '.updated:not(.inline):not(.wicket-keep-notice), ' +
+              'div.error:not(.inline):not(.wicket-keep-notice), ' +
+              '.error-message:not(.inline):not(.wicket-keep-notice), ' +
+              'section.wpml-banner:not(.wicket-keep-notice)'
+            ) &&
+            !node.closest('.wicket-notices-drawer')
+          ) {
+            moveNoticeIntoDrawer(node);
+          }
+        });
+      });
+    });
+    noticeObserver.observe(document.body, { childList: true, subtree: true });
 
     function openDrawer() {
       drawer.classList.add('is-open');

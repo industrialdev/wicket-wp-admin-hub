@@ -47,15 +47,20 @@
 
   document.addEventListener('DOMContentLoaded', function() {
     if (window.WicketAdminHub) {
-      if (typeof window.WicketAdminHub.initThemeSwitcher === 'function') {
-        window.WicketAdminHub.initThemeSwitcher();
-      }
-      if (typeof window.WicketAdminHub.initNoticeDrawer === 'function') {
-        window.WicketAdminHub.initNoticeDrawer();
-      }
-      if (typeof window.WicketAdminHub.initDashboard === 'function') {
-        window.WicketAdminHub.initDashboard();
-      }
+      // Drawer first: notices.css hides page notices until it collects them,
+      // and one failing module must not leave them hidden forever.
+      [window.WicketAdminHub.initNoticeDrawer, window.WicketAdminHub.initThemeSwitcher, window.WicketAdminHub.initDashboard]
+        .forEach(function(init) {
+          if (typeof init === 'function') {
+            try {
+              init();
+            } catch (err) {
+              if (window.console && console.error) {
+                console.error('Wicket Admin Hub module failed:', err);
+              }
+            }
+          }
+        });
     }
 
     if (/Macintosh|Mac OS X|Mac_PowerPC/i.test(navigator.userAgent)) {
