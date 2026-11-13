@@ -110,6 +110,21 @@ table.widefat thead th .sorting-indicator {
   margin-left: 4px !important;
 }
 
+/* Core paints the arrow glyphs on the ::before directly (#A7AAAD idle,
+   near-black active, tuned for its white admin header), so the span-level
+   token above never reaches them. */
+.wp-list-table thead th .sorting-indicator:before,
+table.widefat thead th .sorting-indicator:before {
+  color: var(--th-sort-idle) !important;
+}
+
+.wp-list-table thead th.sorted.asc .sorting-indicator.asc:before,
+table.widefat thead th.sorted.asc .sorting-indicator.asc:before,
+.wp-list-table thead th.sorted.desc .sorting-indicator.desc:before,
+table.widefat thead th.sorted.desc .sorting-indicator.desc:before {
+  color: var(--th-sort-active) !important;
+}
+
 /* ------------------------------------------------------------
    3. CHECKBOX COLUMN
    ------------------------------------------------------------ */
