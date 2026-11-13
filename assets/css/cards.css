@@ -126,39 +126,101 @@
   color: var(--text-primary) !important;
 }
 
-/* The order-items and PDF-invoice panels keep their own light
-   surfaces in both themes; block the hub canvas ink so their
-   designed dark-on-light text stays readable. */
-.wp-admin :is(#woocommerce-order-items, #wpo_wcpdf-box, #wpo_wcpdf-data-input-box) :is(h1, h2, h3, h4, h5, h6, p, label, div, span, strong, td, th) {
-  color: #232A31;
-}
-.wp-admin :is(#woocommerce-order-items, #wpo_wcpdf-box, #wpo_wcpdf-data-input-box) a,
-.wp-admin :is(#woocommerce-order-items, #wpo_wcpdf-box, #wpo_wcpdf-data-input-box) .button {
-  color: #2271b1 !important;
+/* -----------------------------------------------------------
+   WOO ORDER EDIT — SUB-SURFACES (WWID-2986)
+   ----------------------------------------------------------- */
+/* Woo paints the order sub-panels white for the light admin. The dark
+   theme repaints them as raised layers of the card; tokens flip in
+   light mode so the same rules serve both. */
+.wp-admin #woocommerce-order-notes .note {
+  background: var(--surface-raised-bg) !important;
+  border: 1px solid var(--surface-raised-border) !important;
+  border-radius: 8px;
 }
 
-/* Woo order notes are light cards inside the dark notes panel; keep
-   their designed ink instead of the panel's light color. */
-.wp-admin #woocommerce-order-notes .note_header,
-.wp-admin #woocommerce-order-notes .note_header *,
+.wp-admin #woocommerce-order-notes .note_header {
+  background: var(--notice-info-bg) !important;
+  border: 1px solid var(--surface-raised-border) !important;
+  border-radius: 5px;
+  color: var(--text-secondary) !important;
+}
+
+.wp-admin #woocommerce-order-notes .note_header * {
+  color: var(--text-secondary) !important;
+}
+
 .wp-admin #woocommerce-order-notes .note_content,
 .wp-admin #woocommerce-order-notes .note_content * {
-  color: #232A31;
+  background: transparent;
+  color: var(--text-primary) !important;
 }
 
-/* wppcp boxes are dark cards with scattered light sub-panels; ink
-   only those, not the box. */
-.wp-admin #wppcp-attachments-panel-upload :is(div, span, p, label) {
-  color: #232A31;
-}
-.wp-admin .wppcp-post-meta-info-button,
-.wp-admin .wppcp-post-meta-info-button * {
-  color: #2271b1 !important;
+.wp-admin #woocommerce-order-items :is(table.woocommerce_order_items, .wc-order-data-row),
+.wp-admin #wpo_wcpdf-data-input-box .wcpdf-data-fields,
+.wp-admin #wppcp-attachments-panel-upload,
+.wp-admin #subscription_renewal_orders table,
+.wp-admin .wicket-finance-line-item-meta {
+  background: var(--surface-raised-bg) !important;
 }
 
-/* Subscription-renewal orders table stays light inside the dark card. */
+.wp-admin .wicket-finance-line-item-meta {
+  border: 1px solid var(--surface-raised-border) !important;
+  color: var(--text-primary);
+}
+
+.wp-admin #wpo_wcpdf-data-input-box .inside,
+.wp-admin #woocommerce-order-items .inside {
+  background: transparent !important;
+}
+
+.wp-admin table.woocommerce_order_items :is(th, td),
 .wp-admin #subscription_renewal_orders :is(td, th) {
-  color: #232A31;
+  background: transparent !important;
+  color: var(--text-primary) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.wp-admin #wpo_wcpdf-data-input-box :is(h1, h2, h3, h4, h5, h6, p, label, div, span, strong, td, th),
+.wp-admin #woocommerce-order-items :is(h1, h2, h3, h4, h5, h6, p, label, div, span, strong),
+.wp-admin #subscription_renewal_orders :is(p, label, div, span, strong),
+.wp-admin .wicket-finance-line-item-meta :is(h1, h2, h3, h4, h5, h6, p, label, div, span, strong) {
+  color: var(--text-primary);
+}
+
+.wp-admin .wppcp-post-meta-info-button {
+  background: var(--surface-raised-bg) !important;
+  border: 1px solid var(--surface-raised-border) !important;
+  color: var(--text-primary) !important;
+}
+
+.wp-admin .wppcp-post-meta-info-button * {
+  color: var(--text-primary) !important;
+}
+
+/* The wcpdf document-locked notice is a cream strip on the white panel;
+   on the themed panel it becomes the hub's amber tint. */
+.wp-admin #wpo_wcpdf-data-input-box .notice {
+  background: var(--notice-info-bg) !important;
+  border-left-color: var(--yellow) !important;
+  color: var(--text-primary) !important;
+}
+
+.wp-admin #wpo_wcpdf-data-input-box .notice * {
+  color: var(--text-primary) !important;
+}
+
+.wp-admin #wpo_wcpdf-data-input-box .notice a {
+  color: var(--yellow) !important;
+}
+
+/* base.css zeroes <p> margins, so stacked field/button pairs inside
+   cards lose their seam; give the button's row its spacing back. */
+.wp-admin .postbox .inside p:has(> :is(button, a.button, input[type="submit"], .button)) {
+  margin-top: 12px !important;
+}
+
+.wp-admin .postbox .inside :has(> :is(button, a.button)):has(> :is(input, select, textarea)) > :is(button, a.button) {
+  margin-top: 12px !important;
 }
 
 /* Core/Woo destructive reds (#aa0000, #b32d2e) sit at ~2:1 on the

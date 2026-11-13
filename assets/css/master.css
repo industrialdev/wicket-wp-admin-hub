@@ -319,6 +319,10 @@
   --field-border: var(--wk-color-gray-light);
   --field-text: var(--wk-color-white-pure);
 
+  --surface-raised-bg: var(--wk-color-charcoal-light);
+  --surface-raised-border: var(--wk-color-charcoal-lighter);
+  --notice-info-bg: var(--wk-color-yellow-tint);
+
   --table-head-bg: var(--wk-color-indigo-dark);
   --table-head-text: var(--wk-color-gray-muted);
   --table-row-alt-bg: rgba(255, 255, 255, 0.02);
@@ -438,6 +442,10 @@ html[data-wk-theme="light"] {
   --field-bg: var(--wk-color-white-pure);
   --field-border: #8A8A8A;
   --field-text: #232A31;
+
+  --surface-raised-bg: #F6F8FA;
+  --surface-raised-border: #E3E7EC;
+  --notice-info-bg: #FBF3DF;
 
   --table-head-bg: var(--wk-color-indigo);
   --table-head-text: var(--wk-color-white-pure);

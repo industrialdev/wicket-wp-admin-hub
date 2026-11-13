@@ -65,3 +65,62 @@ input[type="checkbox"] {
   margin-right: 8px !important;
   vertical-align: -3px !important;
 }
+
+/* Select2 widgets render Woo's enhanced selects (order status, customer
+   search); the native select underneath is visually hidden. Mirror the
+   select styling above; the arrow is a CSS-triangle border, so only
+   border-color changes are safe there. */
+body.wp-admin .select2-container--default .select2-selection--single,
+body.wp-admin .select2-container--default .select2-selection--multiple,
+body.wp-admin .wppcp_select2-selection--single,
+body.wp-admin .wppcp_select2-selection--multiple {
+  background-color: var(--field-bg) !important;
+  border: 1px solid var(--field-border) !important;
+  border-radius: var(--input-radius, 6px) !important;
+}
+
+body.wp-admin :is(.select2-selection__rendered, .wppcp_select2-selection__rendered) {
+  color: var(--field-text) !important;
+}
+
+body.wp-admin :is(.select2-selection__placeholder, .wppcp_select2-selection__placeholder) {
+  color: var(--text-muted) !important;
+}
+
+body.wp-admin :is(.select2-selection__arrow, .wppcp_select2-selection__arrow) b {
+  border-top-color: var(--text-muted) !important;
+  border-bottom-color: transparent !important;
+}
+
+body.wp-admin :is(.select2-selection--multiple, .wppcp_select2-selection--multiple) :is(.select2-selection__choice, .wppcp_select2-selection__choice) {
+  background-color: var(--surface-raised-bg) !important;
+  border: 1px solid var(--surface-raised-border) !important;
+  color: var(--field-text) !important;
+}
+
+body.wp-admin .select2-container--default.select2-container--focus .select2-selection--single,
+body.wp-admin .select2-container--default.select2-container--focus .select2-selection--multiple {
+  border-color: var(--link) !important;
+  outline: 2px solid var(--purple-35) !important;
+}
+
+body.wp-admin .select2-dropdown {
+  background-color: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: var(--input-radius, 6px) !important;
+}
+
+body.wp-admin .select2-search--dropdown .select2-search__field {
+  background-color: var(--field-bg) !important;
+  border-color: var(--field-border) !important;
+  color: var(--field-text) !important;
+}
+
+body.wp-admin .select2-results__option[aria-selected] {
+  color: var(--text-secondary) !important;
+}
+
+body.wp-admin .select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: var(--wk-color-indigo) !important;
+  color: var(--wk-color-white-pure) !important;
+}
