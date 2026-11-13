@@ -112,6 +112,87 @@
   color: var(--text-primary) !important;
 }
 
+/* ---------------------------------------------------------
+   WOO ORDER EDIT — TEXT CONTRAST (WWID-2986)
+   --------------------------------------------------------- */
+/* Woo core inks .panel #555 and #order_data p/h3/labels in
+   near-black for the white admin; on the dark card they sit at
+   ~1:1 contrast and vanish. */
+.wp-admin .postbox .panel,
+.wp-admin #order_data p,
+.wp-admin #order_data h3,
+.wp-admin #order_data label,
+.wp-admin #order_data strong {
+  color: var(--text-primary) !important;
+}
+
+/* The order-items and PDF-invoice panels keep their own light
+   surfaces in both themes; block the hub canvas ink so their
+   designed dark-on-light text stays readable. */
+.wp-admin :is(#woocommerce-order-items, #wpo_wcpdf-box, #wpo_wcpdf-data-input-box) :is(h1, h2, h3, h4, h5, h6, p, label, div, span, strong, td, th) {
+  color: #232A31;
+}
+.wp-admin :is(#woocommerce-order-items, #wpo_wcpdf-box, #wpo_wcpdf-data-input-box) a,
+.wp-admin :is(#woocommerce-order-items, #wpo_wcpdf-box, #wpo_wcpdf-data-input-box) .button {
+  color: #2271b1 !important;
+}
+
+/* Woo order notes are light cards inside the dark notes panel; keep
+   their designed ink instead of the panel's light color. */
+.wp-admin #woocommerce-order-notes .note_header,
+.wp-admin #woocommerce-order-notes .note_header *,
+.wp-admin #woocommerce-order-notes .note_content,
+.wp-admin #woocommerce-order-notes .note_content * {
+  color: #232A31;
+}
+
+/* wppcp boxes are dark cards with scattered light sub-panels; ink
+   only those, not the box. */
+.wp-admin #wppcp-attachments-panel-upload :is(div, span, p, label) {
+  color: #232A31;
+}
+.wp-admin .wppcp-post-meta-info-button,
+.wp-admin .wppcp-post-meta-info-button * {
+  color: #2271b1 !important;
+}
+
+/* Subscription-renewal orders table stays light inside the dark card. */
+.wp-admin #subscription_renewal_orders :is(td, th) {
+  color: #232A31;
+}
+
+/* Core/Woo destructive reds (#aa0000, #b32d2e) sit at ~2:1 on the
+   dark card; the hub red passes. */
+.wp-admin #woocommerce-order-actions a.submitdelete,
+.wp-admin #woocommerce-order-notes a.delete_note {
+  color: var(--wk-color-red) !important;
+}
+
+/* Membership debug dumps (wicket-wp-memberships, WICKET_SHOW_ORDER_DEBUG_DATA):
+   collapsed by default via native <details> so they stop flooding the order screen. */
+.wp-admin details.wicket-order-debug-dump {
+  margin: 6px 0;
+}
+.wp-admin details.wicket-order-debug-dump summary {
+  cursor: pointer;
+  color: var(--text-secondary);
+  user-select: none;
+}
+.wp-admin details.wicket-order-debug-dump[open] summary {
+  margin-bottom: 6px;
+}
+.wp-admin details.wicket-order-debug-dump pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--content-bg);
+  border: 1px solid var(--card-border-color);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  overflow: auto;
+  max-height: 320px;
+}
+
 /* ------------------------------------------------------------
    WOO PAGE HEADER WRAPPER
    ------------------------------------------------------------ */
