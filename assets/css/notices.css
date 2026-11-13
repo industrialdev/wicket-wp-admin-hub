@@ -13,8 +13,16 @@
 .wp-admin .updated:where(:not(.inline):not(.wicket-keep-notice)),
 .wp-admin div.error:where(:not(.inline):not(.wicket-keep-notice)),
 .wp-admin .error-message:where(:not(.inline):not(.wicket-keep-notice)),
-.wp-admin section.wpml-banner:where(:not(.wicket-keep-notice)) {
+.wp-admin section.wpml-banner:where(:not(.wicket-keep-notice)),
+.wp-admin .woocommerce-store-alerts:where(:not(.wicket-keep-notice)) {
   display: none;
+}
+
+/* Woo store alerts are wc-admin React cards; the drawer holds a clone, so the
+   originals in the primary layout region stay hidden. !important because the
+   emotion <style> tags load after this sheet (WWID-2986). */
+.wp-admin #woocommerce-layout__primary > .woocommerce-store-alerts {
+  display: none !important;
 }
 
 /* Notices inside the drawer render normally. */
@@ -23,7 +31,8 @@
 .wp-admin .wicket-drawer-body .updated,
 .wp-admin .wicket-drawer-body div.error,
 .wp-admin .wicket-drawer-body .error-message,
-.wp-admin .wicket-drawer-body .wpml-banner {
+.wp-admin .wicket-drawer-body .wpml-banner,
+.wp-admin .wicket-drawer-body .woocommerce-store-alerts {
   display: block;
 }
 .wicket-notices-backdrop {
@@ -103,7 +112,8 @@
 .wicket-drawer-body .updated,
 .wicket-drawer-body div.error,
 .wicket-drawer-body .error-message,
-.wicket-drawer-body .wpml-banner {
+.wicket-drawer-body .wpml-banner,
+.wicket-drawer-body .woocommerce-store-alerts {
   background: var(--card-bg-solid) !important;
   border: 1px solid var(--card-border-color) !important;
   border-left-width: 4px !important;
@@ -120,12 +130,14 @@
 .wicket-drawer-body div.error a.button,
 .wicket-drawer-body .error-message a.button,
 .wicket-drawer-body .wpml-banner a.button,
+.wicket-drawer-body .woocommerce-store-alerts a.button,
 .wicket-drawer-body .notice button,
 .wicket-drawer-body .update-nag button,
 .wicket-drawer-body .updated button,
 .wicket-drawer-body div.error button,
 .wicket-drawer-body .error-message button,
-.wicket-drawer-body .wpml-banner button {
+.wicket-drawer-body .wpml-banner button,
+.wicket-drawer-body .woocommerce-store-alerts button {
   max-width: 100%;
   overflow-wrap: anywhere;
   white-space: normal;
