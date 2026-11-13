@@ -173,6 +173,13 @@
   background: transparent !important;
 }
 
+/* wcpdf paints its panels and internal document borders light gray for
+   the white admin; retint them to the themed surface border. The notice
+   keeps its amber accent, so it is excluded here. */
+.wp-admin #wpo_wcpdf-data-input-box :is(div, table, td, th, p):not(.notice) {
+  border-color: var(--surface-raised-border) !important;
+}
+
 .wp-admin table.woocommerce_order_items :is(th, td),
 .wp-admin #subscription_renewal_orders :is(td, th) {
   background: transparent !important;
@@ -195,6 +202,16 @@
 
 .wp-admin .wppcp-post-meta-info-button * {
   color: var(--text-primary) !important;
+}
+
+.wp-admin #wppcp-attachments-panel-upload {
+  border: 1px solid var(--surface-raised-border) !important;
+}
+
+/* The chip-group frame draws a light border around the Help/Documentation
+   pair; the chips carry their own themed border, so drop the frame. */
+.wp-admin .wppcp-post-meta-info-buttons {
+  border-color: transparent !important;
 }
 
 /* The wcpdf document-locked notice is a cream strip on the white panel;
