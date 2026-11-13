@@ -43,7 +43,9 @@ table.widefat tbody tr:last-child td:last-child {
 }
 
 .wp-list-table tbody tr:last-child td,
-table.widefat tbody tr:last-child td {
+table.widefat tbody tr:last-child td,
+.wp-list-table tbody tr:last-child th,
+table.widefat tbody tr:last-child th {
   border-bottom: none !important;
 }
 
@@ -161,6 +163,19 @@ table.widefat tbody td {
   font-size: 13px !important;
   vertical-align: middle !important;
   line-height: 1.45 !important;
+}
+
+/* Posts/Pages list tables render the title and checkbox cells as tbody th, which core keeps
+   vertical-align: top and borderless (core only borders thead). Center the title and carry
+   the td row separator onto th so the divider stays unbroken (WWID-2986). */
+.wp-list-table tbody th,
+table.widefat tbody th {
+  vertical-align: middle !important;
+  padding: 12px 14px !important;
+  border-bottom: 1px solid var(--card-border-color) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
 }
 
 /* Row title (crisp white in dark mode, charcoal in light mode) */
@@ -295,6 +310,24 @@ table.widefat tbody td {
   color: var(--faint) !important;
 }
 
+/* Core hides row-actions off-canvas (position: relative; left: -9999em) but keeps them in
+   flow, so the reserved line pushes the row title above the vertical center shared with the
+   checkbox. Lift them out of flow while hidden and restore core's static placement on the
+   same triggers core uses (WWID-2986). */
+.wp-list-table .row-actions {
+  visibility: hidden !important;
+  position: absolute !important;
+}
+
+.no-js .wp-list-table .row-actions,
+.wp-list-table tr:hover .row-actions,
+.mobile .wp-list-table .row-actions,
+.wp-list-table .row-actions.visible,
+.comment-item:hover .wp-list-table .row-actions {
+  visibility: visible !important;
+  position: static !important;
+}
+
 /* ------------------------------------------------------------
    5. SUBSUBSUB VIEWS (All, Published, Drafts)
    ------------------------------------------------------------ */
@@ -405,6 +438,9 @@ table.widefat tbody td {
 /* ------------------------------------------------------------
    7. TABLENAV BAR & FILTER ACTIONS
    ------------------------------------------------------------ */
+/* Core renders two .alignleft.actions groups plus .tablenav-pages and a <br class="clear">
+   as direct children. space-between spreads the date filter across the middle of the
+   bar, so left-align the groups and pin pagination right with margin-left: auto (WWID-2986). */
 .tablenav {
   clear: both !important;
   height: auto !important;
@@ -413,9 +449,13 @@ table.widefat tbody td {
   padding: 0 !important;
   display: flex !important;
   align-items: center !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
   flex-wrap: wrap !important;
   gap: 8px !important;
+}
+
+.tablenav br.clear {
+  display: none !important;
 }
 
 .tablenav.top {
@@ -494,7 +534,7 @@ table.widefat tbody td {
   display: inline-flex !important;
   align-items: center !important;
   gap: 6px !important;
-  margin: 0 !important;
+  margin: 0 0 0 auto !important;
   padding: 0 !important;
   float: none !important;
   height: 37px !important;
