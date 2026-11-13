@@ -19,11 +19,34 @@ select {
   border: 1px solid var(--field-border) !important;
   border-radius: var(--input-radius, 6px) !important;
   color: var(--field-text) !important;
-  background: var(--field-bg) !important;
+  /* background-color, not the shorthand: core paints the select caret as a
+     background-image and the shorthand would erase it (WWID-2990). */
+  background-color: var(--field-bg) !important;
 }
 
 textarea {
   resize: vertical;
+}
+
+/* Core's caret SVG (dashicons arrow-down-alt2), refilled to stay visible on the
+   themed field backgrounds. Overridden per mode below. */
+select {
+  padding-right: 30px !important;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23B6B9BC%22%2F%3E%3C%2Fsvg%3E") !important;
+  background-position: right 9px center !important;
+  background-repeat: no-repeat !important;
+  background-size: 14px 14px !important;
+}
+
+/* Core strips the caret on multi-selects too. */
+select[multiple] {
+  padding-right: 10px !important;
+  background-image: none !important;
+}
+
+:root[data-wk-theme="light"] select,
+html[data-wk-theme="light"] select {
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20width%3D%2220%22%20height%3D%2220%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M5%206l5%205%205-5%202%201-7%207-7-7%202-1z%22%20fill%3D%22%23232A31%22%2F%3E%3C%2Fsvg%3E") !important;
 }
 
 input:focus,

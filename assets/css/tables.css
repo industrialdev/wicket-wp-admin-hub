@@ -499,10 +499,10 @@ table.widefat tbody th {
 .tablenav .actions select {
   height: 37px !important;
   min-height: 37px !important;
-  padding: 8px 12px !important;
+  padding: 8px 30px 8px 12px !important;
   border: 1px solid var(--field-border) !important;
   border-radius: 5px !important;
-  background: var(--field-bg) !important;
+  background-color: var(--field-bg) !important;
   color: var(--field-text) !important;
   font-size: 13px !important;
   line-height: 1.4 !important;
