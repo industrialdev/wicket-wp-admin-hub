@@ -11,6 +11,12 @@
   --wp-adminbar-border: rgba(76, 76, 146, 0.35);
   --wp-adminbar-hover: rgba(76, 76, 146, 0.4);
   --wp-adminbar-chip-bg: rgba(76, 76, 146, 0.2);
+  --wp-adminbar-status-live-bg: rgba(74, 180, 96, 0.18);
+  --wp-adminbar-status-live-hover: rgba(74, 180, 96, 0.32);
+  --wp-adminbar-status-live-text: #86DB99;
+  --wp-adminbar-status-soon-bg: rgba(232, 183, 84, 0.16);
+  --wp-adminbar-status-soon-hover: rgba(232, 183, 84, 0.3);
+  --wp-adminbar-status-soon-text: #E8B754;
   --adminbar-badge-bg: #D63638;
   --white: #FFFFFF;
   --purple: rgba(76, 76, 146, 0.4);
@@ -37,6 +43,12 @@ html[data-wk-theme="light"] #wpadminbar {
   --wp-adminbar-border: rgba(76, 76, 146, 0.45);
   --wp-adminbar-hover: rgba(76, 76, 146, 0.5);
   --wp-adminbar-chip-bg: rgba(76, 76, 146, 0.25);
+  --wp-adminbar-status-live-bg: rgba(74, 180, 96, 0.24);
+  --wp-adminbar-status-live-hover: rgba(74, 180, 96, 0.38);
+  --wp-adminbar-status-live-text: #8FE39E;
+  --wp-adminbar-status-soon-bg: rgba(232, 183, 84, 0.2);
+  --wp-adminbar-status-soon-hover: rgba(232, 183, 84, 0.34);
+  --wp-adminbar-status-soon-text: #EDBE62;
   --adminbar-badge-bg: #D63638;
   --white: #FFFFFF;
   --purple: rgba(76, 76, 146, 0.45);
@@ -606,4 +618,51 @@ html[data-wk-theme="light"] #wpadminbar .wicket-theme-icon-moon {
   margin: 0 0 0 4px !important;
   object-fit: cover !important;
   float: none !important;
+}
+
+/* WooCommerce site-visibility status badge: Woo prints its own pastel style
+   for the stock light admin bar; the extra li#id here outranks it in both
+   hub theme modes. */
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge a.ab-item {
+  background: var(--wp-adminbar-chip-bg) !important;
+  color: var(--wp-adminbar-text-dim) !important;
+  border-radius: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 18px !important;
+  padding: 0 8px !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+}
+
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge a.ab-item:hover,
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge a.ab-item:focus {
+  background: var(--wp-adminbar-hover) !important;
+  color: var(--wp-adminbar-text) !important;
+}
+
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-live a.ab-item {
+  background: var(--wp-adminbar-status-live-bg) !important;
+  color: var(--wp-adminbar-status-live-text) !important;
+}
+
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-live a.ab-item:hover,
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-live a.ab-item:focus {
+  background: var(--wp-adminbar-status-live-hover) !important;
+  color: var(--wp-adminbar-status-live-text) !important;
+}
+
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-coming-soon a.ab-item,
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-store-coming-soon a.ab-item {
+  background: var(--wp-adminbar-status-soon-bg) !important;
+  color: var(--wp-adminbar-status-soon-text) !important;
+}
+
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-coming-soon a.ab-item:hover,
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-coming-soon a.ab-item:focus,
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-store-coming-soon a.ab-item:hover,
+#wpadminbar .quicklinks li#wp-admin-bar-woocommerce-site-visibility-badge.woocommerce-site-status-badge-store-coming-soon a.ab-item:focus {
+  background: var(--wp-adminbar-status-soon-hover) !important;
+  color: var(--wp-adminbar-status-soon-text) !important;
 }
