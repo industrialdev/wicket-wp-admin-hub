@@ -26,7 +26,6 @@
 .wp-admin .wicket-drawer-body .wpml-banner {
   display: block;
 }
-
 .wicket-notices-backdrop {
   position: fixed;
   inset: 0;
@@ -100,11 +99,34 @@
 }
 
 .wicket-drawer-body .notice,
-.wicket-drawer-body .update-nag {
+.wicket-drawer-body .update-nag,
+.wicket-drawer-body .updated,
+.wicket-drawer-body div.error,
+.wicket-drawer-body .error-message,
+.wicket-drawer-body .wpml-banner {
   background: var(--card-bg-solid) !important;
   border: 1px solid var(--card-border-color) !important;
   border-left-width: 4px !important;
   color: var(--white) !important;
   border-radius: var(--card-radius, 8px) !important;
   box-shadow: var(--shadow-card) !important;
+}
+
+/* Plugin notices carry inline-styled action buttons sized for the page,
+   not a 360px drawer; keep them inside the card. */
+.wicket-drawer-body .notice a.button,
+.wicket-drawer-body .update-nag a.button,
+.wicket-drawer-body .updated a.button,
+.wicket-drawer-body div.error a.button,
+.wicket-drawer-body .error-message a.button,
+.wicket-drawer-body .wpml-banner a.button,
+.wicket-drawer-body .notice button,
+.wicket-drawer-body .update-nag button,
+.wicket-drawer-body .updated button,
+.wicket-drawer-body div.error button,
+.wicket-drawer-body .error-message button,
+.wicket-drawer-body .wpml-banner button {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
