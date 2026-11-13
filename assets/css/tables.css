@@ -22,7 +22,9 @@ table.widefat {
 
 /* Round top corners on header cells */
 .wp-list-table thead tr:first-child th:first-child,
-table.widefat thead tr:first-child th:first-child {
+table.widefat thead tr:first-child th:first-child,
+.wp-list-table thead tr:first-child td:first-child,
+table.widefat thead tr:first-child td:first-child {
   border-top-left-radius: 11px !important;
 }
 
@@ -58,8 +60,11 @@ table.widefat tfoot {
 /* ------------------------------------------------------------
    2. TABLE HEADER (THEAD)
    ------------------------------------------------------------ */
+/* Posts list tables render the checkbox header as a td, not a th (WWID-2986). */
 .wp-list-table thead th,
-table.widefat thead th {
+table.widefat thead th,
+.wp-list-table thead td,
+table.widefat thead td {
   background: var(--table-head-bg) !important;
   color: var(--table-head-text) !important;
   font-size: 12px !important;
