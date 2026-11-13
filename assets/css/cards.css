@@ -111,3 +111,13 @@
   padding: 12px !important;
   color: var(--text-primary) !important;
 }
+
+/* ------------------------------------------------------------
+   WOO PAGE HEADER WRAPPER
+   ------------------------------------------------------------ */
+/* Woo's activity-panel header (bell, screen options, help) is unused
+   inside order edit pages; only embed pages carry it, so the Woo page
+   titles on marketing/analytics screens stay intact (WWID-2987). */
+body.woocommerce-embed-page .woocommerce-layout__header-wrapper {
+  display: none !important;
+}
