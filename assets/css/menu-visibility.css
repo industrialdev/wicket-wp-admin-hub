@@ -310,6 +310,9 @@ body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-cu
 body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu .wp-submenu-head,
 body.folded #adminmenu li.wp-has-submenu > .wp-submenu .wp-submenu-head {
   display: block !important;
+  /* Core paints a .wp-has-current-submenu head band blue; the flyout panel
+     already carries the surface, so the head stays transparent (WWID-2992). */
+  background: transparent !important;
   padding: 8px 12px 10px !important;
   margin: 0 !important;
   font-size: 12px !important;
