@@ -267,11 +267,14 @@ body.folded #adminmenu .wp-submenu {
 
 /* --- Hover flyout (unfolded + folded): panel opens to the right of the
    sidebar for any parent that is not currently open. The active/open
-   parent keeps its inline pills. --- */
+   parent keeps its inline pills. Focus-revealed submenus get the same
+   panel; core paints theirs #2C3338 (WWID-2988). --- */
 body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu):hover > .wp-submenu,
 body:not(.folded) #adminmenu li.wp-has-submenu.opensub:not(.wp-menu-open):not(.wp-has-current-submenu) > .wp-submenu,
+body:not(.folded) #adminmenu li.wp-has-submenu:not(.wp-menu-open):not(.wp-has-current-submenu) > a.menu-top:focus + .wp-submenu,
 body.folded #adminmenu li.wp-has-submenu:hover > .wp-submenu,
-body.folded #adminmenu li.wp-has-submenu.opensub > .wp-submenu {
+body.folded #adminmenu li.wp-has-submenu.opensub > .wp-submenu,
+body.folded #adminmenu li.wp-has-submenu > a.menu-top:focus + .wp-submenu {
   position: absolute !important;
   top: 0 !important;
   left: calc(100% + 8px) !important;

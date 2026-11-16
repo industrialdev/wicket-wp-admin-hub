@@ -64,17 +64,24 @@ body.folded #adminmenu {
   padding: 0 !important;
 }
 
+/* :focus/:active: core paints first-level links #1D2327 on focus (WWID-2988) */
 #adminmenu li.menu-top:hover,
-#adminmenu li.opensub > a.menu-top {
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus,
+#adminmenu li > a.menu-top:active {
   background: var(--sidebar-hover-bg) !important;
 }
 
 #adminmenu li.menu-top:hover a,
-#adminmenu li.opensub > a.menu-top {
+#adminmenu li.opensub > a.menu-top,
+#adminmenu li > a.menu-top:focus,
+#adminmenu li > a.menu-top:active {
   color: var(--sidebar-hover-text) !important;
 }
 
-#adminmenu li.menu-top:hover .wp-menu-image::before {
+#adminmenu li.menu-top:hover .wp-menu-image::before,
+#adminmenu li.menu-top:focus .wp-menu-image::before,
+#adminmenu li.menu-top:active .wp-menu-image::before {
   color: var(--sidebar-hover-text) !important;
 }
 
