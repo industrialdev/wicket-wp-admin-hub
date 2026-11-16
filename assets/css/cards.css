@@ -247,6 +247,37 @@
   color: var(--wk-color-red) !important;
 }
 
+/* -----------------------------------------------------------
+   WOO BACKBONE MODAL (WWID-2991)
+   ----------------------------------------------------------- */
+/* Woo paints the Add products modal shell white for the light admin;
+   its #E6E7E8 title and #777 close icon vanish on the dark card.
+   Serves every wc-backbone-modal on Woo admin screens. */
+.wp-admin .wc-backbone-modal-content {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: var(--modal-radius, 12px) !important;
+}
+
+.wp-admin .wc-backbone-modal .wc-backbone-modal-header {
+  background: transparent !important;
+  border-bottom: 1px solid var(--card-border-color) !important;
+}
+
+.wp-admin .wc-backbone-modal-header h1 {
+  color: var(--text-primary) !important;
+}
+
+.wp-admin .wc-backbone-modal .modal-close {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--text-secondary) !important;
+}
+
+.wp-admin .wc-backbone-modal footer {
+  border-top-color: var(--card-border-color) !important;
+}
+
 /* Membership debug dumps (wicket-wp-memberships, WICKET_SHOW_ORDER_DEBUG_DATA):
    collapsed by default via native <details> so they stop flooding the order screen. */
 .wp-admin details.wicket-order-debug-dump {

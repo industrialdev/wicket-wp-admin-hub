@@ -32,3 +32,12 @@ body.folded #wpfooter {
   font-size: 12px !important;
 }
 
+/* Woo's activity-panel footer is an empty fixed strip painted white for
+   the light admin; its light borders read as stray divider lines across
+   the dark page (WWID-2991). */
+.woocommerce-layout__footer {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
