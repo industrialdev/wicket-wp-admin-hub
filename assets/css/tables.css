@@ -167,6 +167,13 @@ table.widefat tbody tr:nth-child(even) {
   background: transparent !important;
 }
 
+/* Light mode keeps WP's zebra per the approved table mockup; the flatten
+   above serves the dark card look only (WWID-2989). */
+:root[data-wk-theme="light"] .wp-list-table.striped > tbody > tr:nth-child(odd),
+:root[data-wk-theme="light"] table.widefat.striped > tbody > tr:nth-child(odd) {
+  background: var(--table-stripe-bg) !important;
+}
+
 .wp-list-table tbody tr:hover,
 table.widefat tbody tr:hover {
   background: var(--card-tint-bg) !important;

@@ -421,6 +421,7 @@ html[data-wk-theme="light"] {
   --card-bg-solid: var(--wk-color-white-pure);
   --card-border-color: rgba(35, 42, 49, 0.16);
   --card-tint-bg: #FBFBFD;
+  --table-stripe-bg: #F6F7F7;
   --card-icon-chip-bg: var(--wk-color-indigo-chip);
   --card-hover-border: var(--wk-color-indigo);
 
