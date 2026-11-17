@@ -111,6 +111,10 @@ body.wp-admin .select2-dropdown {
 }
 
 body.wp-admin .select2-search--dropdown .select2-search__field {
+  /* Woo admin.css clamps this field to min-width 150px; on narrow selects
+     the clamp overflows the themed dropdown panel (WWID-2990). */
+  width: 100% !important;
+  min-width: 0 !important;
   background-color: var(--field-bg) !important;
   border-color: var(--field-border) !important;
   color: var(--field-text) !important;
