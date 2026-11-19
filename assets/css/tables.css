@@ -81,6 +81,23 @@ table.widefat thead td {
   line-height: 1.4 !important;
 }
 
+/* HPOS order and subscription tables fix tight per-column widths; nowrap
+   plus overflow-visible makes adjacent header texts overlap (WWID task
+   1219369441960780). Let header labels wrap on those screens only. */
+body.woocommerce_page_wc-orders .wp-list-table thead th,
+body.woocommerce_page_wc-orders table.widefat thead th,
+body[class*="woocommerce_page_wc-orders"] .wp-list-table thead th,
+body[class*="woocommerce_page_wc-orders"] table.widefat thead th {
+  white-space: normal !important;
+}
+
+body[class*="woocommerce_page_wc-orders"] .wp-list-table thead th a,
+body[class*="woocommerce_page_wc-orders"] table.widefat thead th a {
+  white-space: normal !important;
+  display: inline-block !important;
+  line-height: 1.3 !important;
+}
+
 .wp-list-table thead th a,
 table.widefat thead th a {
   color: var(--table-head-text) !important;

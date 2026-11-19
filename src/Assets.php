@@ -117,6 +117,7 @@ class Assets
         wp_register_style('wicket-admin-hub-forms', WICKET_ADMIN_HUB_URL . 'assets/css/forms.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-settings', WICKET_ADMIN_HUB_URL . 'assets/css/settings.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-notices', WICKET_ADMIN_HUB_URL . 'assets/css/notices.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
+        wp_register_style('wicket-admin-hub-third-party', WICKET_ADMIN_HUB_URL . 'assets/css/third-party.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
         wp_register_style('wicket-admin-hub-footer', WICKET_ADMIN_HUB_URL . 'assets/css/footer.css', ['wicket-admin-hub-master'], WICKET_ADMIN_HUB_ASSET_VER);
 
         // Aggregate Main Admin Stylesheet with explicit dependencies on all modules
@@ -133,6 +134,7 @@ class Assets
             'wicket-admin-hub-forms',
             'wicket-admin-hub-settings',
             'wicket-admin-hub-notices',
+            'wicket-admin-hub-third-party',
             'wicket-admin-hub-footer',
         ], WICKET_ADMIN_HUB_ASSET_VER);
 

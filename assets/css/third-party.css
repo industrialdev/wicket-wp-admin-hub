@@ -1,0 +1,539 @@
+/* ============================================================
+   WICKET ADMIN HUB — THIRD-PARTY ADMIN SURFACES
+   Package: industrialdev/wicket-wp-admin-hub
+   Source: assets/css/third-party.css
+
+   Theme surfaces owned by other plugins and core screens the hub
+   does not restyle: Gravity Forms admin, WPML settings, WooCommerce
+   wc-admin React components, HyperFields options pages, nav-menus
+   accordions, classic editor chrome, and the media toolbar. Token
+   driven, so both color modes come from master.css.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   CORE: taxonomy screens (edit-tags.php)
+   Core keeps .form-wrap labels at #23282d; body color does not
+   reach them, so they render dark-on-dark (WWID-2986 feedback).
+   ------------------------------------------------------------ */
+.form-wrap .form-field label,
+.form-wrap .form-field .description,
+.form-wrap p {
+  color: var(--text-primary) !important;
+}
+
+.form-wrap .form-field .description,
+.form-wrap .form-field p.description {
+  color: var(--text-secondary) !important;
+}
+
+/* WPML renders its taxonomy language metabox inside #dashboard-widgets
+   with the legacy h3.hndle markup cards.css does not cover. */
+#dashboard-widgets .postbox .hndle,
+#dashboard-widgets .postbox h3.hndle,
+#dashboard-widgets .postbox .hndle span {
+  color: var(--white) !important;
+}
+
+#dashboard-widgets .postbox {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+/* ------------------------------------------------------------
+   CORE: nav-menus.php (Menu Editor)
+   ------------------------------------------------------------ */
+.manage-menus,
+#nav-menu-header,
+.menu-edit {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary);
+}
+
+.nav-menus-php .accordion-container .accordion-section,
+.nav-menus-php .accordion-section-title,
+.nav-menus-php .accordion-section-content {
+  background: var(--card-bg-solid) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.nav-menus-php .accordion-section-title:hover,
+.nav-menus-php .accordion-section-title:focus {
+  background: var(--card-tint-bg) !important;
+}
+
+.nav-menus-php .accordion-trigger,
+.nav-menus-php .accordion-title,
+.nav-menus-php .nav-tab-link {
+  color: var(--text-primary) !important;
+}
+
+.nav-menus-php .accordion-section-content .inside,
+.nav-menus-php .accordion-section .inside {
+  background: var(--card-bg-solid) !important;
+}
+
+.nav-menus-php .tabs,
+.nav-menus-php .tabs-panel {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.nav-menus-php .categorychecklist li label,
+.nav-menus-php .menu-item-bar .menu-item-handle {
+  color: var(--text-primary) !important;
+}
+
+.nav-menus-php .menu-edit,
+.nav-menus-php #post-body,
+.nav-menus-php .menu-item-bar .menu-item-handle {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.nav-menus-php label.bulk-select-button {
+  background: var(--card-tint-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.nav-menus-php #nav-menu-footer {
+  background: var(--card-tint-bg) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+/* ------------------------------------------------------------
+   CORE: classic editor chrome (TinyMCE) + publish box
+   The iframe document canvas stays white on purpose: it previews
+   front-end content. Only the chrome around it is themed.
+   ------------------------------------------------------------ */
+#poststuff .postbox,
+#normal-sortables .postbox,
+#side-sortables .postbox,
+#advanced-sortables .postbox {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+#poststuff .postbox .hndle,
+#poststuff .postbox .hndle span,
+#side-sortables .postbox .hndle span,
+#normal-sortables .postbox .hndle span,
+#advanced-sortables .postbox .hndle span {
+  color: var(--white) !important;
+}
+
+#poststuff .postbox .inside,
+#side-sortables .postbox .inside {
+  color: var(--text-primary);
+}
+
+.wp-editor-container,
+.wp-editor-tools,
+#wp-content-editor-container,
+#wp-content-editor-tools {
+  background: transparent !important;
+}
+
+.wp-editor-tabs button,
+.wp-switch-editor {
+  background: var(--card-tint-bg) !important;
+  color: var(--text-secondary) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.wp-editor-tabs .wp-switch-editor:active,
+.wp-editor-tabs .html-active .switch-html,
+.wp-editor-tabs .tmce-active .switch-tmce {
+  background: var(--card-bg-solid) !important;
+  color: var(--white) !important;
+}
+
+.mce-toolbar-grp,
+.mce-menubar,
+.mce-statusbar,
+.mce-top-part,
+.mce-top-part .mce-container-body,
+.mce-toolbar .mce-container-body {
+  background: var(--card-tint-bg) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+#wp-content-editor-container .mce-panel {
+  background: var(--card-tint-bg) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.mce-toolbar .mce-btn button,
+.mce-menubar .mce-btn button,
+.mce-statusbar .mce-path-item,
+.mce-ico,
+.mce-txt {
+  color: var(--text-secondary) !important;
+}
+
+.mce-btn:hover .mce-ico,
+.mce-btn:hover .mce-txt {
+  color: var(--text-primary) !important;
+}
+
+.mce-listbox.mce-btn:hover,
+.mce-btn.mce-listbox {
+  background: var(--card-tint-bg) !important;
+}
+
+#post-status-info {
+  background: var(--card-tint-bg) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+#major-publishing-actions,
+#minor-publishing-actions {
+  background: transparent !important;
+  border-color: var(--card-border-color) !important;
+}
+
+/* ------------------------------------------------------------
+   CORE: media library toolbar + modal chrome
+   ------------------------------------------------------------ */
+.media-toolbar,
+.media-frame.wp-filter {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.media-frame-title,
+.media-frame-router,
+.media-frame-menu {
+  background: var(--card-tint-bg) !important;
+}
+
+.media-frame-router a,
+.media-frame-menu .media-menu a,
+.media-frame-title h1 {
+  color: var(--text-secondary) !important;
+}
+
+.media-frame-router a.active,
+.media-frame-menu .media-menu a.active {
+  color: var(--text-primary) !important;
+  box-shadow: inset 0 -3px 0 0 var(--yellow) !important;
+}
+
+.media-modal .media-frame-content,
+.media-sidebar,
+.attachments-browser .attachments {
+  background: var(--content-bg) !important;
+}
+
+.media-sidebar .setting span,
+.media-sidebar .name,
+.media-sidebar .setting .description {
+  color: var(--text-primary) !important;
+}
+
+/* ------------------------------------------------------------
+   CORE: WooCommerce settings screens (form#mainform)
+   ------------------------------------------------------------ */
+.wrap.woocommerce form#mainform,
+.wrap.woocommerce #mainform {
+  background: transparent !important;
+}
+
+.wrap.woocommerce .form-table th,
+.wrap.woocommerce .form-table th label,
+.wrap.woocommerce .form-table td {
+  color: var(--text-primary) !important;
+}
+
+.wrap.woocommerce .form-table .description {
+  color: var(--text-secondary) !important;
+}
+
+/* ------------------------------------------------------------
+   HYPERFIELDS: options pages (ACC Options)
+   ------------------------------------------------------------ */
+.hyperpress-image-preview.is-empty {
+  background: var(--field-bg) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+.hyperpress-field-input-wrapper p.description,
+.hyperpress-field-input-wrapper .description {
+  color: var(--text-secondary) !important;
+}
+
+/* ------------------------------------------------------------
+   GRAVITY FORMS ADMIN
+   ------------------------------------------------------------ */
+.gform-admin .wrap,
+.gform-admin .gform-settings__wrapper,
+.gform-admin .gform-settings__content,
+.gform-admin .gform-settings-panel__content,
+.gform-admin #gf-admin-notices-wrapper {
+  color: var(--text-primary) !important;
+}
+
+.gform-settings-header,
+.gform-settings-header .gform-settings-header__title {
+  background: var(--card-tint-bg) !important;
+  color: var(--white) !important;
+}
+
+#gform-form-toolbar,
+.gform-form-toolbar__container,
+.gform-form-toolbar__form-title {
+  background: var(--card-bg-solid) !important;
+  color: var(--text-primary) !important;
+}
+
+article.gform-dropdown,
+.gform-dropdown,
+#gform-form-switcher-control {
+  background: var(--field-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.gform-dropdown .gform-dropdown__link,
+.gform-dropdown a,
+.gform-dropdown__control-text,
+.gf_toolbar_active {
+  color: var(--text-primary) !important;
+}
+
+.gform-button {
+  background: var(--btn-outline-bg) !important;
+  border: 1px solid var(--btn-outline-border) !important;
+  color: var(--btn-outline-text) !important;
+}
+
+/* GF status pills (Active / Inactive / Trash) ship a solid light
+   background; keep their hue via translucency instead of the stock
+   white card (WWID-2986 feedback). */
+.gform-status-indicator {
+  background: rgba(128, 128, 128, 0.15) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+/* ------------------------------------------------------------
+   WOOCOMMERCE WC-ADMIN (React)
+   ------------------------------------------------------------ */
+.woocommerce-layout {
+  color: var(--text-primary);
+}
+
+.woocommerce-layout__header {
+  background: var(--content-bg) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.woocommerce-layout__activity-panel-wrapper {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.components-surface {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.components-surface .components-elevation {
+  color: var(--text-primary) !important;
+}
+
+.woocommerce-chart,
+.woocommerce-chart__body,
+.woocommerce-table__table,
+.woocommerce-table__table td,
+.woocommerce-summary__item-label,
+.woocommerce-summary__item-value {
+  color: var(--text-primary) !important;
+}
+
+.woocommerce-layout__activity-panel-tabs button {
+  color: var(--text-secondary) !important;
+}
+
+.woocommerce-summary,
+.woocommerce-summary__item {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.components-base-control__field,
+.components-base-control__field div {
+  color: var(--text-primary) !important;
+}
+
+.woocommerce-summary__item .components-truncate,
+.woocommerce-summary__item span {
+  color: var(--text-primary) !important;
+}
+
+.components-input-control__container,
+.components-input-control__input,
+.components-select-control__input {
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  border-color: var(--field-border) !important;
+}
+
+.woocommerce-table,
+.woocommerce-table.is-empty {
+  background: var(--card-bg-solid) !important;
+}
+
+.woocommerce-table__header {
+  background: var(--table-head-bg) !important;
+  color: var(--table-head-text) !important;
+}
+
+/* Skeleton loaders render as light-gray blocks on dark; use the
+   progress track token so they read as placeholders in both modes. */
+span.is-placeholder,
+.woocommerce-summary__item-container.is-placeholder .woocommerce-summary__item,
+.woocommerce-summary__item-label,
+.woocommerce-summary__item-value,
+.woocommerce-summary__item-delta,
+.woocommerce-chart-placeholder,
+.woocommerce-table__item span.is-placeholder {
+  background: var(--progress-track) !important;
+  color: transparent !important;
+}
+
+.woocommerce-chart,
+.woocommerce-chart__body {
+  background: var(--card-bg-solid) !important;
+}
+
+.woocommerce-ellipsis-menu__toggle,
+.woocommerce-ellipsis-menu__toggle svg {
+  color: var(--text-secondary) !important;
+}
+
+.woocommerce-dropdown-button {
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  border-color: var(--field-border) !important;
+}
+
+.woocommerce-select-control__control,
+.woocommerce-select-control__control-input {
+  background: var(--field-bg) !important;
+  color: var(--field-text) !important;
+  border-color: var(--field-border) !important;
+}
+
+/* ------------------------------------------------------------
+   WPML
+   ------------------------------------------------------------ */
+.wpml-settings-container {
+  color: var(--text-primary) !important;
+}
+
+#lang-sec-1,
+#lang-sec-2,
+#lang-sec-2-1,
+#lang-sec-3,
+#lang-sec-4,
+#lang-sec-5,
+#lang-sec-6,
+#lang-sec-7,
+#lang-sec-8,
+#lang-sec-9,
+.wpml-section,
+#wpml-language-switcher-options,
+#wpml-language-switcher-menus,
+#wpml-language-switcher-sidebars,
+#wpml-language-switcher-footer,
+#wpml-language-switcher-post-translations,
+#wpml-language-switcher-shortcode-action,
+#wpml-language-switcher-links {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.wpml-settings-container .wpml-section-content,
+.wpml-settings-container .js-wpml-ls-option,
+.wpml-settings-container label,
+.wpml-settings-container td,
+.wpml-settings-container th,
+.wpml-settings-container fieldset legend {
+  color: var(--text-primary) !important;
+}
+
+.js-wpml-ls-option.wpml-ls-language_order li.js-wpml-languages-order-item {
+  background: var(--field-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.wpml-settings-container .wpml-button,
+.wpml-settings-container input.button-primary {
+  background: var(--btn-primary-bg) !important;
+  border-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+/* String translation pagination + widgets panel. Pagination buttons
+   are plain core .page-numbers here, outside .wpml-settings-container. */
+.page-buttons .page-numbers {
+  background: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  color: var(--text-secondary) !important;
+}
+
+.page-buttons span.page-numbers.current {
+  background: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border-color: var(--btn-primary-bg) !important;
+}
+
+.page-buttons span.page-numbers.dots {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+  border-color: transparent !important;
+}
+
+/* WPML uses both spellings across its pages: wpml-strings-widgets
+   (plural) and wpml-string-widgets (singular). Select2 buttons load
+   after this sheet and WPML keys some rules off element ids inside
+   #wpbody-content, so match that id to win the cascade. */
+#wpbody-content div[id^="s2id"] a.wpml_select2-choice.button,
+#wpbody-content .select2-choice.button {
+  background: var(--field-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--field-border) !important;
+}
+
+#wpbody-content .wpml-strings-widgets-wrap .postbox-container,
+#wpbody-content .wpml-string-widgets .postbox-container {
+  background: transparent !important;
+}
+
+.wpml-string-widgets .postbox,
+.wpml-strings-widgets .postbox,
+#dashboard_wpml_st_autoregister {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.wpml-strings-widgets .hndle,
+.wpml-strings-widgets .hndle span,
+.wpml-string-widgets .hndle,
+.wpml-string-widgets .hndle span,
+.wpml-strings-widgets-header,
+.wpml-string-widgets-header,
+.wpml-string-widgets-header .utilities-icon,
+.wpml-strings-widgets-header .utilities-icon {
+  background: var(--card-tint-bg) !important;
+  color: var(--text-primary) !important;
+}
