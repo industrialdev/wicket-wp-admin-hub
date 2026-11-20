@@ -274,7 +274,9 @@
 /* ------------------------------------------------------------
    HYPERFIELDS: options pages (ACC Options)
    ------------------------------------------------------------ */
-.hf-layout__header::before {
+.hf-layout__header::before,
+.hyperpress-layout__header::before,
+.hyperpress .nav-tab-wrapper::before {
   background-color: var(--card-bg-solid) !important;
 }
 .hyperpress-image-preview.is-empty {
@@ -450,6 +452,18 @@ span.is-placeholder,
 
 .woocommerce-table__table tbody tr:hover {
   background: var(--table-row-hover-bg) !important;
+}
+
+/* Woo paints white scroll-affordance gradients on the table edges; hide
+   them in dark and restore only under the light theme. */
+.woocommerce-table__table::before,
+.woocommerce-table__table::after {
+  display: none !important;
+}
+
+:root[data-wk-theme="light"] .woocommerce-table__table::before,
+:root[data-wk-theme="light"] .woocommerce-table__table::after {
+  display: block;
 }
 
 .woocommerce-ellipsis-menu__toggle,
