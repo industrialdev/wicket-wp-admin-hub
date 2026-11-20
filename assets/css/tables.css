@@ -520,6 +520,36 @@ table.widefat tbody th {
   float: none !important;
 }
 
+/* Empty-state rows ship white on some plugin list tables (Wicket
+   memberships, pt4 lists); force the surface token. */
+.wp-list-table tr.no-items td,
+.wp-list-table tr.no-items th {
+  background: transparent !important;
+  color: var(--text-secondary) !important;
+}
+
+/* HPOS wc-orders/subscription filter rows mix hub-themed plain selects (37px),
+   Woo selectWoo singles (40px) and small action buttons; pin them to the 37px
+   control scale so the rows align (WWID-2749). */
+.tablenav .select2-container--default .select2-selection--single,
+.tablenav .select2-container--default .select2-selection__rendered {
+  height: 37px !important;
+  line-height: 35px !important;
+}
+
+.tablenav .select2-container--default .select2-selection--single {
+  padding: 0 30px 0 10px !important;
+  box-sizing: border-box !important;
+}
+
+.wp-admin #doaction,
+.wp-admin #doaction2,
+.wp-admin #post-query-submit {
+  height: 37px !important;
+  min-height: 37px !important;
+  box-sizing: border-box !important;
+}
+
 .tablenav .actions select {
   height: 37px !important;
   min-height: 37px !important;
