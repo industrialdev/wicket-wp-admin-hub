@@ -68,6 +68,9 @@
   --wp-adminbar-status-soon-hover: rgba(232, 183, 84, 0.3);
   --wp-adminbar-status-soon-text: #E8B754;
   --adminbar-badge-bg: #D63638;
+
+  /* Environment marker colors are theme-invariant: the signal must read
+     identically in light and dark, so no light-block override exists. */
   --wp-adminbar-env-text: #1A1930;
   --wp-adminbar-env-staging-bg: #E8B754;
   --wp-adminbar-env-local-bg: #8ED6EB;
@@ -103,9 +106,6 @@ html[data-wk-theme="light"] #wpadminbar {
   --wp-adminbar-status-soon-hover: rgba(232, 183, 84, 0.34);
   --wp-adminbar-status-soon-text: #EDBE62;
   --adminbar-badge-bg: #D63638;
-  --wp-adminbar-env-text: #1A1930;
-  --wp-adminbar-env-staging-bg: #EDBE62;
-  --wp-adminbar-env-local-bg: #8ED6EB;
   --white: #FFFFFF;
   --purple: rgba(76, 76, 146, 0.45);
   --card-bg-solid: #262545;
