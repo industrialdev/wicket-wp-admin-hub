@@ -225,6 +225,14 @@ html[data-wk-theme="light"] #wpadminbar {
   padding: 0 14px !important;
 }
 
+/* The user-info block stacks name, username and Edit Profile next to a
+   64px avatar; fixed menu-item heights crush it and paint Edit Profile
+   over Log Out. */
+#wpadminbar #wp-admin-bar-user-info a.ab-item {
+  height: auto !important;
+  padding: 8px 14px !important;
+}
+
 #wpadminbar .ab-submenu a.ab-item:hover {
   background: var(--sidebar-hover-bg) !important;
   color: var(--link) !important;
