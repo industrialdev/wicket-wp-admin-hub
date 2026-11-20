@@ -1,8 +1,8 @@
 /**
  * Wicket Admin Hub - Advanced landing page
  *
- * Scoped to .wicket-advanced-index. Reuses the wicket CSS vars defined in
- * admin.css (loaded globally before this file). Card grid grouped by owning
+ * Scoped to .wicket-advanced-index. Reuses the hub theme tokens from
+ * master.css (loaded globally before this file). Card grid grouped by owning
  * plugin/section, with a search filter (see advanced-page.js).
  */
 
@@ -13,12 +13,12 @@
 .wicket-advanced-index > h1 {
   font-size: 23px;
   font-weight: 600;
-  color: var(--wicket-text);
+  color: var(--text-primary);
   margin: 0 0 4px;
 }
 
 .wicket-advanced-index__intro {
-  color: var(--wicket-text-light);
+  color: var(--text-secondary);
   font-size: 13px;
   margin: 0 0 16px;
 }
@@ -28,21 +28,21 @@
   width: 100%;
   max-width: 420px;
   margin-bottom: 20px;
-  border: 1px solid #cbd5e1 !important;
+  border: 1px solid var(--field-border) !important;
   border-radius: 8px !important;
   padding: 0 12px !important;
   height: 40px !important;
   line-height: 38px !important;
   font-size: 14px !important;
-  color: var(--wicket-text) !important;
-  background-color: #ffffff !important;
+  color: var(--text-primary) !important;
+  background-color: var(--field-bg) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
   transition: all 0.2s ease-in-out !important;
   box-sizing: border-box !important;
 }
 
 .wicket-advanced-index__search:focus {
-  border-color: var(--wicket-brand) !important;
+  border-color: var(--link) !important;
   box-shadow: 0 0 0 3px rgba(76, 76, 146, 0.15) !important;
   outline: none !important;
 }
@@ -58,10 +58,10 @@
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
-  color: var(--wicket-text);
+  color: var(--text-primary);
   margin: 0 0 10px;
   padding-bottom: 6px;
-  border-bottom: 1px solid var(--wicket-border);
+  border-bottom: 1px solid var(--card-border-color);
 }
 
 .wicket-advanced-index__count {
@@ -72,8 +72,8 @@
   height: 20px;
   padding: 0 6px;
   border-radius: 10px;
-  background: var(--wicket-brand);
-  color: #ffffff;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
   font-size: 11px;
   font-weight: 600;
   line-height: 1;
@@ -92,9 +92,9 @@
   gap: 4px;
   min-height: 78px;
   padding: 12px 14px;
-  border: 1px solid var(--wicket-border);
+  border: 1px solid var(--card-border-color);
   border-radius: 8px;
-  background: #ffffff;
+  background: var(--card-bg-solid);
   text-decoration: none;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
@@ -102,7 +102,7 @@
 
 .wicket-advanced-index__card:hover,
 .wicket-advanced-index__card:focus {
-  border-color: var(--wicket-brand);
+  border-color: var(--link);
   box-shadow: 0 4px 12px rgba(76, 76, 146, 0.12);
   transform: translateY(-1px);
 }
@@ -110,18 +110,18 @@
 .wicket-advanced-index__card-label {
   font-size: 14px;
   font-weight: 600;
-  color: var(--wicket-text);
+  color: var(--text-primary);
 }
 
 .wicket-advanced-index__card-desc {
   font-size: 12px;
-  color: var(--wicket-text-light);
+  color: var(--text-secondary);
   line-height: 1.4;
 }
 
 /* Empty states. */
 .wicket-advanced-index__empty {
-  color: var(--wicket-text-light);
+  color: var(--text-secondary);
   font-size: 13px;
   padding: 8px 0;
 }
