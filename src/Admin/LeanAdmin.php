@@ -35,6 +35,10 @@ class LeanAdmin
         // Clean up admin bar
         add_action('wp_before_admin_bar_render', [$this, 'clean_admin_bar'], 999);
 
+        // Environment marker (staging/local staff affordance). Priority 15
+        // slots the node between the logo (10) and the site name (30).
+        add_action('admin_bar_menu', [$this, 'add_environment_marker'], 15);
+
         // Rename menus and promote WooCommerce screens to top-level.
         add_action('admin_menu', [$this, 'reorder_and_rename_menus'], 9999);
 
@@ -205,6 +209,39 @@ class LeanAdmin
                 ],
             ]);
         }
+    }
+
+    /**
+     * Add the environment marker pill to the left group of the admin bar.
+     *
+     * Renders on staging and local only; production callers get no node at
+     * all, so customer-facing production bars are untouched.
+     */
+    public function add_environment_marker(\WP_Admin_Bar $wp_admin_bar): void
+    {
+        $type = \WicketAdminHub\Environment::type();
+
+        if (!in_array($type, ['staging', 'local'], true)) {
+            return;
+        }
+
+        $label = $type === 'staging'
+            ? __('Staging', 'wicket-wp-admin-hub')
+            : __('Local', 'wicket-wp-admin-hub');
+
+        $wp_admin_bar->add_node([
+            'id' => 'wicket-env-marker',
+            'title' => '<span class="wicket-env-marker wicket-env-marker--' . esc_attr($type) . '">' . esc_html($label) . '</span>',
+            'href' => false,
+            'meta' => [
+                'class' => 'wicket-env-marker-item',
+                'title' => sprintf(
+                    /* translators: %s: environment type */
+                    __('This site is a %s environment. Changes here do not affect production.', 'wicket-wp-admin-hub'),
+                    $label
+                ),
+            ],
+        ]);
     }
 
     /**

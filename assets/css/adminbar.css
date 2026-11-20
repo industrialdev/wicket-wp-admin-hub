@@ -1,4 +1,43 @@
 /* ============================================================
+   ENVIRONMENT MARKER (staging / local only, never production)
+   Node sits between the logo and the site name; never a link.
+   ============================================================ */
+
+#wpadminbar .wicket-env-marker {
+  display: inline-block;
+  padding: 0 10px;
+  border-radius: 999px;
+  line-height: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+#wpadminbar .wicket-env-marker--staging {
+  background: var(--wp-adminbar-env-staging-bg);
+  color: var(--wp-adminbar-env-text);
+}
+
+#wpadminbar .wicket-env-marker--local {
+  background: var(--wp-adminbar-env-local-bg);
+  color: var(--wp-adminbar-env-text);
+}
+
+/* The node is a label, not a button: no hover highlight, no pointer. */
+#wpadminbar .wicket-env-marker-item .ab-item,
+#wpadminbar .wicket-env-marker-item .ab-empty-item {
+  cursor: default;
+}
+
+#wpadminbar .wicket-env-marker-item:hover .ab-item,
+#wpadminbar .wicket-env-marker-item .ab-item:hover {
+  background: transparent;
+  color: inherit;
+}
+
+/* ============================================================
    WICKET ADMIN HUB — TOP ADMIN BAR (#wpadminbar)
    Package: industrialdev/wicket-wp-admin-hub
    Source: assets/css/adminbar.css
@@ -18,6 +57,9 @@
   --wp-adminbar-status-soon-hover: rgba(232, 183, 84, 0.3);
   --wp-adminbar-status-soon-text: #E8B754;
   --adminbar-badge-bg: #D63638;
+  --wp-adminbar-env-text: #1A1930;
+  --wp-adminbar-env-staging-bg: #E8B754;
+  --wp-adminbar-env-local-bg: #8ED6EB;
   --white: #FFFFFF;
   --purple: rgba(76, 76, 146, 0.4);
   --card-bg-solid: #262545;
@@ -50,6 +92,9 @@ html[data-wk-theme="light"] #wpadminbar {
   --wp-adminbar-status-soon-hover: rgba(232, 183, 84, 0.34);
   --wp-adminbar-status-soon-text: #EDBE62;
   --adminbar-badge-bg: #D63638;
+  --wp-adminbar-env-text: #1A1930;
+  --wp-adminbar-env-staging-bg: #EDBE62;
+  --wp-adminbar-env-local-bg: #8ED6EB;
   --white: #FFFFFF;
   --purple: rgba(76, 76, 146, 0.45);
   --card-bg-solid: #262545;
