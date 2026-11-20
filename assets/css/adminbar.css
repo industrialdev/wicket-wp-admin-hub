@@ -25,6 +25,17 @@
   color: var(--wp-adminbar-env-text);
 }
 
+/* The bar's bottom edge takes the environment color, so the signal reads
+   even where the pill is not visible. :has() keeps this CSS-only and
+   production bars untouched (no marker node, no match). */
+#wpadminbar:has(.wicket-env-marker--staging) {
+  border-bottom-color: var(--wp-adminbar-env-staging-bg) !important;
+}
+
+#wpadminbar:has(.wicket-env-marker--local) {
+  border-bottom-color: var(--wp-adminbar-env-local-bg) !important;
+}
+
 /* The node is a label, not a button: no hover highlight, no pointer. */
 #wpadminbar .wicket-env-marker-item .ab-item,
 #wpadminbar .wicket-env-marker-item .ab-empty-item {
