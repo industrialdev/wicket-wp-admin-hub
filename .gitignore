@@ -4,9 +4,6 @@
 coverage
 *.bak
 
-# Composer
-vendor/
-
 # Editor
 .vscode/
 .idea/
