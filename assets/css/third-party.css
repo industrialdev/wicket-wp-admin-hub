@@ -198,6 +198,24 @@
 
 /* ------------------------------------------------------------
    CORE: media library toolbar + modal chrome
+/* Media library grid tiles (upload.php). The modal chrome is themed below;
+   the grid tiles are only reached on the Library screen itself. */
+.upload-php .attachment-preview,
+.upload-php .attachment .filename {
+  background-color: var(--card-tint-bg) !important;
+}
+
+.upload-php .attachment-preview {
+  border-color: var(--card-border-color) !important;
+}
+
+.upload-php .attachment .name,
+.upload-php .attachment .filename {
+  color: var(--text-secondary) !important;
+}
+
+/* ------------------------------------------------------------
+   CORE: media library toolbar + modal chrome
    ------------------------------------------------------------ */
 .media-toolbar,
 .media-frame.wp-filter {
@@ -256,6 +274,9 @@
 /* ------------------------------------------------------------
    HYPERFIELDS: options pages (ACC Options)
    ------------------------------------------------------------ */
+.hf-layout__header::before {
+  background-color: var(--card-bg-solid) !important;
+}
 .hyperpress-image-preview.is-empty {
   background: var(--field-bg) !important;
   border-color: var(--card-border-color) !important;
@@ -350,6 +371,7 @@ article.gform-dropdown,
 
 .woocommerce-chart,
 .woocommerce-chart__body,
+.woocommerce-chart__header,
 .woocommerce-table__table,
 .woocommerce-table__table td,
 .woocommerce-summary__item-label,
@@ -381,7 +403,10 @@ article.gform-dropdown,
 .components-input-control__container,
 .components-input-control__input,
 .components-select-control__input {
-  background: var(--field-bg) !important;
+  /* background-color, not the shorthand: .components-select-control__input is a
+     native <select>, and the shorthand resets the caret's repeat/position/size
+     from forms.css (tiled carets on Analytics, WWID-2749). */
+  background-color: var(--field-bg) !important;
   color: var(--field-text) !important;
   border-color: var(--field-border) !important;
 }
@@ -410,8 +435,21 @@ span.is-placeholder,
 }
 
 .woocommerce-chart,
-.woocommerce-chart__body {
+.woocommerce-chart__body,
+.woocommerce-chart__header {
   background: var(--card-bg-solid) !important;
+}
+
+/* wc-admin React tables paint the sorted/loading column white (Woo 11 wp-ui
+   layers); plain cells must stay transparent so the card surface shows, and
+   the row hover uses the theme token instead of Woo's gray. */
+.woocommerce-table__table tbody td,
+.woocommerce-table__table tbody th {
+  background-color: transparent !important;
+}
+
+.woocommerce-table__table tbody tr:hover {
+  background: var(--table-row-hover-bg) !important;
 }
 
 .woocommerce-ellipsis-menu__toggle,
@@ -517,6 +555,39 @@ span.is-placeholder,
 #wpbody-content .wpml-strings-widgets-wrap .postbox-container,
 #wpbody-content .wpml-string-widgets .postbox-container {
   background: transparent !important;
+}
+
+/* -----------------------------------------------------------
+   GRAVITY FORMS: template library dialog (Explore Form Templates)
+   ------------------------------------------------------------ */
+.gform-dialog__content,
+.gform-dialog .simplebar-content-wrapper {
+  background-color: var(--card-bg-solid) !important;
+  color: var(--text-primary) !important;
+}
+
+.gform-dialog__content h1,
+.gform-dialog__content h2,
+.gform-dialog__content h3,
+.gform-dialog__content p,
+.gform-dialog__content label,
+.gform-dialog__content div,
+.gform-dialog__content span {
+  color: var(--text-primary) !important;
+}
+
+.gform-dialog .gform-card__bottom-container {
+  background-color: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.gform-dialog .gform-card__bottom-container span,
+.gform-dialog .gform-card__bottom-container div {
+  color: var(--text-primary) !important;
+}
+
+.gform-dialog .gform-image--bg {
+  background-color: var(--card-tint-bg) !important;
 }
 
 .wpml-string-widgets .postbox,

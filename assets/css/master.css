@@ -326,6 +326,7 @@
   --table-head-bg: var(--wk-color-indigo-dark);
   --table-head-text: var(--wk-color-gray-muted);
   --table-row-alt-bg: rgba(255, 255, 255, 0.02);
+  --table-row-hover-bg: rgba(255, 255, 255, 0.04);
 
   --link: var(--wk-color-yellow);
   --link-hover: var(--wk-color-blue);
@@ -451,6 +452,7 @@ html[data-wk-theme="light"] {
   --table-head-bg: var(--wk-color-indigo);
   --table-head-text: var(--wk-color-white-pure);
   --table-row-alt-bg: #F6F6F6;
+  --table-row-hover-bg: #E0E0E0;
 
   --filter-link-color: #5A6472;
   --filter-active: var(--wk-color-indigo);
