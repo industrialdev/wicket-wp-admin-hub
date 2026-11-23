@@ -625,6 +625,66 @@ body[class*="wpml"] .icl-admin-message {
   color: var(--text-primary) !important;
 }
 
+/* The Translation Management screens (Dashboard, Translations queue,
+   TM Settings) paint their entire content wrapper white; flip it to the
+   card surface so the tm tabs stop being a light island (WWID task
+   1219369441960780). */
+.icl_tm_wrap.wpml-wrap {
+  background: var(--card-bg-solid) !important;
+  color: var(--text-primary) !important;
+}
+
+.icl_tm_wrap.wpml-wrap td,
+.icl_tm_wrap.wpml-wrap th {
+  color: var(--text-primary) !important;
+}
+
+/* The dashboard's per-post-type accordion bars are WPML-styled near-white. */
+.icl_tm_wrap .wpml-collapse-header {
+  background: var(--surface-raised-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.icl_tm_wrap .wpml-collapse-header * {
+  color: var(--text-primary) !important;
+}
+
+/* Panel bodies and WPML's hardcoded odd-row stripes (#fafafa). */
+.icl_tm_wrap .wpml-content-box {
+  background: var(--card-bg-solid) !important;
+  color: var(--text-primary) !important;
+}
+
+.icl_tm_wrap tbody tr:nth-child(odd) {
+  background: var(--table-row-alt-bg) !important;
+}
+
+/* The queue table is an Ant Design component with its own white shell;
+   this page has no .icl_tm_wrap, so match it off the wpml_page_ body
+   class too. */
+.icl_tm_wrap .ant-table,
+body[class*="wpml"] .ant-table {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.icl_tm_wrap .ant-table-thead > tr > th.ant-table-cell,
+body[class*="wpml"] .ant-table-thead > tr > th.ant-table-cell {
+  background: var(--surface-raised-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+.icl_tm_wrap .ant-table-tbody > tr > td.ant-table-cell,
+body[class*="wpml"] .ant-table-tbody > tr > td.ant-table-cell {
+  background: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.icl_tm_wrap .ant-table-tbody > tr.ant-table-placeholder:hover > td,
+body[class*="wpml"] .ant-table-tbody > tr.ant-table-placeholder:hover > td {
+  background: transparent !important;
+}
+
 /* -----------------------------------------------------------
    GRAVITY FORMS: template library dialog (Explore Form Templates)
    ------------------------------------------------------------ */
