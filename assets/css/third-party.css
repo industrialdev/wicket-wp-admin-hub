@@ -685,6 +685,117 @@ body[class*="wpml"] .ant-table-tbody > tr.ant-table-placeholder:hover > td {
   background: transparent !important;
 }
 
+/* Ant Design form controls keep their light shell otherwise:
+   selects, Apply buttons, text inputs, dropdown panel, empty state. */
+.icl_tm_wrap .ant-select-selector,
+body[class*="wpml"] .ant-select-selector {
+  background: var(--surface-raised-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-light) !important;
+}
+
+.icl_tm_wrap .ant-select-arrow,
+body[class*="wpml"] .ant-select-arrow {
+  color: var(--text-secondary) !important;
+}
+
+.icl_tm_wrap .ant-select-dropdown,
+body[class*="wpml"] .ant-select-dropdown {
+  background: var(--surface-raised-bg) !important;
+}
+
+.icl_tm_wrap .ant-select-item,
+body[class*="wpml"] .ant-select-item {
+  color: var(--text-primary) !important;
+}
+
+.icl_tm_wrap .ant-btn-default,
+body[class*="wpml"] .ant-btn-default,
+.icl_tm_wrap .ant-btn:not([class*="ant-btn-"]),
+body[class*="wpml"] .ant-btn:not([class*="ant-btn-"]) {
+  background: var(--surface-raised-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-light) !important;
+}
+
+/* WPML repaints antd's primary as a white pill with dim ink. */
+.icl_tm_wrap .ant-btn-primary,
+body[class*="wpml"] .ant-btn-primary {
+  background: var(--wk-color-indigo) !important;
+  border-color: var(--wk-color-indigo) !important;
+  color: #FFFFFF !important;
+}
+
+.icl_tm_wrap .ant-btn-primary.ant-btn-disabled,
+body[class*="wpml"] .ant-btn-primary.ant-btn-disabled {
+  color: rgba(255, 255, 255, 0.45) !important;
+}
+
+.icl_tm_wrap .ant-input,
+body[class*="wpml"] .ant-input {
+  background: var(--surface-raised-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-light) !important;
+}
+
+.icl_tm_wrap .ant-input::placeholder,
+body[class*="wpml"] .ant-input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+.icl_tm_wrap .ant-empty-description,
+body[class*="wpml"] .ant-empty-description {
+  color: var(--text-secondary) !important;
+}
+
+/* The dashboard Filter button ships white-on-gray and the outline
+   buttons a dark red, both illegible on the dark card. Sort links sit
+   in the section tables and inherit WPML's dim ink. The dashboard body
+   class (toplevel_page_tm-menu-main) has no wpml substring, so match
+   the tm body class too. */
+body[class*="wpml"] .wpml-button.filter-button,
+body[class*="tm"] .wpml-button.filter-button,
+.wpml-global-filter .wpml-button.filter-button {
+  background: var(--surface-raised-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-light) !important;
+}
+
+body[class*="wpml"] .wpml-button--outlined,
+body[class*="wpml"] .wpml-button--outline,
+body[class*="tm"] .wpml-button--outlined,
+body[class*="tm"] .wpml-button--outline {
+  color: var(--link) !important;
+  border-color: var(--border-light) !important;
+}
+
+body[class*="wpml"] a.wpml-sort-by,
+body[class*="tm"] a.wpml-sort-by {
+  color: var(--text-primary) !important;
+}
+
+body[class*="wpml"] a.wpml-sort-by:hover,
+body[class*="tm"] a.wpml-sort-by:hover {
+  color: var(--link) !important;
+}
+
+body[class*="wpml"] a.wpml-sort-DESC,
+body[class*="wpml"] a.wpml-sort-ASC,
+body[class*="tm"] a.wpml-sort-DESC,
+body[class*="tm"] a.wpml-sort-ASC {
+  color: var(--link) !important;
+}
+
+/* The Parent picker is WPML's searchable-select with a white shell. */
+body[class*="wpml"] .searchable-select,
+body[class*="tm"] .searchable-select,
+body[class*="wpml"] .searchable-select-list,
+body[class*="tm"] .searchable-select-list {
+  background: var(--surface-raised-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-light) !important;
+}
+
 /* -----------------------------------------------------------
    GRAVITY FORMS: template library dialog (Explore Form Templates)
    ------------------------------------------------------------ */
