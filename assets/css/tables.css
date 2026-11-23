@@ -687,9 +687,14 @@ table.widefat tbody th {
   font-weight: inherit !important;
 }
 
-/* ------------------------------------------------------------
+/* -------------------------------------------------
    9. SCREEN OPTIONS & HELP TOGGLE BUTTONS
-   ------------------------------------------------------------ */
+   ------------------------------------------------- */
+/* Help toggle is hidden everywhere; Screen Options stays. */
+#contextual-help-link-wrap {
+  display: none !important;
+}
+
 #screen-meta-links {
   position: absolute !important;
   top: 20px !important;
