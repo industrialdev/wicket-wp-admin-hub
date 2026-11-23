@@ -731,6 +731,27 @@ body[class*="wpml"] .ant-btn-primary.ant-btn-disabled {
   color: rgba(255, 255, 255, 0.45) !important;
 }
 
+.icl_tm_wrap .ant-btn-primary[disabled],
+body[class*="wpml"] .ant-btn-primary[disabled],
+.icl_tm_wrap .ant-btn-primary.disabled,
+body[class*="wpml"] .ant-btn-primary.disabled {
+  background: rgba(76, 76, 146, 0.4) !important;
+  border-color: transparent !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
+/* antd paints a translucent white overlay and WPML dims the label
+   span, both wrapping the disabled state. */
+.icl_tm_wrap .ant-btn-primary[disabled]::before,
+body[class*="wpml"] .ant-btn-primary[disabled]::before {
+  background: transparent !important;
+}
+
+.icl_tm_wrap .ant-btn-primary[disabled] span,
+body[class*="wpml"] .ant-btn-primary[disabled] span {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
 .icl_tm_wrap .ant-input,
 body[class*="wpml"] .ant-input {
   background: var(--surface-raised-bg) !important;
@@ -794,6 +815,52 @@ body[class*="tm"] .searchable-select-list {
   background: var(--surface-raised-bg) !important;
   color: var(--text-primary) !important;
   border-color: var(--border-light) !important;
+}
+
+/* The search-input wrapper pokes out white pasted beside the dark
+   inner input (it also paints the magnifier icon). */
+body[class*="wpml"] .wpml-search-input,
+body[class*="tm"] .wpml-search-input {
+  background-color: transparent !important;
+}
+
+/* WPML dims disabled outline buttons to 30% teal; illegible on dark. */
+body[class*="wpml"] .wpml-button--outlined[disabled],
+body[class*="tm"] .wpml-button--outlined[disabled],
+body[class*="wpml"] .wpml-button--outlined:disabled,
+body[class*="tm"] .wpml-button--outlined:disabled {
+  color: rgba(255, 255, 255, 0.45) !important;
+  border-color: var(--border-light) !important;
+}
+
+body[class*="wpml"] input::placeholder,
+body[class*="tm"] input::placeholder,
+body[class*="wpml"] textarea::placeholder,
+body[class*="tm"] textarea::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* WPML's TM nav tabs carry #555 title spans and #666 description
+   paragraphs; illegible on dark. */
+body[class*="wpml"] .nav-tab,
+body[class*="tm"] .nav-tab {
+  color: var(--text-primary) !important;
+}
+
+body[class*="wpml"] .nav-tab > span,
+body[class*="tm"] .nav-tab > span {
+  color: var(--text-primary) !important;
+}
+
+body[class*="wpml"] .wpml-tab-description,
+body[class*="tm"] .wpml-tab-description {
+  color: var(--text-secondary) !important;
+}
+
+body[class*="wpml"] .nav-tab:hover,
+body[class*="tm"] .nav-tab:hover {
+  color: var(--link) !important;
 }
 
 /* -----------------------------------------------------------
