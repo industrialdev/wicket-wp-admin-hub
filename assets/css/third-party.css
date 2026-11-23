@@ -419,8 +419,25 @@ article.gform-dropdown,
 }
 
 .woocommerce-table__header {
-  background: var(--table-head-bg) !important;
-  color: var(--table-head-text) !important;
+  /* Header cells ride the card surface (the tbody-th transparency rule
+     wins over any header background), so use card ink. */
+  color: var(--text-primary) !important;
+}
+
+/* Gutenberg buttons keep their own ink inside wc-admin sort headers, so
+   labels render near-black on the dark surface; their hover/focus
+   fill reads as a white pill on the themed row (WWID task
+   1219369441960780). */
+.woocommerce-table__header .components-button {
+  color: var(--text-primary) !important;
+}
+
+.woocommerce-table__header .components-button:is(:hover, :focus, :focus-visible) {
+  background: var(--table-head-hover-bg) !important;
+}
+
+.woocommerce-table__header.is-sorted .components-button {
+  color: var(--link) !important;
 }
 
 /* Skeleton loaders render as light-gray blocks on dark; use the
@@ -569,6 +586,43 @@ span.is-placeholder,
 #wpbody-content .wpml-strings-widgets-wrap .postbox-container,
 #wpbody-content .wpml-string-widgets .postbox-container {
   background: transparent !important;
+}
+
+/* WPML keeps stock wp-admin notice markup on its screens; the hub's amber
+   tint keeps the alert bodies legible in dark mode (WWID task
+   1219369441960780). Slugs cover sitepress core, wpml-* plugins and the
+   tm/ Translation Management screens. */
+body[class*="sitepress"] .notice,
+body[class*="wpml"] .notice,
+body[class*="translation-management"] .notice,
+body[class*="tm_menu"] .notice {
+  background: var(--notice-info-bg) !important;
+  border-left-color: var(--yellow) !important;
+  color: var(--text-primary) !important;
+}
+
+body[class*="sitepress"] .notice *,
+body[class*="wpml"] .notice *,
+body[class*="translation-management"] .notice *,
+body[class*="tm_menu"] .notice * {
+  color: var(--text-primary) !important;
+}
+
+body[class*="sitepress"] .notice a,
+body[class*="wpml"] .notice a,
+body[class*="translation-management"] .notice a,
+body[class*="tm_menu"] .notice a {
+  color: var(--yellow) !important;
+}
+
+/* WPML paints its own alert boxes outside core .notice markup
+   (e.g. the strings-scanning warning on Theme and plugins localization). */
+body[class*="sitepress"] .warning-content-wrap,
+body[class*="wpml"] .warning-content-wrap,
+body[class*="sitepress"] .icl-admin-message,
+body[class*="wpml"] .icl-admin-message {
+  background: var(--notice-info-bg) !important;
+  color: var(--text-primary) !important;
 }
 
 /* -----------------------------------------------------------

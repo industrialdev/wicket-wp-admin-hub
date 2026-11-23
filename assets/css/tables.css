@@ -79,23 +79,8 @@ table.widefat thead td {
   vertical-align: middle !important;
   white-space: nowrap !important;
   line-height: 1.4 !important;
-}
-
-/* HPOS order and subscription tables fix tight per-column widths; nowrap
-   plus overflow-visible makes adjacent header texts overlap (WWID task
-   1219369441960780). Let header labels wrap on those screens only. */
-body.woocommerce_page_wc-orders .wp-list-table thead th,
-body.woocommerce_page_wc-orders table.widefat thead th,
-body[class*="woocommerce_page_wc-orders"] .wp-list-table thead th,
-body[class*="woocommerce_page_wc-orders"] table.widefat thead th {
-  white-space: normal !important;
-}
-
-body[class*="woocommerce_page_wc-orders"] .wp-list-table thead th a,
-body[class*="woocommerce_page_wc-orders"] table.widefat thead th a {
-  white-space: normal !important;
-  display: inline-block !important;
-  line-height: 1.3 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 .wp-list-table thead th a,
@@ -110,6 +95,18 @@ table.widefat thead th a {
   align-items: center !important;
   gap: 5px !important;
   padding: 0 !important;
+  /* Cap the link at the cell edge: in WP's table-layout:fixed tables the
+     anchor otherwise sizes to max-content and bleeds over the next header
+     (WWID task 1219369441960780, HPOS Orders + org roster tables). */
+  max-width: 100% !important;
+}
+
+/* The label span shrinks with an ellipsis while the caret pair stays put,
+   so sortable headers read correctly even in narrow fixed columns. */
+.wp-list-table thead th a > span:first-child,
+table.widefat thead th a > span:first-child {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
 }
 
 .wp-list-table thead th.sorted a,
@@ -125,6 +122,7 @@ table.widefat thead th .sorting-indicator {
   display: inline-flex !important;
   align-items: center !important;
   margin-left: 4px !important;
+  flex-shrink: 0 !important;
 }
 
 /* Core paints the arrow glyphs on the ::before directly (#A7AAAD idle,
