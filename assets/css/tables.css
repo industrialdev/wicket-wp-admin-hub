@@ -20,6 +20,15 @@ table.widefat {
   margin: 8px 0 !important;
 }
 
+/* Woo order/subscription tables carry 10+ columns; core's table-layout:fixed
+   splits them into ~80px slices where headers like "Customer" or "Last Order
+   Date" clip or ellipsize to one letter (WWID bug report 2026-11-26). Auto
+   sizing lets the header set the column width; long cell values still break
+   via core's .widefat * overflow-wrap rule. */
+table.wc-orders-list-table {
+  table-layout: auto !important;
+}
+
 /* Round top corners on header cells */
 .wp-list-table thead tr:first-child th:first-child,
 table.widefat thead tr:first-child th:first-child,
@@ -77,10 +86,9 @@ table.widefat thead td {
   border-left: none !important;
   border-right: none !important;
   vertical-align: middle !important;
-  white-space: nowrap !important;
+  white-space: normal !important;
   line-height: 1.4 !important;
   overflow: hidden !important;
-  text-overflow: ellipsis !important;
 }
 
 .wp-list-table thead th a,
@@ -101,12 +109,12 @@ table.widefat thead th a {
   max-width: 100% !important;
 }
 
-/* The label span shrinks with an ellipsis while the caret pair stays put,
-   so sortable headers read correctly even in narrow fixed columns. */
+/* Labels wrap inside narrow fixed columns (HPOS subscription headers like
+   "Last Order Date" were ellipsized to "L...", unreadable); the anchor is
+   inline-flex so the caret pair stays beside the wrapped text. */
 .wp-list-table thead th a > span:first-child,
 table.widefat thead th a > span:first-child {
-  overflow: hidden !important;
-  text-overflow: ellipsis !important;
+  white-space: normal !important;
 }
 
 .wp-list-table thead th.sorted a,
@@ -209,7 +217,9 @@ table.widefat tbody td {
 
 /* Posts/Pages list tables render the title and checkbox cells as tbody th, which core keeps
    vertical-align: top and borderless (core only borders thead). Center the title and carry
-   the td row separator onto th so the divider stays unbroken (WWID-2986). */
+   the td row separator onto th so the divider stays unbroken (WWID-2986). Core also
+   hardcodes #50575e on .widefat th (row headers like application passwords), unreadable
+   on the dark card. */
 .wp-list-table tbody th,
 table.widefat tbody th {
   vertical-align: middle !important;
@@ -218,6 +228,23 @@ table.widefat tbody th {
   border-top: none !important;
   border-left: none !important;
   border-right: none !important;
+  color: var(--text-primary) !important;
+}
+
+/* Core hardcodes dark text inside list tables (.importer-title #000, .widefat
+   ol/p/ul #2c3338); both land unreadable on the dark rows (action-scheduler
+   Log column, import screen titles), so repaint with the theme text token. */
+table.widefat .importer-title {
+  color: var(--text-primary) !important;
+}
+
+.wp-list-table ol,
+table.widefat ol,
+.wp-list-table p,
+table.widefat p,
+.wp-list-table ul,
+table.widefat ul {
+  color: var(--text-primary) !important;
 }
 
 /* Row title (crisp white in dark mode, charcoal in light mode) */

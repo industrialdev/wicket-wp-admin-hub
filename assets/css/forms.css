@@ -128,3 +128,18 @@ body.wp-admin .select2-container--default .select2-results__option--highlighted[
   background-color: var(--wk-color-indigo) !important;
   color: var(--wk-color-white-pure) !important;
 }
+
+/* Core forms.css hardcodes #1d2327 on .form-table th and .form-wrap label; the
+   wicket scheme never loads a core colors stylesheet, so those values leak onto
+   the dark canvas on profile.php and options screens. */
+.form-table th,
+.form-wrap label {
+  color: var(--text-primary) !important;
+}
+
+/* Core paints the selected/hover scheme card light gray; the card label
+   inherits the body text color, so dark mode rendered light text on it. */
+.color-option.selected,
+.color-option:hover {
+  background: var(--surface-raised-bg);
+}
