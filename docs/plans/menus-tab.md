@@ -1,6 +1,6 @@
 # Menus tab: execution plan
 
-**Status:** M0 done (HM-01 spike, 2026-11-25), M1 not started · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
 
 This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
 
@@ -22,7 +22,7 @@ This is the developer checklist for building the Menus tab in this plugin. The t
 | Hub items | 1.9 |
 | Preview as a role | 1.10 |
 | Save and reset | 1.11 |
-| Super-admins from `wp-config.php` | 4.5 |
+| Super-admins from roles and `wp-config.php` | 4.5 |
 | Role list fetched from the MDP | 4.1 (part) |
 | Menu saved per site | 7.1 |
 | Hidden pages blocked by URL | 7.4 |
@@ -43,7 +43,7 @@ Not in this build: icons (1.6) and export and import (1.12). The saved data rese
 
 ```text
 src/
-  SuperAdmins.php              # WICKET_HUB_SUPER_ADMINS reader
+  SuperAdmins.php              # super-admin check: role or WICKET_HUB_SUPER_ADMINS
   RoleCatalog.php              # role list from MDP GET /roles, cached, filterable
   Menu/
     MenuConfig.php             # option read/write, schema, sanitize, reset
@@ -216,13 +216,30 @@ Prove that the prototype's sidebar can be built inside WordPress's own `#adminme
 - **Stories:** 4.5, 7.1
 - **Files:** `src/SuperAdmins.php`
 
+**Done 2026-11-25.** `src/SuperAdmins.php`; tests in `./qa/tests/Unit/AdminHub/SuperAdminsTest.php`. Not wired into the bootstrap yet; HM-09 and HM-13 call it.
+
+**Decision (2026-11-25, Alex): roles count too.** A user is a super-admin when they hold the WP role `super_admin` or `administrator` (`SuperAdmins::ROLES`), **or** their email is in `WICKET_HUB_SUPER_ADMINS`. The base plugin copies MDP roles to WordPress at CAS login, so MDP `super_admin` and `administrator` arrive as WP roles of the same name. The constant stays for Wicket staff on local, staging and test sites without an MDP role. Consequences:
+
+- Every WP `administrator` can configure the menu, including local admin accounts that never came from the MDP.
+- Super-admins see every item, so `super_admin` and `administrator` chips have no effect in the sidebar (HM-09, HM-03 chip list).
+- A role listed in the base plugin's Ignore Roles option never reaches WordPress, so it can't grant super-admin.
+- The role sync only adds roles at login. A role removed in the MDP stays on the WP user until someone removes it.
+
+The parsed constant is memoized; each check is a role intersect plus a set lookup. Non-string entries and a constant that is neither a string nor an array count as empty.
+
+```php
+define('WICKET_HUB_SUPER_ADMINS', 'a@wicket.io, b@wicket.io');
+// or
+define('WICKET_HUB_SUPER_ADMINS', ['a@wicket.io', 'b@wicket.io']);
+```
+
 **Acceptance criteria**
-- [ ] `SuperAdmins::isSuperAdmin(WP_User)` returns true when the user's email is in `WICKET_HUB_SUPER_ADMINS`.
-- [ ] The constant accepts a comma-separated string or an array. Matching ignores case and surrounding spaces.
-- [ ] No constant, or an empty one, means nobody is a super-admin.
-- [ ] Nothing saves or edits the list; no screen offers it.
-- [ ] Result is memoized per request.
-- [ ] QA: unit tests for missing, single, list, case and whitespace.
+- [x] `SuperAdmins::isSuperAdmin(WP_User)` returns true when the user holds the `super_admin` or `administrator` role, or the user's email is in `WICKET_HUB_SUPER_ADMINS`.
+- [x] The constant accepts a comma-separated string or an array. Matching ignores case and surrounding spaces.
+- [x] No constant, or an empty one, means only role holders are super-admins.
+- [x] Nothing saves or edits the list; no screen offers it.
+- [x] Result is memoized per request.
+- [x] QA: unit tests for missing, single, list, case and whitespace, and for the two roles.
 
 #### HM-03 · Fetch the role list from the MDP
 
@@ -521,7 +538,7 @@ Roles differ between environments and there are more than five, so the chips com
 
 ## Tests to add in `./qa`
 
-- `SuperAdmins`: constant missing, single email, list, case and whitespace.
+- `SuperAdmins`: constant missing, single email, list, case and whitespace; `super_admin` and `administrator` roles; other roles don't count.
 - `RoleCatalog`: pagination, de-duplication, Ignore Roles dropped, spaces-to-underscores keys, failed fetch keeps the last good list.
 - `MenuConfig`: sanitizing, malformed entries dropped, unlisted role keys kept, empty label becomes `null`, reset deletes the option.
 - `MenuAccess`: super-admin, single role, combined roles, a role nobody configured, user with no role from the list, capability still enforced; the same fixture checked against the JS Preview rule.
@@ -541,7 +558,7 @@ Roles differ between environments and there are more than five, so the chips com
 | 6 | Sub-items the default does not list (Gravity Forms Settings, Events Calendar Settings): Advanced or shown? | Open | |
 | 7 | Is `post.php` for a hidden post type blocked too? | Answered 2026-11-25 | No. |
 | 8 | Where does a blocked person land if the Dashboard is hidden from their role? | Open | |
-| 9 | Local, staging and test sites need `WICKET_HUB_SUPER_ADMINS` before anyone can open the Menus tab. | Open | |
+| 9 | Local, staging and test sites need `WICKET_HUB_SUPER_ADMINS` before anyone can open the Menus tab. | Answered 2026-11-25 | No longer needed: any `administrator` or `super_admin` is a super-admin. The constant adds Wicket staff who lack those roles. See HM-02. |
 | 10 | `GET /roles` also returns organization-scoped roles (for example "Membership Manager"). Do they get chips, or only system roles? | Open | Proposed: every unique name, because the login sync copies both kinds to WordPress. |
 | 11 | With roles from the MDP, the menu stores the roles an item is hidden for, so a new or unconfigured role sees every item. Is that acceptable, or should a new role see nothing until configured? | Open | Proposed: see everything (capabilities still apply). |
 | 12 | HPOS order edit (`admin.php?page=wc-orders&action=edit`) maps to Orders, so it is blocked when Orders is hidden, but legacy `post.php` is never blocked. Treat `action=edit\|new` on `wc-orders*` as a detail screen? | Open | Proposed: yes; same for Gravity Forms entry view. |
