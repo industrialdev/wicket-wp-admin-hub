@@ -223,6 +223,22 @@ table.widefat tbody th {
   color: var(--text-primary) !important;
 }
 
+/* Core hardcodes dark text inside list tables (.importer-title #000, .widefat
+   ol/p/ul #2c3338); both land unreadable on the dark rows (action-scheduler
+   Log column, import screen titles), so repaint with the theme text token. */
+table.widefat .importer-title {
+  color: var(--text-primary) !important;
+}
+
+.wp-list-table ol,
+table.widefat ol,
+.wp-list-table p,
+table.widefat p,
+.wp-list-table ul,
+table.widefat ul {
+  color: var(--text-primary) !important;
+}
+
 /* Row title (crisp white in dark mode, charcoal in light mode) */
 .wp-list-table .row-title,
 .wp-list-table td.column-primary strong a,

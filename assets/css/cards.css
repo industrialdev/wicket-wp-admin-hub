@@ -312,3 +312,14 @@
 body.woocommerce-embed-page .woocommerce-layout__header-wrapper {
   display: none !important;
 }
+
+/* ------------------------------------------------------------
+   CORE TOOL CARDS
+   ------------------------------------------------------------ */
+/* Core ships .card with a white background (tools.php converter card and
+   friends) while the card text is themed light; the surface must follow
+   the theme or dark mode lands light-on-light. */
+.card {
+  background: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+}
