@@ -12,6 +12,7 @@ namespace WicketAdminHub;
  * @method \WicketAdminHub\Admin\SettingsPage SettingsPage()
  * @method \WicketAdminHub\Admin\LeanAdmin LeanAdmin()
  * @method \WicketAdminHub\Admin\DashboardWidgets DashboardWidgets()
+ * @method \WicketAdminHub\Menu\MenuSnapshot MenuSnapshot()
  */
 final class WicketAdminHub
 {
@@ -60,6 +61,11 @@ final class WicketAdminHub
         if (Settings::isEnabledForUser()) {
             $this->instances['LeanAdmin']        = new Admin\LeanAdmin();
             $this->instances['DashboardWidgets'] = new Admin\DashboardWidgets();
+
+            // After LeanAdmin: both hook admin_menu at PHP_INT_MAX, and
+            // equal priorities run in the order they were added, so the
+            // snapshot sees promote_wc_subscriptions()'s entry. Read-only.
+            $this->instances['MenuSnapshot'] = new Menu\MenuSnapshot();
         }
     }
 

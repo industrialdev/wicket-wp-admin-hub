@@ -1,6 +1,6 @@
 # Menus tab: execution plan
 
-**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02, HM-03, HM-04, HM-05 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+**Status:** M0 done (HM-01 spike, 2026-11-25), M1 done (HM-02 to HM-06, 2026-11-25) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
 
 This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
 
@@ -167,8 +167,8 @@ Advanced page by default: Plugins `plugins.php`, Tools `tools.php`, Comments `ed
 
 Notes for later tickets:
 
-- **HM-06:** For a user without `manage_woocommerce`, Subscriptions and Coupons register as top-level menus (`show_in_menu` is `true`), and HPOS Orders registers under `admin.php`. Those keys won't match the default for such a user. Add aliases to `MenuKeys` if a role needs them.
-- **HM-06:** In HPOS mode WooCommerce removes the legacy Orders entry at `admin_init`. If both entries are ever present, both map to `woocommerce|wc-orders`; keep the first.
+- **HM-09, HM-11 (open):** For a user without `manage_woocommerce`, Subscriptions and Coupons register as top-level menus (`show_in_menu` is `true`), and HPOS Orders registers under `admin.php`. Those keys won't match the default for such a user. HM-06 added no aliases for them; add them to `MenuKeys` if a role needs them.
+- **HM-06 (done):** In HPOS mode WooCommerce removes the legacy Orders entry at `admin_init`. If both entries are ever present, both map to `woocommerce|wc-orders`; the snapshot keeps the first.
 - **HM-10:** The default places the `wicket-settings` sub-items under Site settings but not the Wicket top-level menu itself, so on first run it lands in New pages with its other sub-item (Portus). Marketing is the same: its Coupons sub-item is placed, the menu is not. That follows the first-run decision; revisit if it is noisy.
 - **Open question 6:** sub-items the default does not list (for example Memberships > Bundle Configs, Events > Settings, Gravity Forms > Settings) are not in `known[]`.
 
@@ -346,14 +346,30 @@ Roles differ between environments and there are more than five, so the chips com
 
 - **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892969390436) · **Points:** dev 3 + qa 1 + review 1 = **5** · **Depends on:** none
 - **Stories:** 1.1, 1.8
-- **Files:** `src/Menu/MenuSnapshot.php`
+- **Files:** `src/Menu/MenuSnapshot.php`, `src/WicketAdminHub.php`
+
+**Done 2026-11-25.** `src/Menu/MenuSnapshot.php`, registered in `WicketAdminHub::plugin_setup()` after `LeanAdmin` (enabled users, wp-admin page loads, not AJAX); tests in `./qa/tests/Unit/AdminHub/MenuSnapshotTest.php`. Checked live with WP-CLI against the local stack's 231 menu entries (legacy order storage).
+
+- `capture()` copies `$menu`/`$submenu` at `admin_menu` `PHP_INT_MAX`, before core prunes them by capability. `tree()` builds on first use, so HM-06 alone costs an array copy and two cheap hooks. `items()` is a flat key => item map; `item($key)` looks one up. `MenuSnapshot::build($menu, $submenu)` is the pure builder.
+- Item: `key`, `slug` (as registered, decoded), `title` (HTML with badges, for renames), `name` (plain text without badges, icons or markup), `capability`, `url` (where core links it, relative to wp-admin), `parent` (parent key or null), `source` (`{type: core|plugin|mu-plugin|theme, id}` or null), `children` (top-level only).
+- Keys: entities decoded, `return` dropped, then `MenuKeys::canonical()`. A repeated key keeps the first entry. Separators, empty slugs, nameless entries and sub-items of a parent that is not a top-level item are left out.
+- URLs follow `_wp_menu_output()`: a parent links to its first sub-item, and that sub-item decides whether plugin pages load under `admin.php` or the parent file (`users.php?page=users-user-role-editor.php`, `edit.php?post_type=product&page=product_attributes`).
+- Source: the page callback's file (the last priority-10 callback, because other plugins hook the same page earlier); a `?page=` URL's page; the file that called `register_taxonomy()` then `register_post_type()` (built-ins are core); a wp-admin file is core; a file in the plugins folder is that plugin; a top-level item without one takes its first sub-item's. Folders behind symlinks match by real path.
+- Cost on the local stack (Docker on macOS): about 3 ms cold, 1.3 ms warm per build, mostly `stat` calls; filesystem checks and lookups are memoized per request. HM-20 can measure it on Linux.
 
 **Acceptance criteria**
-- [ ] At `admin_menu` priority `PHP_INT_MAX`, `$menu` and `$submenu` are read into a keyed tree: key, title, capability, URL, parent, source plugin.
-- [ ] Keys follow the rules in "Saved data" (top-level slug; `parent|slug` for sub-items).
-- [ ] The snapshot runs after `LeanAdmin::promote_wc_subscriptions()`.
-- [ ] No change to what users see.
-- [ ] QA: snapshot of a fixture `$menu`/`$submenu`.
+- [x] At `admin_menu` priority `PHP_INT_MAX`, `$menu` and `$submenu` are read into a keyed tree: key, title, capability, URL, parent, source plugin.
+- [x] Keys follow the rules in "Saved data" (top-level slug; `parent|slug` for sub-items).
+- [x] The snapshot runs after `LeanAdmin::promote_wc_subscriptions()`.
+- [x] No change to what users see.
+- [x] QA: snapshot of a fixture `$menu`/`$submenu`.
+
+**Notes for later tickets**
+
+- **HM-13:** REST requests never run `admin_menu`, so `GET /menu` has no snapshot of its own. Options: the Menus tab page passes its snapshot to the JS, or the last super-admin snapshot is stored. Decide in HM-13.
+- **HM-12, HM-14:** the snapshot registers only for users the Hub is enabled for, like `LeanAdmin`. A super-admin who opted out of the Hub, or a role the Hub is off for, has none. Decide whether the URL block and the Menus tab need it for them.
+- **HM-10:** source is the file that holds the code, so a page drawn by a shared library reports the plugin whose copy loaded first: the Hub's own settings page (HyperFields) shows Account Centre, and The Events Calendar pages can show Event Tickets (shared tribe-common). `wc-admin` pages (Analytics, AutomateWoo's runner) report WooCommerce. If the Advanced page needs better names, add an override map there.
+- **HM-10:** the snapshot has `name` but not the plugin's display name. Resolve `source.id` with `get_plugins()` when the Advanced page or the tab needs it, not per request.
 
 ### M2: Config-driven sidebar
 
