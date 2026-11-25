@@ -1,6 +1,6 @@
 # Menus tab: execution plan
 
-**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02, HM-03 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
 
 This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
 
@@ -249,15 +249,25 @@ define('WICKET_HUB_SUPER_ADMINS', ['a@wicket.io', 'b@wicket.io']);
 
 Roles differ between environments and there are more than five, so the chips come from the MDP, not from code. See "Roles".
 
+**Done 2026-11-25.** `src/RoleCatalog.php`; tests in `./qa/tests/Unit/AdminHub/RoleCatalogTest.php`. Not wired into the bootstrap yet; HM-09, HM-13 and HM-14 call it. Built on the proposed answer to open question 10: every unique name, organization-scoped roles included. A site can drop roles with the filter.
+
+- `RoleCatalog::cached()` returns the list from the last good fetch and never calls the MDP. HM-09 (`MenuAccess`) uses it on every admin page load.
+- `RoleCatalog::load(bool $refresh = false)` is for the Menus tab and REST (HM-13). It fetches when the list is missing, older than `CACHE_TTL` (1 day), or `$refresh` is true. It returns `{roles, fetched_at, fetch_failed}`.
+- Each role is `{key, name, super_admin}`. `super_admin` is true for the `SuperAdmins::ROLES` keys: those chips have no effect (HM-02), so the tab can show them locked.
+- The autoloaded option `wicket_admin_hub_role_catalog` stores `{names, fetched_at}`: the unique MDP names and when they were fetched. It is both the cache and the last good list. A failed or partial fetch (any page fails) never overwrites it and is not cached, so the next load tries again.
+- Ignore Roles, the key rule and the `wicket_admin_hub_roles` filter run when the list is read, so changing Ignore Roles needs no refetch. The filter gets and returns `list<{key, name}>`. Entries with no key, and duplicate keys, are dropped after the filter.
+- Key rule: spaces become underscores, nothing else, the same as the login sync. Keys are case-sensitive, so `member` and `Member` are two roles.
+- Pagination: `/roles?page[number]=N&page[size]=100` until `meta.page.total_pages`, capped at 100 pages.
+
 **Acceptance criteria**
-- [ ] `RoleCatalog` reads `GET /roles` through `wicket_api_client()`, following every page of results.
-- [ ] It keeps each unique role name and drops roles listed in the base plugin's Ignore Roles option.
-- [ ] Each role gets its WP key with the login sync's rule: spaces become underscores.
-- [ ] The list is cached. A failed fetch is not cached; the last good list, kept in an option, is used instead.
-- [ ] No MDP call happens on a normal admin page load. Only the Menus tab and "Refresh roles" fetch.
-- [ ] The list is filterable with `wicket_admin_hub_roles`.
-- [ ] The Hub creates no WP roles and changes no capabilities.
-- [ ] QA: pagination, de-duplication, Ignore Roles, key mapping, failed fetch keeps the last good list.
+- [x] `RoleCatalog` reads `GET /roles` through `wicket_api_client()`, following every page of results.
+- [x] It keeps each unique role name and drops roles listed in the base plugin's Ignore Roles option.
+- [x] Each role gets its WP key with the login sync's rule: spaces become underscores.
+- [x] The list is cached. A failed fetch is not cached; the last good list, kept in an option, is used instead.
+- [x] No MDP call happens on a normal admin page load. Only the Menus tab and "Refresh roles" fetch.
+- [x] The list is filterable with `wicket_admin_hub_roles`.
+- [x] The Hub creates no WP roles and changes no capabilities.
+- [x] QA: pagination, de-duplication, Ignore Roles, key mapping, failed fetch keeps the last good list.
 
 #### HM-04 · Store the menu as a versioned site option
 
@@ -539,7 +549,7 @@ Roles differ between environments and there are more than five, so the chips com
 ## Tests to add in `./qa`
 
 - `SuperAdmins`: constant missing, single email, list, case and whitespace; `super_admin` and `administrator` roles; other roles don't count.
-- `RoleCatalog`: pagination, de-duplication, Ignore Roles dropped, spaces-to-underscores keys, failed fetch keeps the last good list.
+- `RoleCatalog`: pagination, de-duplication, Ignore Roles dropped, spaces-to-underscores keys, failed fetch keeps the last good list; `cached()` never fetches; filter output validated; page cap.
 - `MenuConfig`: sanitizing, malformed entries dropped, unlisted role keys kept, empty label becomes `null`, reset deletes the option.
 - `MenuAccess`: super-admin, single role, combined roles, a role nobody configured, user with no role from the list, capability still enforced; the same fixture checked against the JS Preview rule.
 - Renderer: empty group hidden, inactive plugin leaves no gap, new item lands at the bottom; first run sends unmapped items to New pages.
