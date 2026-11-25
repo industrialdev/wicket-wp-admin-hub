@@ -1,0 +1,543 @@
+# Menus tab: execution plan
+
+**Status:** proposed, not started · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+
+This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
+
+- Atlas plan: `wicket://atlas/proposals/feature-admin-hub-menus-tab.md`
+- Requirements: [Wicket Hub User Stories](https://claude.ai/artifact/VC5DsrnaLyzPDsRLxfBvU6), tab "1. Hub menus"
+- Prototype: [Wicket Hub Prototype](https://claude.ai/artifact/5aAV4uuPsVi2r8qowT5N1y), boards "Menus tab" and "Roles tab"
+
+## Scope
+
+| In this build | Story |
+|---|---|
+| Sidebar grouped by task, Wicket default | 1.1 |
+| Rename an item or sub-item | 1.2 |
+| Reorder, move between groups, reparent sub-items | 1.3 |
+| "Visible to" role chips per item and sub-item | 1.4 |
+| Add, rename, reorder and delete groups | 1.5 |
+| Advanced page list | 1.7 |
+| New plugin pages wait until placed | 1.8 |
+| Hub items | 1.9 |
+| Preview as a role | 1.10 |
+| Save and reset | 1.11 |
+| Super-admins from `wp-config.php` | 4.5 |
+| Role list fetched from the MDP | 4.1 (part) |
+| Menu saved per site | 7.1 |
+| Hidden pages blocked by URL | 7.4 |
+
+Not in this build: icons (1.6) and export and import (1.12). The saved data reserves an `icon` field.
+
+## Rules this work must keep
+
+- **Never call `remove_menu_page()`.** It breaks WooCommerce page resolution (`wc-orders`, `wc-admin`). Hidden items stay registered and get a CSS class.
+- **One visibility rule.** The sidebar, the URL block and Preview as all use `MenuAccess::canSee()` (or its JS twin over the same data).
+- **No build step.** The JS is vanilla, like the rest of `assets/js/`.
+- **Tests live in `./qa`** (wicket-warden), never in this repo.
+- **Keep existing settings working:** `wicket_admin_hub_disabled_roles`, `wicket_admin_hub_color_mode` and the user meta keys.
+- **Release bot:** don't edit the version, the plugin header or `composer.json` by hand.
+
+## Target file layout
+
+```text
+src/
+  SuperAdmins.php              # WICKET_HUB_SUPER_ADMINS reader
+  RoleCatalog.php              # role list from MDP GET /roles, cached, filterable
+  Menu/
+    MenuConfig.php             # option read/write, schema, sanitize, reset
+    DefaultMenu.php            # the Wicket default (story 1.1)
+    MenuSnapshot.php           # $menu/$submenu -> keyed tree
+    MenuRenderer.php           # config + snapshot -> $menu/$submenu
+    MenuAccess.php             # canSee(), canSeeAdvanced()
+    RequestMap.php             # current request -> item key
+    AccessGuard.php            # redirect + notice for blocked pages
+    MenuRestController.php     # /wicket-admin-hub/v1/menu
+  Admin/
+    MenusTab.php               # HyperFields tab render + asset enqueue
+assets/
+  js/menus/
+    store.js                   # draft state, dirty flag, undo-free actions
+    tree.js                    # menu tree, drag and drop
+    editor.js                  # item editor, group settings
+    lists.js                   # New pages, Advanced lists, "Move to…"
+    live-sidebar.js            # reorders #adminmenu from the draft
+    preview.js                 # Preview as, URL try-out
+  css/menus-tab.css
+```
+
+## Saved data (option `wicket_admin_hub_menu`)
+
+Autoloaded. No option means the Wicket default. Reset deletes the option.
+
+```json
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "g1",
+      "heading": "Members & orders",
+      "show_heading": true,
+      "items": [
+        {
+          "key": "woocommerce",
+          "label": "Order Management",
+          "hub": false,
+          "icon": null,
+          "hidden_for": ["wicket_store", "wicket_content", "wicket_content_manager"],
+          "children": [
+            { "key": "woocommerce|wc-orders", "label": null, "hidden_for": ["wicket_store", "wicket_content", "wicket_content_manager"] }
+          ]
+        }
+      ]
+    }
+  ],
+  "advanced": ["plugins.php", "tools.php"],
+  "known": ["index.php", "woocommerce", "plugins.php"]
+}
+```
+
+- `label: null` keeps the plugin's own (translated) name. An empty label saves as `null` (story 1.2).
+- Item key = top-level menu slug. Sub-item key = `parent|slug`. Hub items use `wicket-hub-item-<id>`.
+- `hidden_for` lists the role keys whose chip is turned off. Every other role sees the item. See "Roles" for why the menu stores the roles that can't see an item instead of the ones that can.
+- Role keys that the MDP no longer lists are kept on save, so a failed or partial MDP fetch never wipes chip settings. The tab marks them "Not in the MDP".
+- The group's "Visible to (whole group)" is applied in the UI to every item and sub-item that matches the old group setting. It is not stored separately.
+
+## Roles
+
+**Decision (2026-11-25):** the chips are not a fixed set of five. Roles are fetched from the MDP. There are more than five, and the list differs between environments.
+
+- `RoleCatalog` reads `GET /roles` from the MDP through `wicket_api_client()`. It keeps each unique role name and drops the roles in the base plugin's Ignore Roles option (`wicket_admin_settings_wpcassify_ignore_roles`). Those roles never reach WordPress.
+- WP role key = MDP name with spaces turned into underscores, the same rule as the base plugin's login sync (`wicket-wp-base-plugin/includes/integrations/wicket-cas-role-sync.php:92`).
+- The list is cached. A failed fetch is not cached, and the last good list (kept in an option) is used instead, so the tab still works when the MDP is down. The `wicket_admin_hub_roles` filter can change the list.
+- The tab offers "Refresh roles" to fetch the list again.
+- **Store `hidden_for`, not `roles`.** With a list that changes per environment, an allow-list fails closed: a role nobody configured would see nothing. A deny-list lets a new or unconfigured role see every item until a chip is turned off. The item's WP capability still applies. Story 1.8 ("visible to all Hub roles until changed") and 1.9 (new Hub item starts with every role ticked) already work this way.
+- **Who the chips filter:** a user with at least one catalog role. Roles that don't come from the MDP's role list (WordPress and WooCommerce built-ins, membership tiers, MDP tags) are not filtered. This depends on open question 1.
+- **Creating WP roles and their capabilities stays out of the Hub.** The base plugin's login sync creates a missing role with Subscriber capabilities (`wicket-cas-role-sync.php:91`), and capabilities are set in User Role Editor, as the requirements say.
+
+The prototype's five roles remain the examples the Wicket default uses:
+
+| Prototype chip | Role | Key |
+|---|---|---|
+| OP | Order Processor | `wicket_orders` |
+| SM | Store Manager | `wicket_store` |
+| CE | Content Editor | `wicket_content` |
+| CM | Content Manager | `wicket_content_manager` |
+| SA | Site Admin | `wicket_site_admin` |
+
+## Wicket default menu (draft for HM-05)
+
+Slugs marked **verify** must be confirmed on a running site with every plugin active. The Roles column comes from the prototype. It is stored as `hidden_for`: the prototype roles not listed are hidden; every other MDP role sees the item. On an environment without the five roles, the default is visible to everyone the capabilities allow.
+
+| Group | Item (shown as) | Key | Sub-items | Roles |
+|---|---|---|---|---|
+| (divider only) | Dashboard | `index.php` | none | all |
+| Members & orders | Order Management | `woocommerce` | Orders `wc-orders` (HPOS) or `edit.php?post_type=shop_order`; Subscriptions (**verify** HPOS slug); Customers `wc-admin&path=/customers`; Coupons `edit.php?post_type=shop_coupon` | OP, SA |
+| | Memberships | `wicket_member_wp` | Individual Members, Organization Members (**verify**, slugs set at runtime) | OP, SA |
+| | Users | `users.php` | All Users `users.php`; My profile `profile.php` | OP, CE, CM, SA |
+| | Ecommerce Analytics | `wc-admin&path=/analytics/overview` | none | OP, SA |
+| Store | Products | `edit.php?post_type=product` | All Products | OP, SA |
+| | Product set-up (Hub item) | `wicket-hub-item-product-setup` | Brands `product_brand`, Categories `product_cat`, Tags `product_tag`, Attributes `product_attributes`, Role Based Pricing `edit.php?post_type=csp_rules` | SM, SA |
+| | Ecommerce Automations | `automatewoo` (**verify**) | none | SM, SA |
+| Events, forms & jobs | Forms | `gf_edit_forms` | Forms, Entries `gf_entries` | OP, SM, SA |
+| | Events | `edit.php?post_type=tribe_events` | Events, Venues `tribe_venue`, Organizers `tribe_organizer` | OP, SM, SA |
+| | Jobs | `edit.php?post_type=job_listing` | Job listings, Job Alerts (**verify**) | OP, SM, SA |
+| Content | Account Centre | `edit.php?post_type=my-account` | none | SM, CE, CM, SA |
+| | Pages | `edit.php?post_type=page` | All Pages, Add Page | CE, CM, SA |
+| | Posts | `edit.php` | Posts, News `edit.php?post_type=news`, Resources `edit.php?post_type=resources`, Blog `edit.php?post_type=blog` | CE, CM, SA |
+| | Media | `upload.php` | none | CE, CM, SA |
+| Configuration | Membership setup (Hub item) | `wicket-hub-item-membership-setup` | Configs, Tiers (**verify**, CPT slugs set at runtime) | SA |
+| | Site settings (Hub item) | `wicket-hub-item-site-settings` | WooCommerce settings `wc-settings`, Wicket settings `wicket-settings`, Wicket Hub `wicket-admin-hub-settings`, Appearance `themes.php`, Options (**verify**), WordPress settings `options-general.php` | SA |
+
+Advanced page by default: Plugins `plugins.php`, Tools `tools.php`, Comments `edit-comments.php`, ACF `edit.php?post_type=acf-field-group`, HFCM `hfcm-list`, User Role Editor `users.php?page=users-user-role-editor.php`.
+
+Note: News, Resources and Blog are top-level menus today. The default makes them sub-items of Posts, so they depend on the reparenting check in HM-01.
+
+**First save on an existing site (decided 2026-11-25):** every registered item that the default does not map goes to New pages. It shows at the bottom of the sidebar and in the New pages list until it is placed. Only the default's keys start in `known[]`.
+
+## Tickets
+
+Each ticket below is in Asana, in the BUILD section of [Wicket Web Hub ('Adminify')](https://app.asana.com/1/1138832104141584/project/1217836891562554/list/1217837188198761), with its dependencies set (created 2026-11-25). The **Asana** line links to it. When a ticket gets its WWID (once it's added to a sprint), use the WWID in the branch name (`feature/WWID-<id>-<desc>`). Points follow the Atlas ladder (1, 3, 5, 8; dev + qa + review) and match the Atlas plan. QA means tests in `./qa` (wicket-warden).
+
+**Epic:** Wicket Hub: Menus tab and role-based sidebar (Phase 1) · **Total:** 129 pts
+
+### Ticket index
+
+| ID | Title | Milestone | Points | Depends on |
+|---|---|---|---|---|
+| HM-01 | Spike: WordPress-native menu rendering and URL mapping | M0 | 7 | none |
+| HM-02 | Read Wicket super-admins from wp-config.php | M1 | 5 | none |
+| HM-03 | Fetch the role list from the MDP | M1 | 7 | none |
+| HM-04 | Store the menu as a versioned site option | M1 | 7 | none |
+| HM-05 | Define the Wicket default menu | M1 | 7 | HM-01, HM-04 |
+| HM-06 | Snapshot registered admin menus | M1 | 5 | none |
+| HM-07 | Render sidebar order, groups, headings and renames | M2 | 7 | HM-01, HM-05, HM-06 |
+| HM-08 | Render Hub items and moved sub-items | M2 | 7 | HM-07 |
+| HM-09 | Hide items by role and retire the hard-coded sidebar | M2 | 7 | HM-02, HM-03, HM-07 |
+| HM-10 | Data-driven Advanced page and New pages | M2 | 5 | HM-09 |
+| HM-11 | Map admin requests to menu items | M3 | 5 | HM-01, HM-06 |
+| HM-12 | Block hidden pages opened by URL | M3 | 7 | HM-09, HM-11 |
+| HM-13 | REST routes to read, save and reset the menu | M4 | 7 | HM-02, HM-03, HM-04 |
+| HM-14 | Menus tab shell, tree, Save and Reset | M4 | 7 | HM-13 |
+| HM-15 | Item editor | M4 | 7 | HM-14 |
+| HM-16 | Group settings, Add group, Add Hub item | M4 | 5 | HM-14 |
+| HM-17 | Drag and drop and "Move to…" | M4 | 7 | HM-15, HM-16 |
+| HM-18 | Live sidebar follows the draft | M4 | 5 | HM-14 |
+| HM-19 | Preview the menu as a role | M5 | 7 | HM-14 |
+| HM-20 | Accessibility and performance pass | M6 | 5 | HM-17, HM-19 |
+| HM-21 | Update the Atlas package doc | M6 | 3 | HM-13 |
+
+### M0: Renderer spike
+
+#### HM-01 · Spike: WordPress-native menu rendering and URL mapping
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892915579911) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** none
+- **Stories:** 1.1, 1.3, 1.4, 1.9, 7.4
+
+Prove that the prototype's sidebar can be built inside WordPress's own `#adminmenu` without `remove_menu_page()`. Time-boxed to two days. The output is a short findings note in the Atlas plan, not production code.
+
+**Acceptance criteria**
+- [ ] Group headings render inside `#adminmenu`, survive the collapsed sidebar, and are read by a screen reader. The approach (separator entry with a class, or a heading entry) is chosen.
+- [ ] A sub-item moved under another parent (for example Brands under a Hub item) opens the right screen and keeps the right item highlighted (`parent_file`, `submenu_file`).
+- [ ] A top-level CPT menu (News) works as a sub-item of Posts.
+- [ ] It is confirmed whether `$submenu[][4]` takes a CSS class in WP 6.6+.
+- [ ] A rename keeps count badges (`awaiting-mod`, `update-plugins`).
+- [ ] A request for a menu URL (including query arguments such as `admin.php?page=…`, `edit.php?post_type=…`, `wc-admin&path=…`) maps to its item key. Screens that are not menu URLs, such as `post.php`, are not mapped and are not blocked.
+- [ ] Findings and any change of approach are written into the Atlas plan.
+
+### M1: Foundations (no visible change)
+
+#### HM-02 · Read Wicket super-admins from wp-config.php
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892751112016) · **Points:** dev 3 + qa 1 + review 1 = **5** · **Depends on:** none
+- **Stories:** 4.5, 7.1
+- **Files:** `src/SuperAdmins.php`
+
+**Acceptance criteria**
+- [ ] `SuperAdmins::isSuperAdmin(WP_User)` returns true when the user's email is in `WICKET_HUB_SUPER_ADMINS`.
+- [ ] The constant accepts a comma-separated string or an array. Matching ignores case and surrounding spaces.
+- [ ] No constant, or an empty one, means nobody is a super-admin.
+- [ ] Nothing saves or edits the list; no screen offers it.
+- [ ] Result is memoized per request.
+- [ ] QA: unit tests for missing, single, list, case and whitespace.
+
+#### HM-03 · Fetch the role list from the MDP
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892750995659) · **Points:** dev 3 + qa 3 + review 1 = **7** · **Depends on:** none · **Needs:** open question 10
+- **Stories:** 1.4, 4.1
+- **Files:** `src/RoleCatalog.php`
+
+Roles differ between environments and there are more than five, so the chips come from the MDP, not from code. See "Roles".
+
+**Acceptance criteria**
+- [ ] `RoleCatalog` reads `GET /roles` through `wicket_api_client()`, following every page of results.
+- [ ] It keeps each unique role name and drops roles listed in the base plugin's Ignore Roles option.
+- [ ] Each role gets its WP key with the login sync's rule: spaces become underscores.
+- [ ] The list is cached. A failed fetch is not cached; the last good list, kept in an option, is used instead.
+- [ ] No MDP call happens on a normal admin page load. Only the Menus tab and "Refresh roles" fetch.
+- [ ] The list is filterable with `wicket_admin_hub_roles`.
+- [ ] The Hub creates no WP roles and changes no capabilities.
+- [ ] QA: pagination, de-duplication, Ignore Roles, key mapping, failed fetch keeps the last good list.
+
+#### HM-04 · Store the menu as a versioned site option
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892909858285) · **Points:** dev 3 + qa 3 + review 1 = **7** · **Depends on:** none
+- **Stories:** 1.11, 7.1
+- **Files:** `src/Menu/MenuConfig.php`
+
+**Acceptance criteria**
+- [ ] The menu is stored in the autoloaded option `wicket_admin_hub_menu` with `version: 1` (schema in "Saved data" above).
+- [ ] No option returns the Wicket default from `DefaultMenu`.
+- [ ] Reset deletes the option.
+- [ ] Role chips are stored as `hidden_for` (the roles that can't see the item).
+- [ ] Saving sanitizes labels, drops malformed entries, and stores an empty label as `null`.
+- [ ] Role keys the MDP no longer lists are kept, not dropped.
+- [ ] The `icon` field is accepted and kept but not used.
+- [ ] QA: sanitizing cases, malformed entries dropped, unlisted role keys kept, empty label, reset.
+
+#### HM-05 · Define the Wicket default menu
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892915594734) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-01, HM-04
+- **Stories:** 1.1, 1.7, 1.9
+- **Files:** `src/Menu/DefaultMenu.php`
+
+**Acceptance criteria**
+- [ ] The default matches the "Wicket default menu" table: groups, order, headings, shown-as names and Hub items.
+- [ ] The prototype's role chips are stored as `hidden_for` on the five prototype keys. Every other role sees every default item.
+- [ ] Every slug marked **verify** is confirmed on a site with every plugin active.
+- [ ] The default Advanced list is Plugins, Tools, Comments, ACF, HFCM and User Role Editor.
+- [ ] Product set-up, Membership setup and Site settings are Hub items.
+- [ ] HPOS and legacy WooCommerce order screens map to one key.
+- [ ] QA: the default passes `MenuConfig` sanitizing unchanged.
+
+#### HM-06 · Snapshot registered admin menus
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892969390436) · **Points:** dev 3 + qa 1 + review 1 = **5** · **Depends on:** none
+- **Stories:** 1.1, 1.8
+- **Files:** `src/Menu/MenuSnapshot.php`
+
+**Acceptance criteria**
+- [ ] At `admin_menu` priority `PHP_INT_MAX`, `$menu` and `$submenu` are read into a keyed tree: key, title, capability, URL, parent, source plugin.
+- [ ] Keys follow the rules in "Saved data" (top-level slug; `parent|slug` for sub-items).
+- [ ] The snapshot runs after `LeanAdmin::promote_wc_subscriptions()`.
+- [ ] No change to what users see.
+- [ ] QA: snapshot of a fixture `$menu`/`$submenu`.
+
+### M2: Config-driven sidebar
+
+#### HM-07 · Render sidebar order, groups, headings and renames
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892751197197) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-01, HM-05, HM-06
+- **Stories:** 1.1, 1.2, 1.5
+- **Files:** `src/Menu/MenuRenderer.php`, `assets/css/sidebar.css`
+
+**Acceptance criteria**
+- [ ] On a new site the sidebar shows the groups of story 1.1 in order, each with its heading. Dashboard has no heading.
+- [ ] A group with "Show heading" off shows only the divider.
+- [ ] Each item shows its shown-as name; count badges stay.
+- [ ] An item from an inactive plugin is skipped and leaves no empty group or dead link.
+- [ ] "Collapse menu" and "Powered by Wicket" stay at the bottom.
+- [ ] QA: rendered order and headings for the default; inactive-plugin case.
+
+#### HM-08 · Render Hub items and moved sub-items
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892915862691) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-07
+- **Stories:** 1.3, 1.9
+
+**Acceptance criteria**
+- [ ] A Hub item renders as a top-level item with its sub-items.
+- [ ] A sub-item moved to another parent opens its original screen.
+- [ ] The current screen highlights the item and sub-item it sits under in the Hub menu.
+- [ ] Renaming or moving never changes where an item links to.
+- [ ] QA: Hub item render; highlight on a moved sub-item's screen.
+
+#### HM-09 · Hide items by role and retire the hard-coded sidebar
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220893117906880) · **Points:** dev 3 + qa 3 + review 1 = **7** · **Depends on:** HM-02, HM-03, HM-07 · **Needs:** open question 1
+- **Stories:** 1.1, 1.4, 1.5
+- **Files:** `src/Menu/MenuAccess.php`, `src/Admin/LeanAdmin.php`, `assets/css/menu-visibility.css`
+
+**Acceptance criteria**
+- [ ] `MenuAccess::canSee()`: super-admins see every item.
+- [ ] A user with one or more roles from the role list sees an item when at least one of those roles is not in its `hidden_for`.
+- [ ] The item's WP capability still applies.
+- [ ] Users with no role from the role list follow the rule decided in open question 1.
+- [ ] Hidden items stay registered and get the `wicket-hub-hidden` class.
+- [ ] A group, its divider and its heading are hidden when the user can see no item in it.
+- [ ] `LeanAdmin::set_menu_order()`, `add_wc_top_level()`, `redirect_to_wc_screen()` and the item-specific hide rules in `menu-visibility.css` are removed.
+- [ ] QA: super-admin, single role, two roles, a role nobody configured, no role from the list, capability still enforced.
+
+#### HM-10 · Data-driven Advanced page and New pages
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892969728959) · **Points:** dev 3 + qa 1 + review 1 = **5** · **Depends on:** HM-09 · **Needs:** open questions 4, 6
+- **Stories:** 1.7, 1.8
+
+**Acceptance criteria**
+- [ ] The Advanced page lists the `advanced[]` items that exist, with their source plugin. It replaces `advanced_catalog()`.
+- [ ] Site Admins, super-admins and anyone with `manage_options` see an "Advanced" item with a count. Everyone else sees none.
+- [ ] A menu item that is not in `known[]` goes to the bottom of the sidebar and into the New pages list until it is placed.
+- [ ] On an existing site with no saved menu, every registered item the default does not map is a new page (decided).
+- [ ] Placing a page adds it to `known[]`; it is visible to every role until a chip is turned off.
+- [ ] QA: Advanced visibility; a new plugin page appears as new; first run on a site with unmapped plugins.
+
+### M3: Block hidden pages by URL
+
+#### HM-11 · Map admin requests to menu items
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220893117942716) · **Points:** dev 3 + qa 1 + review 1 = **5** · **Depends on:** HM-01, HM-06
+- **Stories:** 1.4, 7.4
+- **Files:** `src/Menu/RequestMap.php`
+
+**Acceptance criteria**
+- [ ] A request whose URL is a menu item's URL (`$pagenow`, `$plugin_page`, `post_type`, `taxonomy`, `path`) maps to that item's key, using the HM-01 findings.
+- [ ] `post.php` (editing a single item) is never mapped, so it is never blocked (decided).
+- [ ] A request with no match returns no key and is never blocked.
+- [ ] QA: a mapping table test covering each screen type.
+
+#### HM-12 · Block hidden pages opened by URL
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892969732695) · **Points:** dev 3 + qa 3 + review 1 = **7** · **Depends on:** HM-09, HM-11 · **Needs:** open question 8
+- **Stories:** 1.4, 1.7, 7.4
+- **Files:** `src/Menu/AccessGuard.php`
+
+**Acceptance criteria**
+- [ ] On `current_screen`, a request for an item the user cannot see redirects to the Dashboard with the notice "You don't have access to that page."
+- [ ] An Advanced-page item is blocked for anyone who cannot see Advanced.
+- [ ] Super-admins are never blocked. AJAX, REST, `admin-post.php` and `post.php` are never blocked.
+- [ ] No redirect loop, including when the Dashboard is hidden for the role.
+- [ ] QA: hidden page redirects; Advanced item opens for `manage_options`; AJAX and REST untouched; no loop.
+
+### M4: Menus tab
+
+#### HM-13 · REST routes to read, save and reset the menu
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892910283876) · **Points:** dev 3 + qa 3 + review 1 = **7** · **Depends on:** HM-02, HM-03, HM-04
+- **Stories:** 1.11, 7.1
+- **Files:** `src/Menu/MenuRestController.php`
+
+**Acceptance criteria**
+- [ ] `GET /wicket-admin-hub/v1/menu` returns the saved menu (or the default), the snapshot, New pages, the Advanced list and the role list with when it was fetched.
+- [ ] `GET …?refresh_roles=1` fetches the role list from the MDP again.
+- [ ] `PUT` validates and saves the whole menu; a malformed menu is rejected with a message and nothing changes.
+- [ ] `DELETE` resets to the Wicket default.
+- [ ] All three return 403 for anyone who is not a super-admin and need the REST nonce.
+- [ ] QA: permission, validation and reset tests.
+
+#### HM-14 · Menus tab shell, tree, Save and Reset
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892910283812) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-13
+- **Stories:** 1.1, 1.11, 4.5
+- **Files:** `src/Admin/MenusTab.php`, `src/Admin/SettingsPage.php`, `assets/js/menus/store.js`, `assets/js/menus/tree.js`, `assets/css/menus-tab.css`
+
+**Acceptance criteria**
+- [ ] A "Menus" tab is added to Wicket > Hub and shown only to super-admins.
+- [ ] The Menu tree shows groups, items and sub-items with "Visible to" chips; renamed items show the original name in grey italics.
+- [ ] Chips come from the role list and stay readable with many roles (full name on hover and for screen readers).
+- [ ] A role key that the MDP no longer lists is marked "Not in the MDP".
+- [ ] "Refresh roles" fetches the role list again.
+- [ ] Selecting an item, sub-item or group opens it in the side panel; nothing selected shows the empty prompt.
+- [ ] Any change shows the unsaved-changes message.
+- [ ] "Save menu" saves and shows the saved message.
+- [ ] "Reset to Wicket default" asks for confirmation; Cancel changes nothing.
+- [ ] QA: tab hidden for non-super-admins; save and reset round trip.
+
+#### HM-15 · Item editor
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892970153500) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-14
+- **Stories:** 1.2, 1.3, 1.4, 1.7, 1.9
+- **Files:** `assets/js/menus/editor.js`
+
+**Acceptance criteria**
+- [ ] "Shown as" holds the current name; a renamed item shows 'Renamed from "<original>"' and "Use original name".
+- [ ] An empty "Shown as" goes back to the original name.
+- [ ] "Visible to" has one chip per role in the role list; with none ticked it shows the item or sub-item "No one can see…" message.
+- [ ] Move up and Move down reorder the item, crossing into the next group at the ends.
+- [ ] "Send to Advanced page" is disabled for a Hub item with sub-items.
+- [ ] "Delete Hub item" is disabled while it has sub-items, with "Move this item's sub-items first."
+- [ ] Sub-items open in the same editor with "← Back to <parent>".
+- [ ] QA: editor actions update the draft as expected.
+
+#### HM-16 · Group settings, Add group, Add Hub item
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220893118152743) · **Points:** dev 3 + qa 1 + review 1 = **5** · **Depends on:** HM-14
+- **Stories:** 1.5, 1.9
+
+**Acceptance criteria**
+- [ ] Group settings has "Show heading" (on by default), "Heading", "Visible to (whole group)", Move group up and down, and "Delete group".
+- [ ] "Visible to (whole group)" applies to every item and sub-item in the group; items set differently keep their own chips.
+- [ ] "Delete group" is disabled while the group has items, with "Move or hide this group's items first."
+- [ ] "+ Add group" adds an empty group at the end and selects it.
+- [ ] "+ Add Hub item" adds "New Hub item" to the selected group (or the last group), with every role ticked, and opens it.
+- [ ] QA: group actions update the draft as expected.
+
+#### HM-17 · Drag and drop and "Move to…"
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892970104101) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-15, HM-16
+- **Stories:** 1.3, 1.7, 1.8, 1.9
+- **Files:** `assets/js/menus/tree.js`, `assets/js/menus/lists.js`
+
+**Acceptance criteria**
+- [ ] Dragging an item above or below another reorders it; dropping it on a group moves it there.
+- [ ] Sub-items can be reordered, or dropped on another item to become its sub-item.
+- [ ] An empty group shows "Empty group. Drag items here."
+- [ ] Dragging an item to the Advanced list hides it, except a Hub item with sub-items.
+- [ ] New pages and Advanced entries offer "Move to…" a group; dragging out of the Advanced list puts an item back.
+- [ ] New pages shows "Nothing new. Every page is placed." when empty.
+- [ ] QA: drag actions update the draft as expected.
+
+#### HM-18 · Live sidebar follows the draft
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892910685909) · **Points:** dev 3 + qa 1 + review 1 = **5** · **Depends on:** HM-14
+- **Stories:** 1.3, 1.11
+- **Files:** `assets/js/menus/live-sidebar.js`
+
+**Acceptance criteria**
+- [ ] On the Menus tab, the real `#adminmenu` reorders, relabels, regroups and hides items as the draft changes.
+- [ ] Leaving the page without saving shows the saved sidebar again; other staff never see the draft.
+- [ ] QA: a draft change shows in the sidebar; a reload without saving reverts it.
+
+### M5: Preview as
+
+#### HM-19 · Preview the menu as a role
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892916140687) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-14
+- **Stories:** 1.10, 7.4
+- **Files:** `assets/js/menus/preview.js`
+
+**Acceptance criteria**
+- [ ] "Show preview" opens a panel; "Preview as" offers Wicket super-admin (everything) and lets the admin pick one or more roles from the role list. (The prototype's fixed choices assumed five roles.)
+- [ ] The preview is headed "As <role>" (or the roles joined with "+") and shows exactly the sidebar those roles would see, including the Advanced count when they see Advanced.
+- [ ] Several roles show everything any of them can see.
+- [ ] "Try opening a page by its address" shows the blocked notice or "opens for <role>".
+- [ ] Preview never saves or changes anything.
+- [ ] QA: the JS rule gives the same result as `MenuAccess::canSee()` on a shared fixture.
+
+### M6: Quality and Atlas
+
+#### HM-20 · Accessibility and performance pass
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892916280260) · **Points:** dev 1 + qa 3 + review 1 = **5** · **Depends on:** HM-17, HM-19 · **Needs:** the "Performance limit" open question in the requirements
+- **Stories:** 6.x
+
+**Acceptance criteria**
+- [ ] Every Menus tab action works with the keyboard alone (Move buttons replace drag and drop).
+- [ ] Chips, switches and the editor have screen-reader names; headings in `#adminmenu` are announced.
+- [ ] Menu build time is measured on a site with every plugin active and stays within the agreed limit.
+- [ ] No MDP call and no extra database query per admin page load.
+
+#### HM-21 · Update the Atlas package doc
+
+- **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892910685845) · **Points:** dev 1 + qa 1 + review 1 = **3** · **Depends on:** HM-13
+- **Files:** `wicket://atlas/packages/wicket-wp-admin-hub.md`, `wicket://atlas/proposals/feature-admin-hub-menus-tab.md`
+
+**Acceptance criteria**
+- [ ] The package doc lists the option key, REST routes, `WICKET_HUB_SUPER_ADMINS`, the `wicket_admin_hub_roles` filter, `SuperAdmins::isSuperAdmin`, `RoleCatalog` and `MenuAccess::canSee`.
+- [ ] The "Menu hiding uses CSS" note describes the class-based hiding.
+- [ ] The plan's `pending: true` flags are removed for the shipped surfaces, and `atlas-cli lint` passes.
+
+## UI copy (from the stories)
+
+| Where | Text |
+|---|---|
+| Tree help | Click any item or sub-item to rename it. Drag to reorder or move between groups. Grey italic names are what the plugin calls it. |
+| Empty group | Empty group. Drag items here. |
+| Nobody ticked (item) | No one can see this item. It will only appear on the Advanced page. |
+| Nobody ticked (sub-item) | No one can see this sub-item. |
+| New pages heading | New pages: at the bottom of the sidebar until placed |
+| New pages empty | Nothing new. Every page is placed. |
+| Advanced list | Hidden from the sidebar. Site Admins and super-admins reach these from Advanced. Drag a sidebar item here to hide it. |
+| Show heading help | On (default): the heading shows above the group. Switch it off to show only the divider line. |
+| Whole-group roles help | Applies to every item and sub-item in this group. Items set differently keep their own chips in the tree. |
+| Delete group disabled | Move or hide this group's items first. |
+| Delete Hub item disabled | Move this item's sub-items first. |
+| Hub item description | Groups pages you drag under it |
+| Unsaved | You have unsaved changes. The live sidebar shows them; staff won't see them until you save. |
+| Saved | Menu saved. Every role sees the change on their next page load. |
+| Reset confirmation | This replaces this site's menu with the Wicket default. Your changes will be lost. (Reset menu / Cancel) |
+| Blocked page | You don't have access to that page. |
+
+## Tests to add in `./qa`
+
+- `SuperAdmins`: constant missing, single email, list, case and whitespace.
+- `RoleCatalog`: pagination, de-duplication, Ignore Roles dropped, spaces-to-underscores keys, failed fetch keeps the last good list.
+- `MenuConfig`: sanitizing, malformed entries dropped, unlisted role keys kept, empty label becomes `null`, reset deletes the option.
+- `MenuAccess`: super-admin, single role, combined roles, a role nobody configured, user with no role from the list, capability still enforced; the same fixture checked against the JS Preview rule.
+- Renderer: empty group hidden, inactive plugin leaves no gap, new item lands at the bottom; first run sends unmapped items to New pages.
+- `AccessGuard`: hidden page redirects; `post.php` never blocked; Advanced page item opens for `manage_options`; AJAX and REST untouched; no redirect loop.
+- REST: 403 for anyone who is not a super-admin; PUT rejects a malformed menu.
+
+## Open questions (owners in the Atlas plan)
+
+| # | Question | Status | Answer |
+|---|---|---|---|
+| 1 | Do roles that aren't in the MDP role list (WordPress and WooCommerce built-ins, membership tiers, MDP tags) ignore the chips? | Open | Proposed: yes. |
+| 2 | Is the five-role set final? | Answered 2026-11-25 | No. Roles are fetched from the MDP. There are more than five and they differ between environments. See "Roles" and HM-03. |
+| 3 | Which starter capabilities do the five roles get when the Hub creates them? | Withdrawn | The Hub no longer creates roles. The base plugin creates them at login and User Role Editor sets capabilities. |
+| 4 | Who sees an unplaced new page in the sidebar before it is placed? | Open | |
+| 5 | On the first save of an existing site, do unmapped items go to New pages? | Answered 2026-11-25 | Yes. |
+| 6 | Sub-items the default does not list (Gravity Forms Settings, Events Calendar Settings): Advanced or shown? | Open | |
+| 7 | Is `post.php` for a hidden post type blocked too? | Answered 2026-11-25 | No. |
+| 8 | Where does a blocked person land if the Dashboard is hidden from their role? | Open | |
+| 9 | Local, staging and test sites need `WICKET_HUB_SUPER_ADMINS` before anyone can open the Menus tab. | Open | |
+| 10 | `GET /roles` also returns organization-scoped roles (for example "Membership Manager"). Do they get chips, or only system roles? | Open | Proposed: every unique name, because the login sync copies both kinds to WordPress. |
+| 11 | With roles from the MDP, the menu stores the roles an item is hidden for, so a new or unconfigured role sees every item. Is that acceptable, or should a new role see nothing until configured? | Open | Proposed: see everything (capabilities still apply). |
