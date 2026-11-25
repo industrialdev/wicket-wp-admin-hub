@@ -1,6 +1,6 @@
 # Menus tab: execution plan
 
-**Status:** proposed, not started · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+**Status:** M0 done (HM-01 spike, 2026-11-25), M1 not started · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
 
 This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
 
@@ -32,6 +32,7 @@ Not in this build: icons (1.6) and export and import (1.12). The saved data rese
 ## Rules this work must keep
 
 - **Never call `remove_menu_page()`.** It breaks WooCommerce page resolution (`wc-orders`, `wc-admin`). Hidden items stay registered and get a CSS class.
+- **Display-only menu changes.** Swap a display copy of `$menu`/`$submenu` in at the `parent_file` filter and restore the originals at `adminmenu`. Leaf slugs are absolute admin URLs; parents use `wicket-hub-top:<key>`. See HM-01 findings.
 - **One visibility rule.** The sidebar, the URL block and Preview as all use `MenuAccess::canSee()` (or its JS twin over the same data).
 - **No build step.** The JS is vanilla, like the rest of `assets/js/`.
 - **Tests live in `./qa`** (wicket-warden), never in this repo.
@@ -196,14 +197,16 @@ Each ticket below is in Asana, in the BUILD section of [Wicket Web Hub ('Adminif
 
 Prove that the prototype's sidebar can be built inside WordPress's own `#adminmenu` without `remove_menu_page()`. Time-boxed to two days. The output is a short findings note in the Atlas plan, not production code.
 
+**Done 2026-11-25.** Findings: Atlas plan, section "M0 findings", and the quirk `wicket://atlas/quirks/wp-admin-menu-display-vs-resolution.md`. No change of approach. Heading entry chosen over separator. New open question 12 (HPOS order edit).
+
 **Acceptance criteria**
-- [ ] Group headings render inside `#adminmenu`, survive the collapsed sidebar, and are read by a screen reader. The approach (separator entry with a class, or a heading entry) is chosen.
-- [ ] A sub-item moved under another parent (for example Brands under a Hub item) opens the right screen and keeps the right item highlighted (`parent_file`, `submenu_file`).
-- [ ] A top-level CPT menu (News) works as a sub-item of Posts.
-- [ ] It is confirmed whether `$submenu[][4]` takes a CSS class in WP 6.6+.
-- [ ] A rename keeps count badges (`awaiting-mod`, `update-plugins`).
-- [ ] A request for a menu URL (including query arguments such as `admin.php?page=…`, `edit.php?post_type=…`, `wc-admin&path=…`) maps to its item key. Screens that are not menu URLs, such as `post.php`, are not mapped and are not blocked.
-- [ ] Findings and any change of approach are written into the Atlas plan.
+- [x] Group headings render inside `#adminmenu`, survive the collapsed sidebar, and are read by a screen reader. The approach (separator entry with a class, or a heading entry) is chosen.
+- [x] A sub-item moved under another parent (for example Brands under a Hub item) opens the right screen and keeps the right item highlighted (`parent_file`, `submenu_file`).
+- [x] A top-level CPT menu (News) works as a sub-item of Posts.
+- [x] It is confirmed whether `$submenu[][4]` takes a CSS class in WP 6.6+.
+- [x] A rename keeps count badges (`awaiting-mod`, `update-plugins`).
+- [x] A request for a menu URL (including query arguments such as `admin.php?page=…`, `edit.php?post_type=…`, `wc-admin&path=…`) maps to its item key. Screens that are not menu URLs, such as `post.php`, are not mapped and are not blocked.
+- [x] Findings and any change of approach are written into the Atlas plan.
 
 ### M1: Foundations (no visible change)
 
@@ -541,3 +544,4 @@ Roles differ between environments and there are more than five, so the chips com
 | 9 | Local, staging and test sites need `WICKET_HUB_SUPER_ADMINS` before anyone can open the Menus tab. | Open | |
 | 10 | `GET /roles` also returns organization-scoped roles (for example "Membership Manager"). Do they get chips, or only system roles? | Open | Proposed: every unique name, because the login sync copies both kinds to WordPress. |
 | 11 | With roles from the MDP, the menu stores the roles an item is hidden for, so a new or unconfigured role sees every item. Is that acceptable, or should a new role see nothing until configured? | Open | Proposed: see everything (capabilities still apply). |
+| 12 | HPOS order edit (`admin.php?page=wc-orders&action=edit`) maps to Orders, so it is blocked when Orders is hidden, but legacy `post.php` is never blocked. Treat `action=edit\|new` on `wc-orders*` as a detail screen? | Open | Proposed: yes; same for Gravity Forms entry view. |
