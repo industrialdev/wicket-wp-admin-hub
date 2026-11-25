@@ -1,6 +1,6 @@
 # Menus tab: execution plan
 
-**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02, HM-03 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02, HM-03, HM-04 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
 
 This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
 
@@ -275,15 +275,31 @@ Roles differ between environments and there are more than five, so the chips com
 - **Stories:** 1.11, 7.1
 - **Files:** `src/Menu/MenuConfig.php`
 
+**Done 2026-11-25.** `src/Menu/MenuConfig.php`, plus a placeholder `src/Menu/DefaultMenu.php` (empty menu in the saved shape) that HM-05 fills; tests in `./qa/tests/Unit/AdminHub/MenuConfigTest.php`. Not wired into the bootstrap yet; HM-07 and HM-13 call it.
+
+- `MenuConfig::get()` returns the saved menu, sanitized, or `DefaultMenu::get()` when there is no option. It is memoized for the request and cleared by `save()` and `reset()`.
+- A stored menu whose `version` is not `1` (or a non-array option) reads as the default and is left in place. A later schema version adds its migration in `get()`.
+- `MenuConfig::save($menu)` sanitizes the whole menu, writes it with autoload on, and returns what was stored. `version` is always set to `1`. Input that is not an array saves an empty menu; HM-13 rejects bad payloads before it gets here.
+- `MenuConfig::reset()` deletes the option. `MenuConfig::isSaved()` tells the tab and REST whether the site uses the default.
+- `MenuConfig::sanitize($menu)` is public so HM-13 can show what a save would store.
+- Sanitizing rules:
+  - Labels, headings and `icon` go through `sanitize_text_field()`. An empty result, or a non-string, is `null` (headings: `''`).
+  - Group ids go through `sanitize_key()`. A group with no usable id is dropped with its items.
+  - Item, sub-item, role, `advanced` and `known` keys are kept as written, only trimmed: menu slugs hold `.`, `?`, `=`, `&`, and role keys are case-sensitive. A key that is empty or holds control characters is dropped. Key normalization (HTML entities, the `return` argument; M0 finding 8) is the caller's job (HM-06, HM-11).
+  - An item or sub-item key used twice anywhere in the menu keeps its first entry. Duplicate group ids and duplicate list entries are dropped too.
+  - Sub-items are one level deep: a sub-item's `children` are not stored.
+  - `hub` is true only for boolean `true`; `show_heading` is false only for boolean `false`.
+  - `hidden_for` is never checked against `RoleCatalog`, so a role key the MDP no longer lists survives.
+
 **Acceptance criteria**
-- [ ] The menu is stored in the autoloaded option `wicket_admin_hub_menu` with `version: 1` (schema in "Saved data" above).
-- [ ] No option returns the Wicket default from `DefaultMenu`.
-- [ ] Reset deletes the option.
-- [ ] Role chips are stored as `hidden_for` (the roles that can't see the item).
-- [ ] Saving sanitizes labels, drops malformed entries, and stores an empty label as `null`.
-- [ ] Role keys the MDP no longer lists are kept, not dropped.
-- [ ] The `icon` field is accepted and kept but not used.
-- [ ] QA: sanitizing cases, malformed entries dropped, unlisted role keys kept, empty label, reset.
+- [x] The menu is stored in the autoloaded option `wicket_admin_hub_menu` with `version: 1` (schema in "Saved data" above).
+- [x] No option returns the Wicket default from `DefaultMenu`.
+- [x] Reset deletes the option.
+- [x] Role chips are stored as `hidden_for` (the roles that can't see the item).
+- [x] Saving sanitizes labels, drops malformed entries, and stores an empty label as `null`.
+- [x] Role keys the MDP no longer lists are kept, not dropped.
+- [x] The `icon` field is accepted and kept but not used.
+- [x] QA: sanitizing cases, malformed entries dropped, unlisted role keys kept, empty label, reset.
 
 #### HM-05 · Define the Wicket default menu
 
@@ -550,7 +566,7 @@ Roles differ between environments and there are more than five, so the chips com
 
 - `SuperAdmins`: constant missing, single email, list, case and whitespace; `super_admin` and `administrator` roles; other roles don't count.
 - `RoleCatalog`: pagination, de-duplication, Ignore Roles dropped, spaces-to-underscores keys, failed fetch keeps the last good list; `cached()` never fetches; filter output validated; page cap.
-- `MenuConfig`: sanitizing, malformed entries dropped, unlisted role keys kept, empty label becomes `null`, reset deletes the option.
+- `MenuConfig`: sanitizing, malformed entries dropped, unlisted role keys kept, empty label becomes `null`, reset deletes the option; default when no option or another version; duplicate keys; one level of sub-items; read memoized.
 - `MenuAccess`: super-admin, single role, combined roles, a role nobody configured, user with no role from the list, capability still enforced; the same fixture checked against the JS Preview rule.
 - Renderer: empty group hidden, inactive plugin leaves no gap, new item lands at the bottom; first run sends unmapped items to New pages.
 - `AccessGuard`: hidden page redirects; `post.php` never blocked; Advanced page item opens for `manage_options`; AJAX and REST untouched; no redirect loop.
