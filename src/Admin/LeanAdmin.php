@@ -12,14 +12,11 @@ namespace WicketAdminHub\Admin;
  * resolution for submenu pages that depend on the parent being present (e.g.
  * WooCommerce wc-orders / wc-admin). CSS keeps every menu registered so pages
  * stay resolvable by URL. This class only does what CSS cannot: render the
- * Advanced landing page, rename menus, and promote WooCommerce screens to
- * top-level.
+ * Advanced landing page and rename menus. The sidebar's order, groups and
+ * names come from the Hub menu (Menu\MenuRenderer).
  */
 class LeanAdmin
 {
-    /** @var array<string,string> Unique menu slug => WooCommerce ?page= target, for redirect entries. */
-    private array $wcRedirects = [];
-
     public function __construct()
     {
         // Hide dashboard widgets
@@ -39,25 +36,17 @@ class LeanAdmin
         // slots the node between the logo (10) and the site name (30).
         add_action('admin_bar_menu', [$this, 'add_environment_marker'], 15);
 
-        // Rename menus and promote WooCommerce screens to top-level.
+        // Rename menus.
         add_action('admin_menu', [$this, 'reorder_and_rename_menus'], 9999);
 
         // Register the Advanced landing page (single menu item, no flyout).
         // Hiding of the originals is handled in admin.css.
         add_action('admin_menu', [$this, 'regroup_admin_menus'], 99999);
 
-        // Promote WooCommerce Subscriptions. Must run at PHP_INT_MAX: WCS
-        // registers its submenu later than 99999.
-        add_action('admin_menu', [$this, 'promote_wc_subscriptions'], PHP_INT_MAX);
-
         // Register and force official Wicket admin color scheme
         add_action('admin_init', [$this, 'register_wicket_admin_color_scheme']);
         add_filter('get_user_option_admin_color', [$this, 'force_wicket_color_scheme']);
         remove_action('admin_color_scheme_picker', 'admin_color_scheme_picker');
-
-        // Enforce brand-aligned sidebar menu ordering
-        add_filter('custom_menu_order', '__return_true');
-        add_filter('menu_order', [$this, 'set_menu_order'], 9999);
 
         // Hide AutomateWoo dashboard widgets by default
         add_filter('get_user_option_automatewoo_dashboard_hidden_widgets', [$this, 'default_hide_automatewoo_widgets']);
@@ -289,7 +278,12 @@ class LeanAdmin
     }
 
     /**
-     * Rename menus and promote WooCommerce screens to top-level.
+     * Rename menus.
+     *
+     * The sidebar's order, groups and shown-as names come from the Hub menu
+     * (Menu\MenuRenderer). The Orders, Subscriptions and Customers shortcut
+     * entries and the fixed menu order were retired with it (HM-07): Order
+     * Management holds those screens.
      */
     public function reorder_and_rename_menus(): void
     {
@@ -299,109 +293,6 @@ class LeanAdmin
             if (($item[2] ?? '') === 'wicket_member_wp') {
                 $menu[$key][0] = __('Memberships', 'wicket-wp-admin-hub');
                 break;
-            }
-        }
-
-        // Promote WooCommerce Orders, Subscriptions, and Customers to top-level
-        // as redirect entries: a unique menu slug that redirects to the real
-        // WooCommerce screen. The slug must NOT be the WC ?page= value, because
-        // WordPress auto-adds a duplicate first submenu under any top-level
-        // during menu finalization; if our slug matched the WC page, that
-        // duplicate would steal resolution and render our redirect page instead
-        // of WooCommerce's screen. See add_wc_top_level().
-        if (post_type_exists('shop_order')) {
-            $this->add_wc_top_level(
-                __('Orders', 'wicket-wp-admin-hub'),
-                'edit_others_shop_orders',
-                'wicket-orders',
-                'wc-orders',
-                'dashicons-clipboard',
-                4
-            );
-
-            // Subscriptions is promoted from promote_wc_subscriptions()
-            // (admin_menu PHP_INT_MAX), where WCS has registered its submenu.
-
-            // Customers (WooCommerce Analytics).
-            $this->add_wc_top_level(
-                __('Customers', 'wicket-wp-admin-hub'),
-                'view_woocommerce_reports',
-                'wicket-customers',
-                'wc-admin&path=/customers',
-                'dashicons-admin-users',
-                6
-            );
-        }
-    }
-
-    /**
-     * Add a top-level sidebar entry that redirects to a WooCommerce screen.
-     *
-     * Uses a UNIQUE menu slug (never the WC ?page= value). WordPress auto-adds
-     * a duplicate first submenu under any top-level during menu finalization;
-     * if our slug matched the WC page, that duplicate would make WP resolve the
-     * WC URL to THIS menu and render the redirect callback forever, instead of
-     * WooCommerce's real callback. A unique slug keeps the WC URL resolving to
-     * WooCommerce; the redirect lands the user there.
-     *
-     * @param string $menuSlug Unique menu slug (e.g. 'wicket-orders').
-     * @param string $wcTarget The WC ?page= value to redirect to.
-     */
-    private function add_wc_top_level(string $title, string $capability, string $menuSlug, string $wcTarget, string $icon, int $position): void
-    {
-        $this->wcRedirects[$menuSlug] = $wcTarget;
-
-        add_menu_page(
-            $title,
-            $title,
-            $capability,
-            $menuSlug,
-            [$this, 'redirect_to_wc_screen'],
-            $icon,
-            $position
-        );
-    }
-
-    /**
-     * Redirect a promoted WooCommerce top-level entry to its real screen.
-     */
-    public function redirect_to_wc_screen(): void
-    {
-        $page = sanitize_text_field(wp_unslash($_GET['page'] ?? ''));
-        $target = $this->wcRedirects[$page] ?? '';
-
-        if ($target !== '') {
-            wp_safe_redirect(admin_url('admin.php?page=' . $target));
-            exit;
-        }
-    }
-
-    /**
-     * Promote the WooCommerce Subscriptions list to a top-level menu.
-     *
-     * Runs at admin_menu PHP_INT_MAX because WooCommerce Subscriptions
-     * registers its submenu after priority 99999. Orders and Customers do not
-     * need this: they are added unconditionally whenever WooCommerce is active.
-     */
-    public function promote_wc_subscriptions(): void
-    {
-        global $submenu;
-
-        if (!post_type_exists('shop_order')) {
-            return;
-        }
-
-        foreach (($submenu['woocommerce'] ?? []) as $sub) {
-            if (($sub[2] ?? '') === 'wc-orders--shop_subscription') {
-                $this->add_wc_top_level(
-                    __('Subscriptions', 'wicket-wp-admin-hub'),
-                    'manage_woocommerce',
-                    'wicket-subscriptions',
-                    'wc-orders--shop_subscription',
-                    'dashicons-products',
-                    5
-                );
-                return;
             }
         }
     }
@@ -697,44 +588,6 @@ class LeanAdmin
         }
 
         return false;
-    }
-
-    /**
-     * Enforce a logical, customer-focused order for the sidebar menu items.
-     */
-    public function set_menu_order(array $menu_order): array
-    {
-        return [
-            'index.php', // Dashboard
-            'separator1', // First separator
-            'wicket-orders', // Orders (WooCommerce)
-            'wicket-subscriptions', // Subscriptions
-            'wicket_member_wp', // Memberships
-            'wicket-customers', // Customers (WooCommerce Analytics)
-            'edit.php?post_type=my-account', // Account Centre
-            'edit.php?post_type=wppcp_group', // Groups CPT
-            'edit.php?post_type=tribe_events', // Events CPT
-            'tec-tickets', // Tickets menu page
-            'edit.php?post_type=tribe_wooticket', // Tickets CPT
-            'edit.php?post_type=job_listing', // Jobs CPT
-            'edit.php?post_type=give_forms', // Donations CPT
-            'edit.php?post_type=page', // Pages
-            'edit.php?post_type=news', // News CPT
-            'edit.php?post_type=resources', // Resources CPT
-            'edit.php?post_type=blog', // Blogs CPT (named 'blog')
-            'edit.php', // Posts
-            'upload.php', // Media
-            'gf_edit_forms', // Forms (Gravity Forms)
-            'edit.php?post_type=product', // Products CPT
-            'admin.php?page=wc-settings&tab=checkout&from=PAYMENTS_MENU_ITEM', // WooCommerce Payments
-            'edit.php?post_type=shop_coupon', // Coupons CPT
-            'wc-admin', // Ecommerce Analytics / wc-admin
-            'wc-admin&path=/analytics/overview', // WooCommerce Analytics Overview
-            'marketing', // WooCommerce Marketing
-            'woocommerce-marketing', // WooCommerce Marketing alternative
-            'separator-last', // Separator before configuration umbrellas
-            'wicket-advanced', // Advanced landing page (all hidden config/dev menus)
-        ];
     }
 
     /**

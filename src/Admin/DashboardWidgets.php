@@ -186,7 +186,7 @@ final class DashboardWidgets
                 'title' => __('Customers', 'wicket-wp-admin-hub'),
                 'desc' => __('View member profiles & history', 'wicket-wp-admin-hub'),
                 'icon' => 'user',
-                'url' => admin_url('admin.php?page=wicket-customers'),
+                'url' => admin_url('admin.php?page=wc-admin&path=/customers'),
             ],
         ];
 

@@ -11,11 +11,11 @@ defined('ABSPATH') || exit;
  * Every registered admin menu item, as a keyed tree (stories 1.1, 1.8).
  *
  * capture() copies `$menu` and `$submenu` at `admin_menu` PHP_INT_MAX, after
- * every plugin has registered its pages and after
- * LeanAdmin::promote_wc_subscriptions() (same priority, added earlier). The
- * copy is taken before core prunes the menu by capability, so a super-admin's
- * snapshot holds every item. The tree is built from the copy on first use.
- * Nothing here changes the globals or what anyone sees.
+ * every plugin has registered its pages. The copy is taken before core prunes
+ * the menu by capability, so a super-admin's snapshot holds every item. The
+ * tree is built from the copy on first use. Nothing here changes the globals
+ * or what anyone sees. MenuRenderer (HM-07) runs the same build() over the
+ * pruned globals, without sources, to draw the sidebar.
  *
  * Item shape (top-level items in sidebar position order, sub-items in
  * registration order):
@@ -229,9 +229,11 @@ final class MenuSnapshot
      * @param array<string, mixed> $submenu
      * @param array<string, string> $postTypeFiles Post type => registering file.
      * @param array<string, string> $taxonomyFiles Taxonomy => registering file.
+     * @param bool $withSources False skips source detection (`source` is null):
+     *                          the renderer needs keys, titles and URLs only.
      * @return list<array<string, mixed>>
      */
-    public static function build(array $menu, array $submenu, array $postTypeFiles = [], array $taxonomyFiles = []): array
+    public static function build(array $menu, array $submenu, array $postTypeFiles = [], array $taxonomyFiles = [], bool $withSources = true): array
     {
         // Sidebar order: WordPress sorts positions with strnatcasecmp() after admin_menu.
         uksort($menu, static fn ($a, $b): int => strnatcasecmp((string) $a, (string) $b));
@@ -247,7 +249,7 @@ final class MenuSnapshot
 
             $slug = (string) $row[2];
             $name = self::plainName((string) ($row[0] ?? ''));
-            $key = MenuKeys::canonical(self::normalizeSlug($slug));
+            $key = self::keyOf($slug);
 
             if ($name === '' || isset($seen[$key])) {
                 continue;
@@ -272,7 +274,7 @@ final class MenuSnapshot
             foreach ($subRows as $sub) {
                 $subSlug = (string) $sub[2];
                 $subName = self::plainName((string) ($sub[0] ?? ''));
-                $subKey = MenuKeys::canonical(self::normalizeSlug($slug) . '|' . self::normalizeSlug($subSlug));
+                $subKey = self::keyOf($subSlug, $slug);
 
                 if ($subName === '' || isset($seen[$subKey])) {
                     continue;
@@ -287,12 +289,12 @@ final class MenuSnapshot
                     'capability' => (string) ($sub[1] ?? ''),
                     'url' => self::subItemUrl($subSlug, $slug, $adminIsParent),
                     'parent' => $key,
-                    'source' => self::source($subSlug, $slug, $files),
+                    'source' => $withSources ? self::source($subSlug, $slug, $files) : null,
                 ];
             }
 
-            $source = self::source($slug, 'admin.php', $files);
-            if ($source === null) {
+            $source = $withSources ? self::source($slug, 'admin.php', $files) : null;
+            if ($source === null && $withSources) {
                 foreach ($children as $child) {
                     if ($child['source'] !== null) {
                         $source = $child['source'];
@@ -315,6 +317,20 @@ final class MenuSnapshot
         }
 
         return $tree;
+    }
+
+    /**
+     * The menu key of a registered entry: the top-level slug, or
+     * `parent|slug` for a sub-item, normalized and canonical.
+     *
+     * @param string $slug The entry's registered slug.
+     * @param string|null $parent The registered parent slug, for a sub-item.
+     */
+    public static function keyOf(string $slug, ?string $parent = null): string
+    {
+        $key = self::normalizeSlug($slug);
+
+        return MenuKeys::canonical($parent === null ? $key : self::normalizeSlug($parent) . '|' . $key);
     }
 
     /**
@@ -406,9 +422,10 @@ final class MenuSnapshot
 
     /**
      * Count bubbles (`awaiting-mod`, `update-plugins`, `*-count`, `*-badge`),
-     * icons and scripts.
+     * icons and scripts: title elements that are not part of the name. The
+     * renderer keeps them when it renames an item.
      */
-    private static function isBadge(\DOMElement $el): bool
+    public static function isBadge(\DOMElement $el): bool
     {
         if (in_array(strtolower($el->tagName), self::SKIP_TAGS, true)) {
             return true;

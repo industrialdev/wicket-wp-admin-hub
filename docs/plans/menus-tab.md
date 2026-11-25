@@ -1,6 +1,6 @@
 # Menus tab: execution plan
 
-**Status:** M0 done (HM-01 spike, 2026-11-25), M1 done (HM-02 to HM-06, 2026-11-25) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+**Status:** M0 done (HM-01 spike, 2026-11-25), M1 done (HM-02 to HM-06, 2026-11-25), M2 in progress (HM-07 done 2026-11-25) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
 
 This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
 
@@ -360,7 +360,7 @@ Roles differ between environments and there are more than five, so the chips com
 **Acceptance criteria**
 - [x] At `admin_menu` priority `PHP_INT_MAX`, `$menu` and `$submenu` are read into a keyed tree: key, title, capability, URL, parent, source plugin.
 - [x] Keys follow the rules in "Saved data" (top-level slug; `parent|slug` for sub-items).
-- [x] The snapshot runs after `LeanAdmin::promote_wc_subscriptions()`.
+- [x] The snapshot runs after `LeanAdmin::promote_wc_subscriptions()`. (HM-07 retired that method; the snapshot still registers after LeanAdmin.)
 - [x] No change to what users see.
 - [x] QA: snapshot of a fixture `$menu`/`$submenu`.
 
@@ -379,22 +379,54 @@ Roles differ between environments and there are more than five, so the chips com
 - **Stories:** 1.1, 1.2, 1.5
 - **Files:** `src/Menu/MenuRenderer.php`, `assets/css/sidebar.css`
 
+**Done 2026-11-25.** `src/Menu/MenuRenderer.php`, registered in `WicketAdminHub::plugin_setup()` after `MenuSnapshot`; heading styles in `assets/css/sidebar.css`; tests in `./qa/tests/Unit/AdminHub/MenuRendererTest.php`. Checked live with WP-CLI on the local stack (admin, and a user with only Subscriber capabilities).
+
+**Scope decided with Alex (2026-11-25):** HM-07 draws the full structure the menu describes, so no page drops out of the sidebar between tickets. It took these parts from later tickets:
+
+- From HM-08: Hub items and sub-items placed under another parent render. Each links to its own screen. The highlight uses WordPress's own current page (below). HM-08 keeps the request-map highlight and its QA.
+- From HM-09: `LeanAdmin::set_menu_order()`, `add_wc_top_level()`, `redirect_to_wc_screen()` and `promote_wc_subscriptions()` are removed. Order Management holds Orders, Subscriptions and Customers. The `wicket-orders`, `wicket-subscriptions` and `wicket-customers` pages are gone, and the dashboard's Customers tile links to `admin.php?page=wc-admin&path=/customers`. The item-specific rules in `menu-visibility.css` stay for HM-09.
+- From HM-10 (interim): registered items the menu does not place follow the groups, after a divider, in WordPress order, with their sub-items that are not placed either. The Advanced page item comes last. `advanced[]` items are left out. HM-10 turns this into New pages with `known[]`.
+
+How it works:
+
+- The swap runs at the `submenu_file` filter (`PHP_INT_MAX`), not `parent_file` as in the M0 findings. It is the last hook before the sidebar prints, so every plugin's `parent_file` and `submenu_file` filter has run, and `get_admin_page_parent()` (after it) only sees the display copy. `adminmenu` (`PHP_INT_MIN`) puts `$menu`, `$submenu`, `$parent_file` and `$submenu_file` back.
+- The display copy is built from the globals as core pruned them for the user, through `MenuSnapshot::build(…, withSources: false)` and `MenuSnapshot::keyOf()`. An item the user can't open (its capability, or for a top-level item one of its sub-items) is skipped. A group with nothing left is skipped with its heading. A Hub item with no sub-item left is skipped.
+- Sub-items are the ones the menu lists. Registered sub-items the menu does not list are not shown (open question 6; HM-10).
+- Headings: an empty-slug row (`wicket-hub-heading`, id `wicket-hub-heading-<group>`); an output buffer puts an `<h2>` into it. With "Show heading" off, or no heading, the row is a separator (`wicket-hub-heading--divider wp-menu-separator`), hidden from screen readers. The first group gets no row when it has no heading.
+- Every placed row has class `wicket-hub-item`. The legacy hide rules in `menu-visibility.css` skip it (they used to hide Users, Order Management and Plugins once their links became absolute URLs; M0 finding 8). Unplaced rows don't get it, so those rules still hide the noise.
+- Classes, id and icon of each registered item are kept; `menu-top-first`/`menu-top-last` are set per group. A Hub item's id is its key.
+- Renames replace the title's text and keep badges and icons, parsed as HTML (memoized per title and label).
+- Highlight: first the parent WordPress itself would light (`get_admin_page_parent()` run on the originals, which fixes post types shown under another menu: legacy Orders, Venues), then the filtered `$parent_file`. For each, `parent|submenu_file` (or `$plugin_page`, `$self`), then the parent alone, looked up by key in the display copy.
+- The block editor, network admin and user admin keep WordPress's own menu.
+- "Powered by Wicket" is not in the sidebar today (only the login logo title). Nothing prints after core's "Collapse menu".
+
 **Acceptance criteria**
-- [ ] On a new site the sidebar shows the groups of story 1.1 in order, each with its heading. Dashboard has no heading.
-- [ ] A group with "Show heading" off shows only the divider.
-- [ ] Each item shows its shown-as name; count badges stay.
-- [ ] An item from an inactive plugin is skipped and leaves no empty group or dead link.
-- [ ] "Collapse menu" and "Powered by Wicket" stay at the bottom.
-- [ ] QA: rendered order and headings for the default; inactive-plugin case.
+- [x] On a new site the sidebar shows the groups of story 1.1 in order, each with its heading. Dashboard has no heading.
+- [x] A group with "Show heading" off shows only the divider.
+- [x] Each item shows its shown-as name; count badges stay.
+- [x] An item from an inactive plugin is skipped and leaves no empty group or dead link.
+- [x] "Collapse menu" and "Powered by Wicket" stay at the bottom. (Collapse is printed by core after the menu; there is no "Powered by Wicket" in the sidebar.)
+- [x] QA: rendered order and headings for the default; inactive-plugin case.
+
+**Notes for later tickets**
+
+- **HM-08:** a `wc-admin` page with a `path` (Customers) lights Order Management but not the sub-item: `$plugin_page` is `wc-admin` without the path. The request map (HM-11) fixes it. An unplaced sub-item's screen lights nothing.
+- **HM-09:** the command palette still lists the registered names and pages (M0 finding 6). The `wicket-hub-hidden` class belongs in `MenuRenderer::itemRows()`, next to `wicket-hub-item`.
+- **HM-10:** the Advanced page item is placed last by key (`MenuRenderer::ADVANCED_PAGE`). It isn't lit on an Advanced-list screen (Plugins, Tools).
+- **HM-20:** the display copy adds one `build()` without sources per admin page load, plus one DOM parse per renamed title that holds markup. Not measured yet.
+- Checked in the browser (Products screen, 1400px and 900px): headings and dividers expanded, folded and auto-folded (783–960px, text visually hidden there too), dark and light. No placed item is hidden by `menu-visibility.css`.
+- **HM-20 (existing, not HM-07):** in core's auto-fold range the Hub sidebar keeps its 234px width while core hides item names, and the open item's label wraps beside its icon ("Prod / ucts"). Same before HM-07.
 
 #### HM-08 · Render Hub items and moved sub-items
 
 - **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892915862691) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-07
 - **Stories:** 1.3, 1.9
 
+Rendering of Hub items and moved sub-items landed in HM-07 (see there); this ticket keeps the highlight and its QA.
+
 **Acceptance criteria**
-- [ ] A Hub item renders as a top-level item with its sub-items.
-- [ ] A sub-item moved to another parent opens its original screen.
+- [x] A Hub item renders as a top-level item with its sub-items. (HM-07)
+- [x] A sub-item moved to another parent opens its original screen. (HM-07)
 - [ ] The current screen highlights the item and sub-item it sits under in the Hub menu.
 - [ ] Renaming or moving never changes where an item links to.
 - [ ] QA: Hub item render; highlight on a moved sub-item's screen.
@@ -412,7 +444,7 @@ Roles differ between environments and there are more than five, so the chips com
 - [ ] Users with no role from the role list follow the rule decided in open question 1.
 - [ ] Hidden items stay registered and get the `wicket-hub-hidden` class.
 - [ ] A group, its divider and its heading are hidden when the user can see no item in it.
-- [ ] `LeanAdmin::set_menu_order()`, `add_wc_top_level()`, `redirect_to_wc_screen()` and the item-specific hide rules in `menu-visibility.css` are removed.
+- [ ] `LeanAdmin::set_menu_order()`, `add_wc_top_level()`, `redirect_to_wc_screen()` and the item-specific hide rules in `menu-visibility.css` are removed. (The four LeanAdmin methods went in HM-07; the CSS rules remain.)
 - [ ] QA: super-admin, single role, two roles, a role nobody configured, no role from the list, capability still enforced.
 
 #### HM-10 · Data-driven Advanced page and New pages
@@ -610,7 +642,7 @@ Roles differ between environments and there are more than five, so the chips com
 - `RoleCatalog`: pagination, de-duplication, Ignore Roles dropped, spaces-to-underscores keys, failed fetch keeps the last good list; `cached()` never fetches; filter output validated; page cap.
 - `MenuConfig`: sanitizing, malformed entries dropped, unlisted role keys kept, empty label becomes `null`, reset deletes the option; default when no option or another version; duplicate keys; one level of sub-items; read memoized.
 - `MenuAccess`: super-admin, single role, combined roles, a role nobody configured, user with no role from the list, capability still enforced; the same fixture checked against the JS Preview rule.
-- Renderer: empty group hidden, inactive plugin leaves no gap, new item lands at the bottom; first run sends unmapped items to New pages.
+- Renderer: empty group hidden, inactive plugin leaves no gap, new item lands at the bottom; first run sends unmapped items to New pages. (HM-07: `MenuRendererTest` covers order, headings, divider, renames, pruning, unplaced items, highlight and the swap.)
 - `AccessGuard`: hidden page redirects; `post.php` never blocked; Advanced page item opens for `manage_options`; AJAX and REST untouched; no redirect loop.
 - REST: 403 for anyone who is not a super-admin; PUT rejects a malformed menu.
 

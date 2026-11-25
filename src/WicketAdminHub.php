@@ -13,6 +13,7 @@ namespace WicketAdminHub;
  * @method \WicketAdminHub\Admin\LeanAdmin LeanAdmin()
  * @method \WicketAdminHub\Admin\DashboardWidgets DashboardWidgets()
  * @method \WicketAdminHub\Menu\MenuSnapshot MenuSnapshot()
+ * @method \WicketAdminHub\Menu\MenuRenderer MenuRenderer()
  */
 final class WicketAdminHub
 {
@@ -62,10 +63,11 @@ final class WicketAdminHub
             $this->instances['LeanAdmin']        = new Admin\LeanAdmin();
             $this->instances['DashboardWidgets'] = new Admin\DashboardWidgets();
 
-            // After LeanAdmin: both hook admin_menu at PHP_INT_MAX, and
-            // equal priorities run in the order they were added, so the
-            // snapshot sees promote_wc_subscriptions()'s entry. Read-only.
+            // Read-only: captures every registered page at admin_menu PHP_INT_MAX.
             $this->instances['MenuSnapshot'] = new Menu\MenuSnapshot();
+
+            // Draws the sidebar from the saved menu (or the Wicket default).
+            $this->instances['MenuRenderer'] = new Menu\MenuRenderer();
         }
     }
 

@@ -302,3 +302,97 @@ body.folded #collapse-button .collapse-button-label {
   display: none !important;
 }
 
+
+/* ----------------------------------------------------------
+   Group headings and dividers (Hub menu, Menu\MenuRenderer)
+   - li.wicket-hub-heading: a divider line, then the group's heading (an h2
+     the renderer puts into the row).
+   - li.wicket-hub-heading--divider: "Show heading" off, or the divider
+     before unplaced items. It is a separator row, so core hides it from
+     screen readers; the selectors outrank menu-visibility.css, which hides
+     plain separators.
+   - The first row of the menu has no line above it.
+   - Collapsed sidebar: the line stays, the text is hidden visually but
+     still read by screen readers.
+   ---------------------------------------------------------- */
+#adminmenu li.wicket-hub-heading,
+#adminmenu li.wicket-hub-heading.wp-menu-separator {
+  display: block !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 12px 12px 4px !important;
+  padding: 12px 0 0 !important;
+  border-top: 1px solid var(--sidebar-border) !important;
+  background: transparent !important;
+  cursor: default !important;
+  list-style: none !important;
+}
+
+#adminmenu li.wicket-hub-heading.wp-menu-separator {
+  margin: 8px 12px !important;
+  padding: 0 !important;
+}
+
+#adminmenu li.wicket-hub-heading.wp-menu-separator .separator {
+  display: none !important;
+}
+
+#adminmenu > li.wicket-hub-heading:first-child {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+#adminmenu .wicket-hub-heading__text {
+  margin: 0 !important;
+  padding: 0 4px !important;
+  color: var(--sidebar-text) !important;
+  opacity: 0.6;
+  font-family: var(--font) !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+body.folded #adminmenu li.wicket-hub-heading {
+  margin: 8px 8px !important;
+  padding: 0 !important;
+}
+
+body.folded #adminmenu .wicket-hub-heading__text {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Core's auto-fold (783-960px) hides item names like the folded rail, so
+   the heading text goes too. */
+@media only screen and (min-width: 783px) and (max-width: 960px) {
+  .auto-fold #adminmenu li.wicket-hub-heading {
+    margin: 8px 8px !important;
+    padding: 0 !important;
+  }
+
+  .auto-fold #adminmenu .wicket-hub-heading__text {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+}
