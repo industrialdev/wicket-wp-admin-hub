@@ -209,7 +209,9 @@ table.widefat tbody td {
 
 /* Posts/Pages list tables render the title and checkbox cells as tbody th, which core keeps
    vertical-align: top and borderless (core only borders thead). Center the title and carry
-   the td row separator onto th so the divider stays unbroken (WWID-2986). */
+   the td row separator onto th so the divider stays unbroken (WWID-2986). Core also
+   hardcodes #50575e on .widefat th (row headers like application passwords), unreadable
+   on the dark card. */
 .wp-list-table tbody th,
 table.widefat tbody th {
   vertical-align: middle !important;
@@ -218,6 +220,7 @@ table.widefat tbody th {
   border-top: none !important;
   border-left: none !important;
   border-right: none !important;
+  color: var(--text-primary) !important;
 }
 
 /* Row title (crisp white in dark mode, charcoal in light mode) */
