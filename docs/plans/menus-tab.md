@@ -1,6 +1,6 @@
 # Menus tab: execution plan
 
-**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02, HM-03, HM-04 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
+**Status:** M0 done (HM-01 spike, 2026-11-25), M1 in progress (HM-02, HM-03, HM-04, HM-05 done) · **Phase:** 1 (menus and roles first) · **Updated:** 2026-11-25
 
 This is the developer checklist for building the Menus tab in this plugin. The tickets in this file are in Asana. The Atlas plan holds the shared parts: the contract others build on and the open-question owners. Points here match the Atlas plan; keep the two in step:
 
@@ -48,6 +48,7 @@ src/
   Menu/
     MenuConfig.php             # option read/write, schema, sanitize, reset
     DefaultMenu.php            # the Wicket default (story 1.1)
+    MenuKeys.php               # one key per screen (HPOS/legacy aliases)
     MenuSnapshot.php           # $menu/$submenu -> keyed tree
     MenuRenderer.php           # config + snapshot -> $menu/$submenu
     MenuAccess.php             # canSee(), canSeeAdvanced()
@@ -126,33 +127,50 @@ The prototype's five roles remain the examples the Wicket default uses:
 | CM | Content Manager | `wicket_content_manager` |
 | SA | Site Admin | `wicket_site_admin` |
 
-## Wicket default menu (draft for HM-05)
+## Wicket default menu
 
-Slugs marked **verify** must be confirmed on a running site with every plugin active. The Roles column comes from the prototype. It is stored as `hidden_for`: the prototype roles not listed are hidden; every other MDP role sees the item. On an environment without the five roles, the default is visible to everyone the capabilities allow.
+`src/Menu/DefaultMenu.php` (HM-05). Every key was checked on the local stack (WordPress 6.9.4, WooCommerce 10.9.4) with every plugin active, in both legacy and HPOS order storage. WP Job Manager, Job Alerts, HFCM and Role Based Pricing were loaded for that request only.
 
-| Group | Item (shown as) | Key | Sub-items | Roles |
+The Roles column comes from the prototype. It is stored as `hidden_for`: the prototype roles not listed are hidden; every other MDP role sees the item. A sub-item has the same chips as its item. On an environment without the five roles, the default is visible to everyone the capabilities allow.
+
+Key rules: a sub-item key is `parent|slug` with its **original** parent. A top-level menu shown as a sub-item (News under Posts, Appearance under Site settings) keeps its top-level key. Keys hold `&`, not `&amp;`. "(own)" means `label: null`: the plugin's own name.
+
+| Group (id) | Item, shown as | Key | Sub-items, shown as: key | Roles |
 |---|---|---|---|---|
-| (divider only) | Dashboard | `index.php` | none | all |
-| Members & orders | Order Management | `woocommerce` | Orders `wc-orders` (HPOS) or `edit.php?post_type=shop_order`; Subscriptions (**verify** HPOS slug); Customers `wc-admin&path=/customers`; Coupons `edit.php?post_type=shop_coupon` | OP, SA |
-| | Memberships | `wicket_member_wp` | Individual Members, Organization Members (**verify**, slugs set at runtime) | OP, SA |
-| | Users | `users.php` | All Users `users.php`; My profile `profile.php` | OP, CE, CM, SA |
+| `dashboard` (divider only) | Dashboard (own) | `index.php` | none | all |
+| `members-orders` "Members & orders" | Order Management | `woocommerce` | Orders: `woocommerce\|wc-orders`; Subscriptions: `woocommerce\|wc-orders--shop_subscription`; Customers: `woocommerce\|wc-admin&path=/customers`; Coupons: `woocommerce-marketing\|edit.php?post_type=shop_coupon` | OP, SA |
+| | Memberships | `wicket_member_wp` | Individual Members: `wicket_member_wp\|individual_member_list`; Organization Members: `wicket_member_wp\|org_member_list` | OP, SA |
+| | Users (own) | `users.php` | All Users: `users.php\|users.php`; My profile: `users.php\|profile.php` | OP, CE, CM, SA |
 | | Ecommerce Analytics | `wc-admin&path=/analytics/overview` | none | OP, SA |
-| Store | Products | `edit.php?post_type=product` | All Products | OP, SA |
-| | Product set-up (Hub item) | `wicket-hub-item-product-setup` | Brands `product_brand`, Categories `product_cat`, Tags `product_tag`, Attributes `product_attributes`, Role Based Pricing `edit.php?post_type=csp_rules` | SM, SA |
-| | Ecommerce Automations | `automatewoo` (**verify**) | none | SM, SA |
-| Events, forms & jobs | Forms | `gf_edit_forms` | Forms, Entries `gf_entries` | OP, SM, SA |
-| | Events | `edit.php?post_type=tribe_events` | Events, Venues `tribe_venue`, Organizers `tribe_organizer` | OP, SM, SA |
-| | Jobs | `edit.php?post_type=job_listing` | Job listings, Job Alerts (**verify**) | OP, SM, SA |
-| Content | Account Centre | `edit.php?post_type=my-account` | none | SM, CE, CM, SA |
-| | Pages | `edit.php?post_type=page` | All Pages, Add Page | CE, CM, SA |
-| | Posts | `edit.php` | Posts, News `edit.php?post_type=news`, Resources `edit.php?post_type=resources`, Blog `edit.php?post_type=blog` | CE, CM, SA |
-| | Media | `upload.php` | none | CE, CM, SA |
-| Configuration | Membership setup (Hub item) | `wicket-hub-item-membership-setup` | Configs, Tiers (**verify**, CPT slugs set at runtime) | SA |
-| | Site settings (Hub item) | `wicket-hub-item-site-settings` | WooCommerce settings `wc-settings`, Wicket settings `wicket-settings`, Wicket Hub `wicket-admin-hub-settings`, Appearance `themes.php`, Options (**verify**), WordPress settings `options-general.php` | SA |
+| `store` "Store" | Products (own) | `edit.php?post_type=product` | All Products: `edit.php?post_type=product\|edit.php?post_type=product` | OP, SA |
+| | Product set-up (Hub item) | `wicket-hub-item-product-setup` | Brands, Categories, Tags: `edit.php?post_type=product\|edit-tags.php?taxonomy=product_{brand,cat,tag}&post_type=product`; Attributes: `edit.php?post_type=product\|product_attributes`; Role Based Pricing: `edit.php?post_type=csp_rules` | SM, SA |
+| | Ecommerce Automations | `automatewoo` | none | SM, SA |
+| `events-forms-jobs` "Events, forms & jobs" | Forms (own) | `gf_edit_forms` | Forms: `gf_edit_forms\|gf_edit_forms`; Entries: `gf_edit_forms\|gf_entries` | OP, SM, SA |
+| | Events (own) | `edit.php?post_type=tribe_events` | Events, Venues, Organizers: `edit.php?post_type=tribe_events\|edit.php?post_type={tribe_events,tribe_venue,tribe_organizer}` | OP, SM, SA |
+| | Jobs | `edit.php?post_type=job_listing` | Job listings: `edit.php?post_type=job_listing\|edit.php?post_type=job_listing`; Job Alerts: `edit.php?post_type=job_listing\|edit.php?post_type=job_alert` | OP, SM, SA |
+| `content` "Content" | Account Centre (own) | `edit.php?post_type=my-account` | none | SM, CE, CM, SA |
+| | Pages (own) | `edit.php?post_type=page` | All Pages, Add Page: `edit.php?post_type=page\|{edit,post-new}.php?post_type=page` | CE, CM, SA |
+| | Posts (own) | `edit.php` | Posts: `edit.php\|edit.php`; News: `edit.php?post_type=news`; Resources: `edit.php?post_type=resources`; Blog: `edit.php?post_type=blog` | CE, CM, SA |
+| | Media (own) | `upload.php` | none | CE, CM, SA |
+| `configuration` "Configuration" | Membership setup (Hub item) | `wicket-hub-item-membership-setup` | Configs: `wicket_member_wp\|edit.php?post_type=wicket_mship_config`; Tiers: `wicket_member_wp\|edit.php?post_type=wicket_mship_tier` | SA |
+| | Site settings (Hub item) | `wicket-hub-item-site-settings` | WooCommerce settings: `woocommerce\|wc-settings`; Wicket settings: `wicket-settings\|wicket-settings`; Wicket Hub: `wicket-settings\|wicket-admin-hub-settings`; Appearance: `themes.php`; Options (ACF): `acf-options-global`; WordPress settings: `options-general.php` | SA |
 
-Advanced page by default: Plugins `plugins.php`, Tools `tools.php`, Comments `edit-comments.php`, ACF `edit.php?post_type=acf-field-group`, HFCM `hfcm-list`, User Role Editor `users.php?page=users-user-role-editor.php`.
+Advanced page by default: Plugins `plugins.php`, Tools `tools.php`, Comments `edit-comments.php`, ACF `edit.php?post_type=acf-field-group`, HFCM `hfcm-list`, User Role Editor `users.php|users-user-role-editor.php`. The Wicket theme removes the Comments menu (`custom/config.php:175`), so on sites with the theme the Advanced page skips it.
 
-Note: News, Resources and Blog are top-level menus today. The default makes them sub-items of Posts, so they depend on the reparenting check in HM-01.
+**One key per screen (`MenuKeys::canonical()`).** WooCommerce registers some screens under a different slug depending on site settings. The menu stores the HPOS and Marketing slugs; HM-06 and HM-11 pass each registered key through `canonical()`:
+
+| Registered | Stored |
+|---|---|
+| `woocommerce\|edit.php?post_type=shop_order` (legacy storage) | `woocommerce\|wc-orders` |
+| `woocommerce\|edit.php?post_type=shop_subscription` (legacy storage) | `woocommerce\|wc-orders--shop_subscription` |
+| `woocommerce\|edit.php?post_type=shop_coupon` (Marketing feature off) | `woocommerce-marketing\|edit.php?post_type=shop_coupon` |
+
+Notes for later tickets:
+
+- **HM-06:** For a user without `manage_woocommerce`, Subscriptions and Coupons register as top-level menus (`show_in_menu` is `true`), and HPOS Orders registers under `admin.php`. Those keys won't match the default for such a user. Add aliases to `MenuKeys` if a role needs them.
+- **HM-06:** In HPOS mode WooCommerce removes the legacy Orders entry at `admin_init`. If both entries are ever present, both map to `woocommerce|wc-orders`; keep the first.
+- **HM-10:** The default places the `wicket-settings` sub-items under Site settings but not the Wicket top-level menu itself, so on first run it lands in New pages with its other sub-item (Portus). Marketing is the same: its Coupons sub-item is placed, the menu is not. That follows the first-run decision; revisit if it is noisy.
+- **Open question 6:** sub-items the default does not list (for example Memberships > Bundle Configs, Events > Settings, Gravity Forms > Settings) are not in `known[]`.
 
 **First save on an existing site (decided 2026-11-25):** every registered item that the default does not map goes to New pages. It shows at the bottom of the sidebar and in the New pages list until it is placed. Only the default's keys start in `known[]`.
 
@@ -305,16 +323,24 @@ Roles differ between environments and there are more than five, so the chips com
 
 - **Asana:** [task](https://app.asana.com/1/1138832104141584/project/1217836891562554/task/1220892915594734) · **Points:** dev 5 + qa 1 + review 1 = **7** · **Depends on:** HM-01, HM-04
 - **Stories:** 1.1, 1.7, 1.9
-- **Files:** `src/Menu/DefaultMenu.php`
+- **Files:** `src/Menu/DefaultMenu.php`, `src/Menu/MenuKeys.php`
+
+**Done 2026-11-25.** `src/Menu/DefaultMenu.php` and `src/Menu/MenuKeys.php`; tests in `./qa/tests/Unit/AdminHub/DefaultMenuTest.php`. `MenuConfigTest` now compares the no-option case with `DefaultMenu::get()` instead of an empty menu. Not wired into the bootstrap yet; HM-06, HM-07 and HM-11 use it. See "Wicket default menu" for the keys and the notes for later tickets.
+
+- Group ids: `dashboard`, `members-orders`, `store`, `events-forms-jobs`, `content`, `configuration`. Dashboard's group has no heading (`show_heading: false`).
+- The five prototype role keys and the three Hub item keys are constants on `DefaultMenu`.
+- Labels that differ from the plugin's name are translated with `__()`, so `get()` runs after `init`.
+- `known[]` is every registered key the default places: non-Hub items, sub-items and the Advanced list.
+- Every key was checked live with WP-CLI against the real `$menu`/`$submenu` in both order storage modes. Only `edit-comments.php` was missing: the Wicket theme removes it.
 
 **Acceptance criteria**
-- [ ] The default matches the "Wicket default menu" table: groups, order, headings, shown-as names and Hub items.
-- [ ] The prototype's role chips are stored as `hidden_for` on the five prototype keys. Every other role sees every default item.
-- [ ] Every slug marked **verify** is confirmed on a site with every plugin active.
-- [ ] The default Advanced list is Plugins, Tools, Comments, ACF, HFCM and User Role Editor.
-- [ ] Product set-up, Membership setup and Site settings are Hub items.
-- [ ] HPOS and legacy WooCommerce order screens map to one key.
-- [ ] QA: the default passes `MenuConfig` sanitizing unchanged.
+- [x] The default matches the "Wicket default menu" table: groups, order, headings, shown-as names and Hub items.
+- [x] The prototype's role chips are stored as `hidden_for` on the five prototype keys. Every other role sees every default item.
+- [x] Every slug marked **verify** is confirmed on a site with every plugin active.
+- [x] The default Advanced list is Plugins, Tools, Comments, ACF, HFCM and User Role Editor.
+- [x] Product set-up, Membership setup and Site settings are Hub items.
+- [x] HPOS and legacy WooCommerce order screens map to one key.
+- [x] QA: the default passes `MenuConfig` sanitizing unchanged.
 
 #### HM-06 · Snapshot registered admin menus
 
