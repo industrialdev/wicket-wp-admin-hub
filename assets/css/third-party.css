@@ -1113,3 +1113,96 @@ div[data-value] > input[aria-autocomplete="list"] {
   color: var(--text-muted) !important;
   background-color: transparent !important;
 }
+
+/* The Events Calendar notifications header (common/ian-client). TEC's JS
+   wraps the list title and first title action in .ian-header, a white,
+   fixed-height band with negative margins, which pushed the remaining
+   title actions (Manager) onto their own row. Flatten the wrappers so the
+   title row flows like Posts and Pages. */
+.ian-header,
+.ian-header .ian-inner-wrapper {
+  display: contents !important;
+}
+
+/* The bell itself: admin.js docks it into #screen-meta-links beside Screen
+   Options. TEC paints it as a fixed dark SVG with a WP-blue hover, so
+   redraw it as an outline icon button that matches Screen Options. */
+#screen-meta-links .ian-client {
+  float: none !important;
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+  background: transparent !important;
+  border: 1px solid var(--card-border-color) !important;
+  border-radius: 5px !important;
+  color: var(--muted) !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s, color 0.15s !important;
+}
+
+#screen-meta-links .ian-client::before {
+  content: "\f16d";
+  font-family: dashicons;
+  font-size: 18px;
+  line-height: 1;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+#screen-meta-links .ian-client:hover,
+#screen-meta-links .ian-client.active {
+  background: var(--card-tint-bg) !important;
+  color: var(--white) !important;
+}
+
+#screen-meta-links .ian-client.unread::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--coral);
+  pointer-events: none;
+}
+
+/* TEC notifications panel: built from TEC's own colour variables on a
+   light grey surface, while the Hub ink leaks in. Map the variables to the
+   Hub tokens so the panel follows the theme. */
+.ian-sidebar {
+  --tec-color-background: var(--card-bg-solid);
+  --tec-admin-core-grey-0: var(--card-tint-bg);
+  --tec-admin-core-grey-10: var(--card-border-color);
+  --tec-admin-core-grey-50: var(--text-muted);
+  --tec-admin-core-grey-80: var(--text-primary);
+  --tec-admin-core-blue-50: var(--link);
+  color: var(--text-primary) !important;
+  border-left: 1px solid var(--card-border-color) !important;
+  /* TEC offsets the panel with --tec-spacer-13, undefined on list screens,
+     so it resolved to 0 and the admin bar covered its title and close. */
+  top: var(--wp-admin--admin-bar--height, 32px) !important;
+}
+
+.ian-sidebar__content {
+  background: var(--card-tint-bg) !important;
+}
+
+.ian-sidebar__title {
+  color: var(--text-primary) !important;
+}
+
+.ian-sidebar__separator div {
+  background: var(--card-bg-solid) !important;
+}
+
+/* The close (X) icon is a dark image; lift it on the dark theme. */
+html:not([data-wk-theme="light"]) .ian-sidebar__title img {
+  filter: invert(1) brightness(1.6);
+}

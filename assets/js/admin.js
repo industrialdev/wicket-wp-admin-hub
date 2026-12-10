@@ -69,5 +69,23 @@
         kbd.textContent = '⌘K';
       }
     }
+
+    dockTecNotificationsBell();
   });
+
+  // The Events Calendar injects its notifications bell (.ian-client) into the
+  // page title row, where it lands under the Hub's top-right Screen Options.
+  // Dock it into #screen-meta-links instead (third-party.css styles it there).
+  // TEC builds the bell on DOMContentLoaded and handles clicks by delegation
+  // on the data attribute, so moving the node keeps it working; the load
+  // pass catches the case where TEC's handler runs after ours.
+  function dockTecNotificationsBell() {
+    var links = document.getElementById('screen-meta-links');
+    var bell = document.querySelector('.ian-client[data-tec-ian-trigger="iconIan"]');
+    if (links && bell && bell.parentElement !== links) {
+      links.insertBefore(bell, links.firstChild);
+    }
+  }
+
+  window.addEventListener('load', dockTecNotificationsBell);
 })();
