@@ -413,6 +413,40 @@ article.gform-dropdown,
   border-color: var(--field-border) !important;
 }
 
+/* Gutenberg SelectControl sits in a fixed-height box and draws its own
+   chevron in the suffix slot. The global select padding in forms.css clipped
+   the value vertically, and the Hub caret doubled the chevron. */
+.components-select-control__input {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.components-input-control__container:has(> .components-input-control__suffix) > .components-select-control__input {
+  background-image: none !important;
+}
+
+/* Gutenberg Modal (memberships Season, Bundle and Member dialogs) hard-codes
+   a white frame while its title and labels follow the theme ink. Block
+   editor screens keep the `fresh` scheme and stay untouched. */
+body.admin-color-wicket .components-modal__frame {
+  background-color: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Gutenberg CheckboxControl draws a hard-coded white check on the accent;
+   on the dark theme's yellow it disappears. Use the button ink instead. */
+body.admin-color-wicket :is(.components-checkbox-control__checked, .components-checkbox-control__indeterminate) {
+  fill: var(--btn-primary-text) !important;
+}
+
+/* Membership Tier summary (Status, Type, Category, Grace Period, # of
+   Members) passes color="#3c434a" to Gutenberg Text, which is unreadable on
+   the dark theme. */
+body.admin_page_wicket_membership_tier_edit .components-text {
+  color: var(--text-primary) !important;
+}
+
 .woocommerce-table,
 .woocommerce-table.is-empty {
   background: var(--card-bg-solid) !important;
@@ -913,4 +947,169 @@ body[class*="tm"] .nav-tab:hover {
 .wpml-strings-widgets-header .utilities-icon {
   background: var(--card-tint-bg) !important;
   color: var(--text-primary) !important;
+}
+
+/* react-select (wicket-wp-memberships Config, Tier, Bundle and Member
+   screens). Its typing field is an <input type="text"> sitting inside the
+   control, so the global field rule in forms.css drew a second bordered,
+   padded box over the selected value. Strip it back to a bare caret; the
+   container/attribute pair matches react-select with or without a
+   classNamePrefix. */
+div[data-value] > input[aria-autocomplete="list"] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+  color: inherit !important;
+}
+
+/* Control, menu and pills: memberships uses classNamePrefix="select".
+   The menu portals to <body>, so these cannot be scoped to the app root. */
+.select__control {
+  background-color: var(--field-bg) !important;
+  border-color: var(--field-border) !important;
+}
+
+.select__control--is-focused {
+  border-color: var(--link) !important;
+  box-shadow: 0 0 0 1px var(--link) !important;
+}
+
+.select__single-value,
+.select__input-container {
+  color: var(--field-text) !important;
+}
+
+.select__placeholder,
+.select__indicator,
+.select__menu-notice {
+  color: var(--text-muted) !important;
+}
+
+.select__indicator-separator {
+  background-color: var(--field-border) !important;
+}
+
+.select__menu {
+  background-color: var(--card-bg-solid) !important;
+  border: 1px solid var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+.select__option {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+}
+
+.select__option--is-focused {
+  background-color: var(--purple-20) !important;
+}
+
+.select__option--is-selected {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+.select__multi-value {
+  background-color: var(--card-tint-bg) !important;
+  border-color: var(--card-border-color) !important;
+}
+
+.select__multi-value__label {
+  color: var(--text-primary) !important;
+}
+
+/* react-datepicker (wicket-wp-memberships MembershipDatePicker, Season
+   Config modal). The field reserves 42px on the right for its calendar
+   adornment and sits in a fixed 30px box; the global field padding in
+   forms.css ran the date under the icon and squeezed the text vertically. */
+.react-datepicker-wrapper .react-datepicker__input-container input {
+  padding: 0 42px 0 8px !important;
+  line-height: 28px !important;
+}
+
+.membership-date-picker__adornment {
+  color: var(--text-muted) !important;
+}
+
+.membership-date-picker__divider {
+  background: var(--field-border) !important;
+}
+
+/* Month/year selects in the calendar header: keep the Hub field colours but
+   at a compact size that fits the header row. Memberships hides the month
+   title, which lifts the selects into the row of the prev/next arrows, so
+   inset the row by the arrow width. */
+.react-datepicker__header__dropdown--select {
+  padding: 0 28px !important;
+}
+
+.react-datepicker__header select {
+  appearance: none !important;
+  font-size: 12px !important;
+  padding: 2px 18px 2px 6px !important;
+  min-height: 0 !important;
+  line-height: 1.4 !important;
+  background-position: right 4px center !important;
+  background-size: 10px 10px !important;
+}
+
+/* Calendar popup. It portals to <body>, so it cannot be scoped to the app. */
+.react-datepicker {
+  background-color: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font) !important;
+}
+
+.react-datepicker__header {
+  background-color: var(--card-tint-bg) !important;
+  border-bottom-color: var(--card-border-color) !important;
+}
+
+.react-datepicker-popper .react-datepicker__triangle {
+  stroke: var(--card-border-color) !important;
+}
+
+.react-datepicker-popper[data-placement^="bottom"] .react-datepicker__triangle {
+  fill: var(--card-tint-bg) !important;
+  color: var(--card-tint-bg) !important;
+}
+
+.react-datepicker-popper[data-placement^="top"] .react-datepicker__triangle {
+  fill: var(--card-bg-solid) !important;
+  color: var(--card-bg-solid) !important;
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__day {
+  color: var(--text-primary) !important;
+}
+
+.react-datepicker__navigation-icon::before {
+  border-color: var(--text-muted) !important;
+}
+
+.react-datepicker__day:hover,
+.react-datepicker__day--keyboard-selected {
+  background-color: var(--purple-20) !important;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--in-range,
+.react-datepicker__day--in-selecting-range,
+.react-datepicker__day--selected:hover {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+.react-datepicker__day--outside-month,
+.react-datepicker__day--disabled,
+.react-datepicker__day--disabled:hover {
+  color: var(--text-muted) !important;
+  background-color: transparent !important;
 }

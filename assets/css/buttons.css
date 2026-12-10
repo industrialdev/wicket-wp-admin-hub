@@ -84,3 +84,38 @@ input[type="submit"].button-primary:active {
   background: var(--btn-outline-active-bg) !important;
   transform: scale(0.98) !important;
 }
+
+/* React screens built on @wordpress/components (Membership Config, Tier,
+   Bundle editors) paint buttons, toggles and focus rings from
+   --wp-admin-theme-color. Core defines it only for its own schemes, so
+   under the forced `wicket` scheme it falls back to Gutenberg blue
+   (#3858e9). Map the accent to the Hub button tokens. Block editor
+   screens keep the `fresh` scheme and stay untouched. The --rgb triplets
+   feed the components' translucent hover fills and need literal values. */
+body.admin-color-wicket {
+  --wp-admin-theme-color: var(--btn-primary-bg);
+  --wp-admin-theme-color--rgb: 250, 222, 101;
+  --wp-admin-theme-color-darker-10: var(--btn-primary-hover-bg);
+  --wp-admin-theme-color-darker-10--rgb: 185, 160, 53;
+  --wp-admin-theme-color-darker-20: var(--btn-primary-active-bg);
+  --wp-admin-theme-color-darker-20--rgb: 143, 123, 39;
+  --wp-components-color-accent-inverted: var(--btn-primary-text);
+  /* Labels, plain buttons, icons and modal surfaces read these; their
+     fallbacks (#1e1e1e on #fff) vanish on the dark theme. */
+  --wp-components-color-foreground: var(--text-primary);
+  --wp-components-color-foreground-inverted: var(--card-bg-solid);
+  --wp-components-color-background: var(--card-bg-solid);
+}
+
+html[data-wk-theme="light"] body.admin-color-wicket {
+  --wp-admin-theme-color--rgb: 76, 76, 146;
+  --wp-admin-theme-color-darker-10--rgb: 54, 54, 107;
+  --wp-admin-theme-color-darker-20--rgb: 38, 38, 77;
+}
+
+/* The Membership Config "Multi-Tier Renewal" help dot hard-codes
+   Bootstrap blue inline; repaint it with the accent. */
+span[data-tooltip-id="membership-multi-tier-tooltip"] {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+}
