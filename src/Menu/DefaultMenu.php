@@ -114,7 +114,6 @@ final class DefaultMenu
                     self::child('users.php|users.php', null, $users),
                     self::child('users.php|profile.php', __('My profile', 'wicket-wp-admin-hub'), $users),
                 ]),
-                self::item('wc-admin&path=/analytics/overview', __('Ecommerce Analytics', 'wicket-wp-admin-hub'), $orders),
             ]),
             self::group('store', __('Store', 'wicket-wp-admin-hub'), true, [
                 self::item('edit.php?post_type=product', null, $products, [
@@ -128,6 +127,7 @@ final class DefaultMenu
                     self::child('edit.php?post_type=csp_rules', __('Role Based Pricing', 'wicket-wp-admin-hub'), $productSetup),
                 ]),
                 self::item('automatewoo', __('Ecommerce Automations', 'wicket-wp-admin-hub'), $productSetup),
+                self::item('wc-admin&path=/analytics/overview', __('Ecommerce Analytics', 'wicket-wp-admin-hub'), $orders),
             ]),
             self::group('events-forms-jobs', __('Events, forms & jobs', 'wicket-wp-admin-hub'), true, [
                 self::item('gf_edit_forms', null, $events, [
@@ -139,9 +139,19 @@ final class DefaultMenu
                     self::child('edit.php?post_type=tribe_events|edit.php?post_type=tribe_venue', null, $events),
                     self::child('edit.php?post_type=tribe_events|edit.php?post_type=tribe_organizer', null, $events),
                 ]),
+                self::item('tec-tickets', null, $events, [
+                    self::child('tec-tickets|tec-tickets-admin-tickets', null, $events),
+                    self::child('tec-tickets|edit.php?post_type=ticket-meta-fieldset', null, $events),
+                ]),
                 self::item('edit.php?post_type=job_listing', __('Jobs', 'wicket-wp-admin-hub'), $events, [
                     self::child('edit.php?post_type=job_listing|edit.php?post_type=job_listing', __('Job listings', 'wicket-wp-admin-hub'), $events),
                     self::child('edit.php?post_type=job_listing|edit.php?post_type=job_alert', null, $events),
+                ]),
+                self::item('edit.php?post_type=give_forms', __('Donations', 'wicket-wp-admin-hub'), $events, [
+                    self::child('edit.php?post_type=give_forms|give-campaigns', null, $events),
+                    self::child('edit.php?post_type=give_forms|give-payment-history', null, $events),
+                    self::child('edit.php?post_type=give_forms|give-donors', null, $events),
+                    self::child('edit.php?post_type=give_forms|give-reports', null, $events),
                 ]),
             ]),
             self::group('content', __('Content', 'wicket-wp-admin-hub'), true, [

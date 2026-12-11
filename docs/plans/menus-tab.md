@@ -141,13 +141,15 @@ Key rules: a sub-item key is `parent|slug` with its **original** parent. A top-l
 | `members-orders` "Members & orders" | Order Management | `woocommerce` | Orders: `woocommerce\|wc-orders`; Subscriptions: `woocommerce\|wc-orders--shop_subscription`; Customers: `woocommerce\|wc-admin&path=/customers`; Coupons: `woocommerce-marketing\|edit.php?post_type=shop_coupon` | OP, SA |
 | | Memberships | `wicket_member_wp` | Individual Members: `wicket_member_wp\|individual_member_list`; Organization Members: `wicket_member_wp\|org_member_list` | OP, SA |
 | | Users (own) | `users.php` | All Users: `users.php\|users.php`; My profile: `users.php\|profile.php` | OP, CE, CM, SA |
-| | Ecommerce Analytics | `wc-admin&path=/analytics/overview` | none | OP, SA |
 | `store` "Store" | Products (own) | `edit.php?post_type=product` | All Products: `edit.php?post_type=product\|edit.php?post_type=product` | OP, SA |
 | | Product set-up (Hub item) | `wicket-hub-item-product-setup` | Brands, Categories, Tags: `edit.php?post_type=product\|edit-tags.php?taxonomy=product_{brand,cat,tag}&post_type=product`; Attributes: `edit.php?post_type=product\|product_attributes`; Role Based Pricing: `edit.php?post_type=csp_rules` | SM, SA |
 | | Ecommerce Automations | `automatewoo` | none | SM, SA |
+| | Ecommerce Analytics | `wc-admin&path=/analytics/overview` | none | OP, SA |
 | `events-forms-jobs` "Events, forms & jobs" | Forms (own) | `gf_edit_forms` | Forms: `gf_edit_forms\|gf_edit_forms`; Entries: `gf_edit_forms\|gf_entries` | OP, SM, SA |
 | | Events (own) | `edit.php?post_type=tribe_events` | Events, Venues, Organizers: `edit.php?post_type=tribe_events\|edit.php?post_type={tribe_events,tribe_venue,tribe_organizer}` | OP, SM, SA |
+| | Tickets (own) | `tec-tickets` | All Tickets: `tec-tickets\|tec-tickets-admin-tickets`; Ticket Fieldsets: `tec-tickets\|edit.php?post_type=ticket-meta-fieldset` | OP, SM, SA |
 | | Jobs | `edit.php?post_type=job_listing` | Job listings: `edit.php?post_type=job_listing\|edit.php?post_type=job_listing`; Job Alerts: `edit.php?post_type=job_listing\|edit.php?post_type=job_alert` | OP, SM, SA |
+| | Donations (GiveWP) | `edit.php?post_type=give_forms` | Campaigns, Donations, Donors, Reports: `edit.php?post_type=give_forms\|give-{campaigns,payment-history,donors,reports}` | OP, SM, SA |
 | `content` "Content" | Account Centre (own) | `edit.php?post_type=my-account` | none | SM, CE, CM, SA |
 | | Pages (own) | `edit.php?post_type=page` | All Pages, Add Page: `edit.php?post_type=page\|{edit,post-new}.php?post_type=page` | CE, CM, SA |
 | | Posts (own) | `edit.php` | Posts: `edit.php\|edit.php`; News: `edit.php?post_type=news`; Resources: `edit.php?post_type=resources`; Blog: `edit.php?post_type=blog` | CE, CM, SA |
