@@ -1206,3 +1206,92 @@ div[data-value] > input[aria-autocomplete="list"] {
 html:not([data-wk-theme="light"]) .ian-sidebar__title img {
   filter: invert(1) brightness(1.6);
 }
+
+/* wicket-wp-memberships member edit screens (individual and organization).
+   The cards (WhiteBorderedBox) hard-code #fff and the email/location strip
+   (RecordTopInfo) #F0F6FC, so the themed ink vanished on the dark theme.
+   Their classes are build hashes, so hook on structure: the cards are the
+   div children of the React wrapper whose cards open with a Gutenberg Flex
+   header; the strip is the card child after that header that wraps its own
+   Flex (the records table wrapper holds a table instead). */
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) .wrap > div:has(> div > .components-flex) > div {
+  background-color: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) .wrap > div:has(> div > .components-flex) > div > .components-flex ~ div:has(> .components-flex) {
+  background-color: var(--card-tint-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* An expanded record lays its Status / Actions / Membership boxes out in a
+   nowrap Flex about 650px wide, which pushed the table past its card on
+   narrower screens. Let that row wrap, and keep each box at least as wide
+   as its content so it wraps instead of crushing its label and field;
+   wide screens are unchanged. */
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) .membership_details > td > .components-flex {
+  flex-wrap: wrap !important;
+}
+
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) .membership_details > td > .components-flex > * {
+  min-width: fit-content !important;
+}
+
+/* "Part of Membership Bundle" note under the tier name (MembershipBundleBadge)
+   hard-codes #50575E, near invisible on the dark rows. It always renders a
+   title attribute (the bundle name, or empty), which is the hook. */
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) table.widefat td > div[title] {
+  color: var(--text-muted) !important;
+  opacity: 1 !important;
+}
+
+/* Expanded bundle record (MembershipBundleDetails): a #fff card with a
+   #F6F7F7 / #50575E meta strip. Hooked through the record row above it,
+   which carries the bundle note's div[title]. */
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) tr:has(> td > div[title]) + tr.membership_details > td > div > div:first-child {
+  background-color: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) tr:has(> td > div[title]) + tr.membership_details > td > div > div:first-child > .components-flex + div {
+  background-color: var(--card-tint-bg) !important;
+  color: var(--text-secondary) !important;
+  /* Its 50px gap also spaced wrapped lines 50px apart on narrow screens. */
+  row-gap: 8px !important;
+}
+
+:is(body.admin_page_wicket_individual_member_edit, body.admin_page_wicket_org_member_edit) tr:has(> td > div[title]) + tr.membership_details > td > div > div:first-child > .components-flex + div strong {
+  color: var(--text-primary) !important;
+}
+
+/* Membership Bundle screen (wicket_bundle_member_edit): the same #fff cards
+   and #F0F6FC info strip, one wrapper deeper than on the member screens. */
+body.admin_page_wicket_bundle_member_edit .wrap > div > div > div:has(> .components-flex:first-child) {
+  background-color: var(--card-bg-solid) !important;
+  border-color: var(--card-border-color) !important;
+  color: var(--text-primary) !important;
+}
+
+body.admin_page_wicket_bundle_member_edit .wrap > div > div > div:has(> .components-flex:first-child) > .components-flex ~ div:has(> .components-flex) {
+  background-color: var(--card-tint-bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* wicket-wp-memberships ModalPostSelector (Form Page and other post pickers):
+   a button styled as a field with a hard-coded #fff fill and #1e1e1e ink.
+   The modal-selector__ children are the stable hook. */
+button[aria-haspopup="dialog"]:has(> :is(.modal-selector__value, .modal-selector__placeholder)) {
+  background: var(--field-bg) !important;
+  border-color: var(--field-border) !important;
+  color: var(--field-text) !important;
+}
+
+button[aria-haspopup="dialog"]:has(> :is(.modal-selector__value, .modal-selector__placeholder)) :is(.modal-selector__placeholder, .modal-selector__chevron, .modal-selector__clear) {
+  color: var(--text-muted) !important;
+}
+
+button[aria-haspopup="dialog"]:has(> :is(.modal-selector__value, .modal-selector__placeholder)) .modal-selector__divider {
+  background: var(--field-border) !important;
+}

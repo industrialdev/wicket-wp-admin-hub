@@ -219,9 +219,11 @@ table.widefat tbody td {
    vertical-align: top and borderless (core only borders thead). Center the title and carry
    the td row separator onto th so the divider stays unbroken (WWID-2986). Core also
    hardcodes #50575e on .widefat th (row headers like application passwords), unreadable
-   on the dark card. */
-.wp-list-table tbody th,
-table.widefat tbody th {
+   on the dark card. Child combinators keep it on the table's own rows: a
+   descendant selector also caught the header cells of tables nested in a row
+   (memberships Billing Info) and repainted them with body ink. */
+.wp-list-table > tbody > tr > th,
+table.widefat > tbody > tr > th {
   vertical-align: middle !important;
   padding: 12px 14px !important;
   border-bottom: 1px solid var(--card-border-color) !important;
