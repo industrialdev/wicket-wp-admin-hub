@@ -151,8 +151,10 @@ class LeanAdmin
             }
         }
 
-        // Only add admin-specific controls when in the admin area
-        if (is_admin()) {
+        // Only add admin-specific controls when in the admin area. Block editor
+        // screens load no Hub CSS or JS (Assets::isBlockEditor()), so these
+        // controls would render unstyled and do nothing there.
+        if (is_admin() && !\WicketAdminHub\Assets::isBlockEditor()) {
             // Move Command Palette to top-secondary (right-aligned search with kbd shortcut)
             $cmd_palette = $wp_admin_bar->get_node('command-palette');
             if ($cmd_palette) {
