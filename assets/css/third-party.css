@@ -5,7 +5,8 @@
 
    Theme surfaces owned by other plugins and core screens the hub
    does not restyle: Gravity Forms admin, WPML settings, WooCommerce
-   wc-admin React components, HyperFields options pages, nav-menus
+   wc-admin React components, The Events Calendar's events bar
+   search, HyperFields options pages, nav-menus
    accordions, classic editor chrome, and the media toolbar. Token
    driven, so both color modes come from master.css.
    ============================================================ */
@@ -269,6 +270,98 @@
 
 .wrap.woocommerce .form-table .description {
   color: var(--text-secondary) !important;
+}
+
+/* ------------------------------------------------------------
+   THE EVENTS CALENDAR: events bar search (Events Manager)
+   The global field rule in forms.css (!important padding, border,
+   radius and fill) beat TEC's own: the search icon sat on the
+   placeholder, the field came up shorter than Find Events, and in
+   dark mode it went dark inside TEC's white panel. Hand the field
+   back to TEC's spacing and colors per breakpoint; the bar's border
+   frames it. The hub focus ring from forms.css still applies.
+   ------------------------------------------------------------ */
+.tribe-events .tribe-events-c-events-bar .tribe-events-c-search__input {
+  padding: var(--tec-spacer-2) var(--tec-spacer-6) var(--tec-spacer-2) 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--tec-color-border-default) !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  color: var(--tec-color-text-events-bar-input) !important;
+}
+
+.tribe-common--breakpoint-medium.tribe-events .tribe-events-c-events-bar .tribe-events-c-search__input {
+  padding: var(--tec-spacer-4) var(--tec-spacer-4) var(--tec-spacer-4) var(--tec-spacer-8) !important;
+  border: 0 !important;
+}
+
+/* Events Manager calendar, dark mode. TEC paints its views from
+   --tec-color-* tokens, and derives most of them on :root (e.g.
+   --tec-color-background-events-bar: var(--tec-color-background)).
+   A var() resolves where it is declared, so the base tokens must be
+   swapped on :root too, or the derived ones keep TEC's light values.
+   :has() keeps the swap to this one screen; light mode keeps TEC's
+   own palette. */
+:root:not([data-wk-theme="light"]):has(> body.tribe_events_page_tribe-admin-manager) {
+  --tec-color-background: var(--card-bg-solid);
+  --tec-color-background-secondary: var(--card-tint-bg);
+  --tec-color-background-secondary-hover: var(--wk-color-charcoal-hover);
+  --tec-color-background-messages: var(--card-tint-bg);
+  --tec-color-background-transparent: rgba(28, 34, 42, 0.6);
+  --tec-color-background-tooltip: var(--surface-raised-bg);
+
+  --tec-color-text-primary: var(--text-primary);
+  --tec-color-text-primary-light: rgba(230, 231, 232, 0.62);
+  --tec-color-text-secondary: var(--text-secondary);
+  --tec-color-text-disabled: var(--wk-color-gray);
+  --tec-color-text-events-bar-submit-button: var(--btn-primary-text);
+
+  --tec-color-border-default: var(--wk-color-gray);
+  --tec-color-border-secondary: var(--card-border-color);
+  --tec-color-border-tertiary: var(--wk-color-gray-light);
+  --tec-color-border-hover: var(--wk-color-gray-muted);
+  --tec-color-border-active: var(--text-primary);
+
+  --tec-color-icon-primary: var(--text-secondary);
+  --tec-color-icon-primary-alt: var(--text-muted);
+  --tec-color-icon-secondary: var(--wk-color-gray-light);
+  --tec-color-icon-active: var(--text-primary);
+  --tec-color-icon-disabled: var(--wk-color-gray);
+  --tec-color-icon-focus: var(--wk-color-yellow);
+  --tec-color-event-icon: var(--text-primary);
+  --tec-color-event-icon-hover: var(--wk-color-yellow);
+
+  /* TEC's blue accent becomes the hub's yellow primary; the alpha
+     steps mirror TEC's own (#334aff12, #334aff1a, ...). */
+  --tec-color-accent-primary: var(--wk-color-yellow);
+  --tec-color-accent-primary-hover: var(--wk-color-yellow-hover);
+  --tec-color-accent-primary-active: var(--wk-color-yellow-active);
+  --tec-color-accent-primary-background: rgba(250, 222, 101, 0.07);
+  --tec-color-accent-primary-week-event: rgba(250, 222, 101, 0.1);
+  --tec-color-accent-primary-week-event-hover: rgba(250, 222, 101, 0.2);
+  --tec-color-accent-primary-week-event-featured: rgba(250, 222, 101, 0.04);
+  --tec-color-accent-primary-week-event-featured-hover: rgba(250, 222, 101, 0.14);
+  --tec-color-background-primary-multiday: rgba(250, 222, 101, 0.24);
+  --tec-color-background-primary-multiday-hover: rgba(250, 222, 101, 0.34);
+  --tec-color-link-accent: var(--link);
+  --tec-color-link-accent-hover: var(--link-hover);
+
+  /* TEC's near-black secondary (focus rings, outline buttons, hover
+     text) flips to the hub's light ink. */
+  --tec-color-accent-secondary: var(--text-primary);
+  --tec-color-accent-secondary-hover: rgba(230, 231, 232, 0.8);
+  --tec-color-accent-secondary-active: rgba(230, 231, 232, 0.9);
+  --tec-color-accent-secondary-background: rgba(230, 231, 232, 0.07);
+  --tec-color-background-secondary-multiday: rgba(230, 231, 232, 0.24);
+  --tec-color-background-secondary-multiday-hover: rgba(230, 231, 232, 0.34);
+}
+
+/* Dialog tokens are set on .tribe-dialog itself, not :root. */
+:root:not([data-wk-theme="light"]) body.tribe_events_page_tribe-admin-manager .tribe-common .tribe-dialog {
+  --tec-dialog-background-color: var(--surface-raised-bg);
+  --tec-dialog-close-background: var(--surface-raised-bg);
+  --tec-dialog-close-border-color: var(--surface-raised-border);
+  --tec-dialog-close-color: var(--text-secondary);
 }
 
 /* ------------------------------------------------------------
