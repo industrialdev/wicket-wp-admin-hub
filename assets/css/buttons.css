@@ -113,6 +113,78 @@ html[data-wk-theme="light"] body.admin-color-wicket {
   --wp-admin-theme-color-darker-20--rgb: 38, 38, 77;
 }
 
+/* WordPress 7 components paint from the design-system tokens (--wpds-*)
+   that core's design-tokens.css sets on :root with light values only:
+   #1e1e1e labels and #fff fields on the dark theme, Gutenberg blue as the
+   accent on both. Map them to the Hub tokens, which already switch per
+   theme. Older WordPress never reads these, so the mapping is inert there. */
+body.admin-color-wicket {
+  --wpds-color-foreground-content-neutral: var(--text-primary);
+  --wpds-color-foreground-content-neutral-weak: var(--text-muted);
+  --wpds-color-foreground-interactive-neutral: var(--text-primary);
+  --wpds-color-foreground-interactive-neutral-active: var(--text-primary);
+  --wpds-color-foreground-interactive-neutral-weak: var(--text-secondary);
+  --wpds-color-foreground-interactive-neutral-weak-active: var(--text-primary);
+  --wpds-color-foreground-interactive-neutral-strong: var(--card-bg-solid);
+  --wpds-color-foreground-interactive-neutral-strong-active: var(--card-bg-solid);
+  --wpds-color-background-interactive-neutral: var(--field-bg);
+  --wpds-color-background-interactive-neutral-active: var(--field-bg);
+  --wpds-color-background-interactive-neutral-disabled: var(--field-bg);
+  --wpds-color-background-interactive-neutral-weak-active: var(--box-tint);
+  --wpds-color-background-interactive-neutral-strong: var(--text-primary);
+  --wpds-color-background-interactive-neutral-strong-active: var(--text-secondary);
+  --wpds-color-background-surface-neutral: var(--card-tint-bg);
+  --wpds-color-background-surface-neutral-strong: var(--card-bg-solid);
+  --wpds-color-background-surface-neutral-weak: var(--box-tint);
+  --wpds-color-stroke-interactive-neutral: var(--field-border);
+  --wpds-color-stroke-interactive-neutral-active: var(--text-secondary);
+  --wpds-color-stroke-interactive-neutral-strong: var(--text-secondary);
+  --wpds-color-stroke-interactive-neutral-disabled: var(--card-border-color);
+  --wpds-color-stroke-surface-neutral: var(--card-border-color);
+  --wpds-color-stroke-surface-neutral-weak: var(--border-light);
+  --wpds-color-stroke-surface-neutral-strong: var(--field-border);
+  --wpds-color-stroke-focus: var(--focus-ring);
+  --wpds-color-background-interactive-brand-strong: var(--btn-primary-bg);
+  --wpds-color-background-interactive-brand-strong-active: var(--btn-primary-hover-bg);
+  --wpds-color-background-interactive-brand-weak-active: var(--btn-outline-hover-bg);
+  --wpds-color-background-surface-brand: var(--btn-outline-hover-bg);
+  --wpds-color-background-thumb-brand: var(--btn-primary-bg);
+  --wpds-color-background-thumb-brand-active: var(--btn-primary-bg);
+  --wpds-color-foreground-interactive-brand: var(--link);
+  --wpds-color-foreground-interactive-brand-active: var(--link-hover);
+  --wpds-color-foreground-interactive-brand-strong: var(--btn-primary-text);
+  --wpds-color-foreground-interactive-brand-strong-active: var(--btn-primary-text);
+  --wpds-color-stroke-interactive-brand: var(--btn-primary-bg);
+  --wpds-color-stroke-interactive-brand-active: var(--btn-primary-hover-bg);
+  --wpds-color-stroke-surface-brand-strong: var(--btn-primary-bg);
+}
+
+/* Dark theme only: core's disabled greys, slider tracks and status
+   colours (#470000 text, pastel fills) are tuned for white surfaces. */
+html:not([data-wk-theme="light"]) body.admin-color-wicket {
+  --wpds-color-background-interactive-neutral-strong-disabled: var(--box-tint);
+  --wpds-color-background-interactive-brand-strong-disabled: var(--box-tint);
+  --wpds-color-foreground-interactive-neutral-disabled: var(--wk-color-gray-light);
+  --wpds-color-foreground-interactive-neutral-weak-disabled: var(--wk-color-gray-light);
+  --wpds-color-foreground-interactive-neutral-strong-disabled: var(--wk-color-gray-light);
+  --wpds-color-foreground-interactive-brand-disabled: var(--wk-color-gray-light);
+  --wpds-color-foreground-interactive-brand-strong-disabled: var(--wk-color-gray-light);
+  --wpds-color-background-thumb-neutral: var(--text-primary);
+  --wpds-color-background-thumb-neutral-weak: var(--text-muted);
+  --wpds-color-background-track-neutral: var(--wk-color-gray);
+  --wpds-color-background-track-neutral-weak: var(--box-tint);
+  --wpds-color-foreground-content-error: var(--wk-color-coral);
+  --wpds-color-foreground-content-success: var(--wk-color-green);
+  --wpds-color-foreground-content-info: var(--wk-color-blue);
+  --wpds-color-foreground-content-warning: var(--wk-color-amber);
+  --wpds-color-foreground-content-caution: var(--wk-color-yellow);
+  --wpds-color-background-surface-error-weak: rgba(242, 108, 108, 0.12);
+  --wpds-color-background-surface-success-weak: var(--success-bg);
+  --wpds-color-background-surface-info-weak: rgba(142, 214, 235, 0.12);
+  --wpds-color-background-surface-warning-weak: rgba(250, 171, 81, 0.12);
+  --wpds-color-background-surface-caution-weak: var(--wk-color-yellow-tint);
+}
+
 /* The Membership Config "Multi-Tier Renewal" help dot hard-codes
    Bootstrap blue inline; repaint it with the accent. */
 span[data-tooltip-id="membership-multi-tier-tooltip"] {
