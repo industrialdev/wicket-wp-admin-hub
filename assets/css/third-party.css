@@ -6,7 +6,7 @@
    Theme surfaces owned by other plugins and core screens the hub
    does not restyle: Gravity Forms admin, WPML settings, WooCommerce
    wc-admin React components, The Events Calendar's events bar
-   search, HyperFields options pages, nav-menus
+   search, WP Job Manager listings, HyperFields options pages, nav-menus
    accordions, classic editor chrome, and the media toolbar. Token
    driven, so both color modes come from master.css.
    ============================================================ */
@@ -362,6 +362,36 @@
   --tec-dialog-close-background: var(--surface-raised-bg);
   --tec-dialog-close-border-color: var(--surface-raised-border);
   --tec-dialog-close-color: var(--text-secondary);
+}
+
+/* ------------------------------------------------------------
+   WP JOB MANAGER: Job listings table (edit.php?post_type=job_listing)
+   ------------------------------------------------------------ */
+/* WPJM sets the job title in bold (700); cap it at the hub's 600. */
+.widefat :is(tbody th, td).column-job_position a.job_title {
+  font-weight: 600 !important;
+}
+
+/* Job type labels. WPJM injects a per-type fill inline (e.g. full-time
+   #90da36) under white ink, which fails contrast. Use the brand light
+   gray for every type, the brand amber for part-time, and dark gray ink
+   on both. The fills are light in either color mode. */
+.widefat .column-job_listing_type .job-type {
+  background-color: var(--wk-color-white-off) !important;
+  border-radius: var(--tag-radius) !important;
+  color: var(--wk-color-charcoal-lighter) !important;
+  font-weight: 600 !important;
+}
+
+.widefat .column-job_listing_type .job-type.part-time {
+  background-color: var(--wk-color-amber) !important;
+}
+
+/* The status column draws its icon (clock, check, cross) in ::before
+   on a span classed .status-pending etc. The hub's order status pill
+   rule (tables.css) matches that class and filled the span's box. */
+.widefat td.column-job_status span[class*="status-"] {
+  background: none !important;
 }
 
 /* ------------------------------------------------------------
